@@ -1,2 +1,2 @@
-# R-rigt---IS1500-project
+# Rörigt
 Project.....
