@@ -97,7 +97,7 @@ void vga_draw_string(int x, int y, const char *s, int scale, unsigned char color
 }
 
 void vga_show_text(void) {
-    const char *msg = "ALU";
+    const char *msg = "HEJ HEJ";
     const int scale = 3;
 
     int len = 0;

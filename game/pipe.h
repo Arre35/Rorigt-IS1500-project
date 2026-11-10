@@ -1,0 +1,34 @@
+#ifndef PIPE_H
+#define PIPE_H
+
+//Bitmask for which pipe ends are open, 1 for open
+#define OPENING_UP      0b0001
+#define OPENING_RIGHT   0b0010
+#define OPENING_DOWN    0b0100
+#define OPENING_LEFT    0b1000
+
+typedef enum {
+   PIPE_NONE = 0, 
+   PIPE_HORIZONTAL = 0xa,
+   PIPE_VERTICAL = 0x5,
+   PIPE_CORNER_UL = 0x9,
+   PIPE_CORNER_UR = 0x3,
+   PIPE_CORNER_DL = 0xc,
+   PIPE_CORNER_DR = 0x6,
+   PIPE_CROSSING = 0xf
+
+} Pipetype;
+
+typedef struct {
+    Pipetype type;
+    int has_fluid;
+} Pipe;
+
+
+Pipe generate_pipe(Pipetype type);
+Pipe get_random_pipe(Pipetype type);
+int get_outflow_direction(Pipe pipe, int inflow_direction);
+int get_opposite_dir(int direction);
+
+
+#endif
