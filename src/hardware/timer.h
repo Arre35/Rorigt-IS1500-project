@@ -3,6 +3,6 @@
 
 
 extern void enable_interrupt();
-
+void timerinit();
 
 #endif
