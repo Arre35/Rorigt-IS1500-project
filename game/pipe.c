@@ -3,7 +3,6 @@
 */
 
 #include "pipe.h"
-#include <stdlib.h>
 
 Pipe generate_pipe(Pipetype type) {
     Pipe pipe;
@@ -13,6 +12,18 @@ Pipe generate_pipe(Pipetype type) {
 }
 
 Pipe get_random_pipe() {
-    int r = rand();
+    //int r = rand();
+
+    static const Pipetype usable_types[] = {
+        PIPE_HORIZONTAL,
+        PIPE_VERTICAL,
+        PIPE_CORNER_UL,
+        PIPE_CORNER_UR,
+        PIPE_CORNER_DL,
+        PIPE_CORNER_DR,
+        PIPE_CROSSING
+    };
+
     
+
 }

@@ -26,7 +26,7 @@ typedef struct {
 
 
 Pipe generate_pipe(Pipetype type);
-Pipe get_random_pipe(Pipetype type);
+Pipe get_random_pipe();
 int get_outflow_direction(Pipe pipe, int inflow_direction);
 int get_opposite_dir(int direction);
 

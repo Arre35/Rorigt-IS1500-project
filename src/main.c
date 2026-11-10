@@ -9,8 +9,6 @@
 void handle_interrupt(unsigned cause) 
 {}
 
-void handle_exception(unsigned cause) 
-{}
 
 
 int main(void) {
