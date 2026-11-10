@@ -15,5 +15,8 @@
 void vga_clear();
 void vga_set_pixel(int x, int y, unsigned char color);
 void vga_fill_rect(int x, int y, int w, int h, unsigned char color);
+void vga_draw_char(int x, int y, char c, int scale, unsigned char color);
+void vga_draw_string(int x, int y, const char *s, int scale, unsigned char color);
+void vga_hello_world(void);
 
 #endif

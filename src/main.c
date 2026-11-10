@@ -19,6 +19,7 @@ int main() {
     // 2. Fastna i en evighetsloop så skärmen förblir vit
     while (1) {
         vga_clear();
+        vga_hello_world();
     }
 
 }
