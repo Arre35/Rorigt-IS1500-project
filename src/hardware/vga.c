@@ -13,9 +13,9 @@
 static volatile unsigned char *const framebuffer =
     (volatile unsigned char *) VGA_FRAMEBUFFER_ADDR;
 
-void vga_clear(unsigned char color) {
+void vga_clear() {
     for (int i = 0; i < VGA_WIDTH * VGA_HEIGHT; i++)
-        framebuffer[i] = color;
+        framebuffer[i] = 0xFF; /* white */
 }
 
 void vga_set_pixel(int x, int y, unsigned char color) {

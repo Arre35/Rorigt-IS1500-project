@@ -13,7 +13,7 @@ void handle_interrupt(unsigned cause)
 
 int main() {
 // 1. Rensa och fyll hela skärmen med vit färg
-    vga_clear_screen(COLOR_WHITE);
+    vga_clear();
 
     // 2. Fastna i en evighetsloop så skärmen förblir vit
     while (1) {
