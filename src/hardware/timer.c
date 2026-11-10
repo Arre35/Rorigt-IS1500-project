@@ -47,11 +47,11 @@ void timerinit(void) {
 
 }
 
-/* Returns the timer's current counter value (0 .. 2999999). */
-unsigned timer_snapshot(void) {
-    *(timer_pointer + 4) = 0;                       /* any write to snapl freezes a copy of the counter */
-    unsigned lo = *(timer_pointer + 4) & 0xFFFF;    /* snapl */
-    unsigned hi = *(timer_pointer + 5) & 0xFFFF;    /* snaph */
+//Used to get a random seed since the timer is always updating its value
+unsigned int  get_timer_snapshot(void) {
+    *(timer_pointer + 4) = 0;    
+    unsigned int lo = *(timer_pointer + 4) & 0xFFFF;    
+    unsigned int hi = *(timer_pointer + 5) & 0xFFFF;    
     return (hi << 16) | lo;
 }
 

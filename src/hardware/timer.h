@@ -4,6 +4,6 @@
 
 extern void enable_interrupt();
 void timerinit(void);
-unsigned timer_snapshot(void);
+unsigned int get_timer_snapshot(void);
 
 #endif

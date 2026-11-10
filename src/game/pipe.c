@@ -3,7 +3,7 @@
 */
 
 #include "pipe.h"
-#include "timer.h"
+#include "hardware/timer.h"
 
 Pipe generate_pipe(Pipetype type) {
     Pipe pipe;
@@ -13,7 +13,7 @@ Pipe generate_pipe(Pipetype type) {
 }
 
 Pipe get_random_pipe() {
-    //int r = rand();
+    //int r = random;
 
     static const Pipetype usable_types[] = {
         PIPE_HORIZONTAL,
