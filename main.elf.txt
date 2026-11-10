@@ -1,0 +1,291 @@
+
+main.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_isr_handler>:
+   0:	0080006f          	j	8 <_isr_routine>
+   4:	1440006f          	j	148 <_start>
+
+00000008 <_isr_routine>:
+   8:	f8010113          	addi	sp,sp,-128
+   c:	00112023          	sw	ra,0(sp)
+  10:	00312423          	sw	gp,8(sp)
+  14:	00412623          	sw	tp,12(sp)
+  18:	00512823          	sw	t0,16(sp)
+  1c:	00612a23          	sw	t1,20(sp)
+  20:	00712c23          	sw	t2,24(sp)
+  24:	00812e23          	sw	s0,28(sp)
+  28:	02912023          	sw	s1,32(sp)
+  2c:	02a12223          	sw	a0,36(sp)
+  30:	02b12423          	sw	a1,40(sp)
+  34:	02c12623          	sw	a2,44(sp)
+  38:	02d12823          	sw	a3,48(sp)
+  3c:	02e12a23          	sw	a4,52(sp)
+  40:	02f12c23          	sw	a5,56(sp)
+  44:	03012e23          	sw	a6,60(sp)
+  48:	05112023          	sw	a7,64(sp)
+  4c:	05212223          	sw	s2,68(sp)
+  50:	05312423          	sw	s3,72(sp)
+  54:	05412623          	sw	s4,76(sp)
+  58:	05512823          	sw	s5,80(sp)
+  5c:	05612a23          	sw	s6,84(sp)
+  60:	05712c23          	sw	s7,88(sp)
+  64:	05812e23          	sw	s8,92(sp)
+  68:	07912023          	sw	s9,96(sp)
+  6c:	07a12223          	sw	s10,100(sp)
+  70:	07b12423          	sw	s11,104(sp)
+  74:	07c12623          	sw	t3,108(sp)
+  78:	07d12823          	sw	t4,112(sp)
+  7c:	07e12a23          	sw	t5,116(sp)
+  80:	07f12c23          	sw	t6,120(sp)
+  84:	342022f3          	csrr	t0,mcause
+  88:	80000337          	lui	t1,0x80000
+  8c:	02536463          	bltu	t1,t0,b4 <external_irq>
+  90:	00028833          	add	a6,t0,zero
+  94:	00b00313          	li	t1,11
+  98:	00628463          	beq	t0,t1,a0 <skip_init_args>
+  9c:	34102573          	csrr	a0,mepc
+
+000000a0 <skip_init_args>:
+  a0:	198000ef          	jal	238 <handle_exception>
+  a4:	341022f3          	csrr	t0,mepc
+  a8:	00428293          	addi	t0,t0,4
+  ac:	34129073          	csrw	mepc,t0
+  b0:	0180006f          	j	c8 <restore>
+
+000000b4 <external_irq>:
+  b4:	800002b7          	lui	t0,0x80000
+  b8:	fff28293          	addi	t0,t0,-1 # 7fffffff <_stack_end+0x7feffd1f>
+  bc:	34202373          	csrr	t1,mcause
+  c0:	0062f533          	and	a0,t0,t1
+  c4:	170000ef          	jal	234 <handle_interrupt>
+
+000000c8 <restore>:
+  c8:	00012083          	lw	ra,0(sp)
+  cc:	00812183          	lw	gp,8(sp)
+  d0:	00c12203          	lw	tp,12(sp)
+  d4:	01012283          	lw	t0,16(sp)
+  d8:	01412303          	lw	t1,20(sp)
+  dc:	01812383          	lw	t2,24(sp)
+  e0:	01c12403          	lw	s0,28(sp)
+  e4:	02012483          	lw	s1,32(sp)
+  e8:	02412503          	lw	a0,36(sp)
+  ec:	02812583          	lw	a1,40(sp)
+  f0:	02c12603          	lw	a2,44(sp)
+  f4:	03012683          	lw	a3,48(sp)
+  f8:	03412703          	lw	a4,52(sp)
+  fc:	03812783          	lw	a5,56(sp)
+ 100:	03c12803          	lw	a6,60(sp)
+ 104:	04012883          	lw	a7,64(sp)
+ 108:	04412903          	lw	s2,68(sp)
+ 10c:	04812983          	lw	s3,72(sp)
+ 110:	04c12a03          	lw	s4,76(sp)
+ 114:	05012a83          	lw	s5,80(sp)
+ 118:	05412b03          	lw	s6,84(sp)
+ 11c:	05812b83          	lw	s7,88(sp)
+ 120:	05c12c03          	lw	s8,92(sp)
+ 124:	06012c83          	lw	s9,96(sp)
+ 128:	06412d03          	lw	s10,100(sp)
+ 12c:	06812d83          	lw	s11,104(sp)
+ 130:	06c12e03          	lw	t3,108(sp)
+ 134:	07012e83          	lw	t4,112(sp)
+ 138:	07412f03          	lw	t5,116(sp)
+ 13c:	07812f83          	lw	t6,120(sp)
+ 140:	08010113          	addi	sp,sp,128
+ 144:	30200073          	mret
+
+00000148 <_start>:
+ 148:	30401073          	csrw	mie,zero
+ 14c:	00100117          	auipc	sp,0x100
+ 150:	19410113          	addi	sp,sp,404 # 1002e0 <_stack_end>
+ 154:	00001197          	auipc	gp,0x1
+ 158:	98c18193          	addi	gp,gp,-1652 # ae0 <__global_pointer>
+ 15c:	24c00513          	li	a0,588
+ 160:	00400893          	li	a7,4
+ 164:	00000073          	ecall
+ 168:	0d4000ef          	jal	23c <main>
+
+0000016c <loop>:
+ 16c:	0000006f          	j	16c <loop>
+
+00000170 <vga_clear>:
+ 170:	08013737          	lui	a4,0x8013
+ 174:	c0070713          	addi	a4,a4,-1024 # 8012c00 <_stack_end+0x7f12920>
+ 178:	080007b7          	lui	a5,0x8000
+ 17c:	fff00693          	li	a3,-1
+ 180:	00d78023          	sb	a3,0(a5) # 8000000 <_stack_end+0x7effd20>
+ 184:	00178793          	addi	a5,a5,1
+ 188:	fee79ce3          	bne	a5,a4,180 <vga_clear+0x10>
+ 18c:	00008067          	ret
+
+00000190 <vga_set_pixel>:
+ 190:	14053793          	sltiu	a5,a0,320
+ 194:	0f05b713          	sltiu	a4,a1,240
+ 198:	0017b793          	seqz	a5,a5
+ 19c:	00173713          	seqz	a4,a4
+ 1a0:	00e7e7b3          	or	a5,a5,a4
+ 1a4:	00078463          	beqz	a5,1ac <vga_set_pixel+0x1c>
+ 1a8:	00008067          	ret
+ 1ac:	00259793          	slli	a5,a1,0x2
+ 1b0:	00b787b3          	add	a5,a5,a1
+ 1b4:	00679793          	slli	a5,a5,0x6
+ 1b8:	00a787b3          	add	a5,a5,a0
+ 1bc:	08000737          	lui	a4,0x8000
+ 1c0:	00e787b3          	add	a5,a5,a4
+ 1c4:	00c78023          	sb	a2,0(a5)
+ 1c8:	00008067          	ret
+
+000001cc <vga_fill_rect>:
+ 1cc:	04d05c63          	blez	a3,224 <vga_fill_rect+0x58>
+ 1d0:	04c05a63          	blez	a2,224 <vga_fill_rect+0x58>
+ 1d4:	00259e13          	slli	t3,a1,0x2
+ 1d8:	00be0e33          	add	t3,t3,a1
+ 1dc:	00d58eb3          	add	t4,a1,a3
+ 1e0:	00c50333          	add	t1,a0,a2
+ 1e4:	006e1e13          	slli	t3,t3,0x6
+ 1e8:	08000f37          	lui	t5,0x8000
+ 1ec:	0f05b813          	sltiu	a6,a1,240
+ 1f0:	00184813          	xori	a6,a6,1
+ 1f4:	00050693          	mv	a3,a0
+ 1f8:	01ee08b3          	add	a7,t3,t5
+ 1fc:	1406b793          	sltiu	a5,a3,320
+ 200:	0017b793          	seqz	a5,a5
+ 204:	00f867b3          	or	a5,a6,a5
+ 208:	00d88633          	add	a2,a7,a3
+ 20c:	00168693          	addi	a3,a3,1
+ 210:	00078c63          	beqz	a5,228 <vga_fill_rect+0x5c>
+ 214:	fe66c4e3          	blt	a3,t1,1fc <vga_fill_rect+0x30>
+ 218:	00158593          	addi	a1,a1,1
+ 21c:	140e0e13          	addi	t3,t3,320
+ 220:	fdd5c6e3          	blt	a1,t4,1ec <vga_fill_rect+0x20>
+ 224:	00008067          	ret
+ 228:	00e60023          	sb	a4,0(a2)
+ 22c:	fc66c8e3          	blt	a3,t1,1fc <vga_fill_rect+0x30>
+ 230:	fe9ff06f          	j	218 <vga_fill_rect+0x4c>
+
+00000234 <handle_interrupt>:
+ 234:	00008067          	ret
+
+00000238 <handle_exception>:
+ 238:	00008067          	ret
+
+0000023c <main>:
+ 23c:	ff010113          	addi	sp,sp,-16
+ 240:	00112623          	sw	ra,12(sp)
+ 244:	f2dff0ef          	jal	170 <vga_clear>
+ 248:	ffdff06f          	j	244 <main+0x8>
+
+Disassembly of section .data:
+
+0000024c <welcome_msg>:
+ 24c:	3d3d                	.insn	2, 0x3d3d
+ 24e:	3d3d                	.insn	2, 0x3d3d
+ 250:	3d3d                	.insn	2, 0x3d3d
+ 252:	3d3d                	.insn	2, 0x3d3d
+ 254:	3d3d                	.insn	2, 0x3d3d
+ 256:	3d3d                	.insn	2, 0x3d3d
+ 258:	3d3d                	.insn	2, 0x3d3d
+ 25a:	3d3d                	.insn	2, 0x3d3d
+ 25c:	3d3d                	.insn	2, 0x3d3d
+ 25e:	3d3d                	.insn	2, 0x3d3d
+ 260:	3d3d                	.insn	2, 0x3d3d
+ 262:	3d3d                	.insn	2, 0x3d3d
+ 264:	3d3d                	.insn	2, 0x3d3d
+ 266:	3d3d                	.insn	2, 0x3d3d
+ 268:	3d3d                	.insn	2, 0x3d3d
+ 26a:	3d3d                	.insn	2, 0x3d3d
+ 26c:	3d3d                	.insn	2, 0x3d3d
+ 26e:	3d3d                	.insn	2, 0x3d3d
+ 270:	3d3d                	.insn	2, 0x3d3d
+ 272:	3d3d                	.insn	2, 0x3d3d
+ 274:	3d3d                	.insn	2, 0x3d3d
+ 276:	3d3d                	.insn	2, 0x3d3d
+ 278:	3d3d                	.insn	2, 0x3d3d
+ 27a:	3d3d                	.insn	2, 0x3d3d
+ 27c:	3d0a                	.insn	2, 0x3d0a
+ 27e:	3d3d                	.insn	2, 0x3d3d
+ 280:	3d3d                	.insn	2, 0x3d3d
+ 282:	5220                	.insn	2, 0x5220
+ 284:	5349                	.insn	2, 0x5349
+ 286:	20562d43          	.insn	4, 0x20562d43
+ 28a:	6f42                	.insn	2, 0x6f42
+ 28c:	552d746f          	jal	s0,d77de <__global_pointer+0xd6cfe>
+ 290:	2070                	.insn	2, 0x2070
+ 292:	7250                	.insn	2, 0x7250
+ 294:	7365636f          	jal	t1,569ca <__global_pointer+0x55eea>
+ 298:	6f4e2073          	csrs	0x6f4,t3
+ 29c:	6f432077          	.insn	4, 0x6f432077
+ 2a0:	706d                	.insn	2, 0x706d
+ 2a2:	656c                	.insn	2, 0x656c
+ 2a4:	6574                	.insn	2, 0x6574
+ 2a6:	3d20                	.insn	2, 0x3d20
+ 2a8:	3d3d                	.insn	2, 0x3d3d
+ 2aa:	3d3d                	.insn	2, 0x3d3d
+ 2ac:	0a3d                	.insn	2, 0x0a3d
+ 2ae:	3d3d                	.insn	2, 0x3d3d
+ 2b0:	3d3d                	.insn	2, 0x3d3d
+ 2b2:	3d3d                	.insn	2, 0x3d3d
+ 2b4:	3d3d                	.insn	2, 0x3d3d
+ 2b6:	3d3d                	.insn	2, 0x3d3d
+ 2b8:	3d3d                	.insn	2, 0x3d3d
+ 2ba:	3d3d                	.insn	2, 0x3d3d
+ 2bc:	3d3d                	.insn	2, 0x3d3d
+ 2be:	3d3d                	.insn	2, 0x3d3d
+ 2c0:	3d3d                	.insn	2, 0x3d3d
+ 2c2:	3d3d                	.insn	2, 0x3d3d
+ 2c4:	3d3d                	.insn	2, 0x3d3d
+ 2c6:	3d3d                	.insn	2, 0x3d3d
+ 2c8:	3d3d                	.insn	2, 0x3d3d
+ 2ca:	3d3d                	.insn	2, 0x3d3d
+ 2cc:	3d3d                	.insn	2, 0x3d3d
+ 2ce:	3d3d                	.insn	2, 0x3d3d
+ 2d0:	3d3d                	.insn	2, 0x3d3d
+ 2d2:	3d3d                	.insn	2, 0x3d3d
+ 2d4:	3d3d                	.insn	2, 0x3d3d
+ 2d6:	3d3d                	.insn	2, 0x3d3d
+ 2d8:	3d3d                	.insn	2, 0x3d3d
+ 2da:	3d3d                	.insn	2, 0x3d3d
+ 2dc:	3d3d                	.insn	2, 0x3d3d
+ 2de:	000a                	.insn	2, 0x000a
+
+Disassembly of section .comment:
+
+00000000 <.comment>:
+   0:	3a434347          	.insn	4, 0x3a434347
+   4:	2820                	.insn	2, 0x2820
+   6:	2029                	.insn	2, 0x2029
+   8:	3631                	.insn	2, 0x3631
+   a:	312e                	.insn	2, 0x312e
+   c:	302e                	.insn	2, 0x302e
+	...
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	3641                	.insn	2, 0x3641
+   2:	0000                	.insn	2, 0x0000
+   4:	7200                	.insn	2, 0x7200
+   6:	7369                	.insn	2, 0x7369
+   8:	01007663          	bgeu	zero,a6,14 <_isr_routine+0xc>
+   c:	002c                	.insn	2, 0x002c
+   e:	0000                	.insn	2, 0x0000
+  10:	1004                	.insn	2, 0x1004
+  12:	7205                	.insn	2, 0x7205
+  14:	3376                	.insn	2, 0x3376
+  16:	6932                	.insn	2, 0x6932
+  18:	7032                	.insn	2, 0x7032
+  1a:	5f31                	.insn	2, 0x5f31
+  1c:	326d                	.insn	2, 0x326d
+  1e:	3070                	.insn	2, 0x3070
+  20:	7a5f 6369 7273      	.insn	6, 0x727363697a5f
+  26:	7032                	.insn	2, 0x7032
+  28:	5f30                	.insn	2, 0x5f30
+  2a:	6d7a                	.insn	2, 0x6d7a
+  2c:	756d                	.insn	2, 0x756d
+  2e:	316c                	.insn	2, 0x316c
+  30:	3070                	.insn	2, 0x3070
+  32:	0800                	.insn	2, 0x0800
+  34:	0a01                	.insn	2, 0x0a01
+  36:	0b                	.byte	0x0b
