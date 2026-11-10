@@ -4,31 +4,28 @@
 
  */
 
- #include "vga.h"
+#include "vga.h"
 
+/* TODO: verify both addresses against the course memory map */
+#define VGA_FRAMEBUFFER_ADDR  0x08000000   /* pixel memory */
+#define VGA_CTRL_ADDR        0x04000100   /* buffer controller (unused for now) */
 
-void vga_clear_screen(uint16_t color) {
-    // Slå ihop två 16-bitars pixlar till ett 32-bitars ord
-    // Exempel: 0xFFFF blir 0xFFFFFFFF
-    uint32_t double_pixel = ((uint32_t)color << 16) | color;
+static volatile unsigned char *const framebuffer =
+    (volatile unsigned char *) VGA_FRAMEBUFFER_ADDR;
 
-    // Peka direkt mot VGA-minnet
-    volatile uint32_t *vga_mem = (volatile uint32_t *)VGA_PIXEL_BUF;
-
-    // 320 * 240 = 76 800 pixlar -> 38 400 st 32-bitars ord
-    uint32_t total_words = (VGA_WIDTH * VGA_HEIGHT) / 2;
-
-    for (uint32_t i = 0; i < total_words; i++) {
-        vga_mem[i] = double_pixel;
-    }
+void vga_clear(unsigned char color) {
+    for (int i = 0; i < VGA_WIDTH * VGA_HEIGHT; i++)
+        framebuffer[i] = color;
 }
 
-void vga_draw_pixel(int x, int y, uint16_t color) {
-    if (x < 0 || x >= VGA_WIDTH || y < 0 || y >= VGA_HEIGHT) {
-        return; // Rita inte utanför skärmens gränser
-    }
+void vga_set_pixel(int x, int y, unsigned char color) {
+    if (x < 0 || x >= VGA_WIDTH || y < 0 || y >= VGA_HEIGHT)
+        return;
+    framebuffer[y * VGA_WIDTH + x] = color;
+}
 
-    // Adressera som 16-bitars halfwords
-    volatile uint16_t *vga_mem = (volatile uint16_t *)VGA_PIXEL_BUF;
-    vga_mem[y * VGA_WIDTH + x] = color;
+void vga_fill_rect(int x, int y, int w, int h, unsigned char color) {
+    for (int j = y; j < y + h; j++)
+        for (int i = x; i < x + w; i++)
+            vga_set_pixel(i, j, color);
 }

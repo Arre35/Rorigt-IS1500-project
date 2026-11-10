@@ -1,21 +1,19 @@
 #ifndef VGA_H
 #define VGA_H
 
-#include <stdint.h>
+#define VGA_WIDTH   320
+#define VGA_HEIGHT  240
 
-// Skärmens upplösning enligt specifikationen
-#define VGA_WIDTH        320
-#define VGA_HEIGHT       240
+/* 8-bit colour: RRRGGGBB */
+#define VGA_RGB(r, g, b) ((unsigned char)((((r) & 7) << 5) | (((g) & 7) << 2) | ((b) & 3)))
+#define VGA_BLACK  0x00
+#define VGA_BLUE   0x03
+#define VGA_GREEN  0x1C
+#define VGA_RED    0xE0
+#define VGA_WHITE  0xFF
 
-// Minnesadressen för pixelbufferten från dokumentationen
-#define VGA_PIXEL_BUF    0x08000000
-
-// Färgdefinitioner (16-bit RGB565)
-#define COLOR_WHITE      0xFFFF
-#define COLOR_BLACK      0x0000
-
-// Funktionsdeklarationer
-void vga_clear_screen(uint16_t color);
-void vga_draw_pixel(int x, int y, uint16_t color);
+void vga_clear(unsigned char color);
+void vga_set_pixel(int x, int y, unsigned char color);
+void vga_fill_rect(int x, int y, int w, int h, unsigned char color);
 
 #endif
