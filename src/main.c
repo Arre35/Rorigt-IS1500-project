@@ -13,14 +13,17 @@ void handle_exception(unsigned cause)
 {}
 
 
-int main() {
-// 1. Rensa och fyll hela skärmen med vit färg
-    vga_clear();
-    // 2. Fastna i en evighetsloop så skärmen förblir vit
+int main(void) {
+    /* 1. Rensa hela skärmen med blå färg */
+    vga_clear(VGA_BLUE);
+
+    /* 2. Rita centrerat "ALHAMDULILLAH" i vitt */
+    vga_show_text();
+
+    /* 3. Fastna här så bilden ligger kvar */
     while (1) {
-        vga_clear();
-        vga_hello_world();
     }
 
+    return 0;
 }
 
