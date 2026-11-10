@@ -6,11 +6,12 @@
 
 #include "dtekv-lib.h"
 #include "hardware/vga.h"
-
+#include "hardware/timer.h"
 
 
 
 int main(void) {
+    timerinit();
     vga_clear(VGA_BLUE);
 
 

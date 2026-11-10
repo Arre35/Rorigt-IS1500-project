@@ -17,8 +17,7 @@ void handle_interrupt(unsigned cause) {
 
     //1 second
   if(timeout_counter > 9) {
-    
-
+    print("1 second has passed\n");
 
     timeout_counter = 0;
   }
