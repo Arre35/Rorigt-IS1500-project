@@ -3,6 +3,7 @@
 */
 
 #include "pipe.h"
+#include "timer.h"
 
 Pipe generate_pipe(Pipetype type) {
     Pipe pipe;
