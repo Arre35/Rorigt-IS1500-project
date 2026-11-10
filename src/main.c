@@ -4,10 +4,9 @@
 
  */
 
+#include "dtekv-lib.h"
 #include "hardware/vga.h"
 
-void handle_interrupt(unsigned cause) 
-{}
 
 
 
@@ -16,7 +15,6 @@ int main(void) {
 
 
     vga_show_text();
-
 
     while (1) {
     }

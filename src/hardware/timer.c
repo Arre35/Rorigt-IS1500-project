@@ -31,11 +31,10 @@ void handle_interrupt(unsigned cause) {
 }
 
 /* Add your code here for initializing interrupts. */
-void labinit(void) {  
+void timerinit(void) {  
   //100 ms interval and 30MHz gives us 3000000 cycles
   //3000000 in hex: 0x2DC6C0
 
-  enable_interrupt();
   //periodl register
   *(timer_pointer + 2) = 0xC6C0;
 
