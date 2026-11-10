@@ -12,7 +12,7 @@
 #define VGA_RED    0xE0
 #define VGA_WHITE  0xFF
 
-void vga_clear(unsigned char color);
+void vga_clear();
 void vga_set_pixel(int x, int y, unsigned char color);
 void vga_fill_rect(int x, int y, int w, int h, unsigned char color);
 
