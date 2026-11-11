@@ -29,7 +29,7 @@ void handle_interrupt(unsigned cause) {
   
 }
 
-/* Add your code here for initializing interrupts. */
+/* code for initializing interrupts. */
 void timerinit(void) {  
   //100 ms interval and 30MHz gives us 3000000 cycles
   //3000000 in hex: 0x2DC6C0
@@ -47,7 +47,7 @@ void timerinit(void) {
 
 }
 
-//Used to get a random seed since the timer is always updating its value
+//Used to get a random seed when the game starts
 unsigned int  get_timer_snapshot(void) {
     *(timer_pointer + 4) = 0;    
     unsigned int lo = *(timer_pointer + 4) & 0xFFFF;    
