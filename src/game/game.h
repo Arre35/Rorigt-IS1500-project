@@ -1,0 +1,16 @@
+#ifndef GAME_H
+#define GAME_H
+
+typedef enum {
+        MAIN_MENU,
+        IN_GAME,
+        GAME_OVER
+} GameState;
+
+void init_game();
+void game_tick();
+void start_level();
+
+
+
+#endif
