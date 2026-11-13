@@ -49,17 +49,22 @@ Pipe get_random_pipe() {
 }
 
 int get_outflow_side(Pipe pipe, int inflow_side) {
-    return 0;
+    int outflow_side;
+
+    if(pipe.type == PIPE_CROSSING) {
+        
+    }
 }
 
 int get_opposite_dir(int direction) {
     int opposite_direction;
 
-    switch(direction) {
-        case OPENING_UP: opposite_direction = OPENING_DOWN;
-        case OPENING_DOWN: opposite_direction = OPENING_UP;
-        case OPENING_LEFT: opposite_direction = OPENING_RIGHT;
-        case OPENING_RIGHT: opposite_direction = OPENING_LEFT;
+    //Down or left
+    if(direction > 2) {
+        opposite_direction  = (direction >> 2);
+    //Up or right
+    } else {
+        opposite_direction = (direction << 2);
     }
 
     return opposite_direction;
