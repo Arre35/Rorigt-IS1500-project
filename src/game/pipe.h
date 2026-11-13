@@ -39,6 +39,7 @@ int get_outflow_direction(Pipe pipe, int inflow_direction);
 int get_opposite_dir(int direction);
 void init_pipeline(PipeLine *q);
 Pipe get_next_pipe(PipeLine *q);
+unsigned int get_random_int();
 
 
 #endif

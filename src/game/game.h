@@ -7,6 +7,12 @@ typedef enum {
         GAME_OVER
 } GameState;
 
+typedef struct {
+    int x;
+    int y;
+    int outflow_direction;
+} Fluid;
+
 void init_game();
 void game_tick();
 void start_level();

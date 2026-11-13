@@ -17,6 +17,9 @@ int main(void) {
     vga_clear(VGA_BLUE);
     vga_show_text();
 
+    start_level();
+
+
     while(!exitGame) {
         game_tick();
     }

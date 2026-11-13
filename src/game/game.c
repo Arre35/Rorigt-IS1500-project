@@ -4,6 +4,7 @@
 
 */
 
+#include "dtekv-lib.h"
 #include "game.h"
 #include "pipe.h"
 #include "../hardware/timer.h"
@@ -13,6 +14,7 @@
 
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
+static Fluid fluid;
 
 
 //Initialize game, boot to main menu
@@ -35,6 +37,18 @@ void initialize_grid(){
     }
 }
 
+void generate_start_point() {
+    int x = (get_random_int() % (ROWS - 2)) + 1;
+    int y = (get_random_int() % (COLS -2)) + 1;
+    int outflow_direction = 1 << (get_random_int() % 4);
+    fluid.x = x;
+    fluid.y = y;
+    fluid.outflow_direction = outflow_direction;
+    grid[x][y] = generate_pipe(outflow_direction);
+    grid[x][y].has_fluid = 1;
+    //Graphically place the starting point
+}
+
 
 //When the player clicks on start game in the menu
 void start_level() {
@@ -45,4 +59,6 @@ void start_level() {
 
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
+
+    generate_start_point();
 }

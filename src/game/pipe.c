@@ -26,6 +26,16 @@ void set_random_seed(unsigned int seed) {
     random_int = seed;
 }
 
+unsigned int get_random_int() {
+    //Randomizing technique called XOR-shift. Each shift, random_int becomes a new number and there is no repetition
+    //until it has cycled between all possbile integers. Since the starting seed is "random", this generates pseudorandom numbers.
+    random_int ^= random_int << 13;
+    random_int ^= random_int >> 17;
+    random_int ^= random_int << 5;
+
+    return random_int;
+}
+
 Pipe generate_pipe(Pipetype type) {
     Pipe pipe;
     pipe.type = type;
@@ -34,12 +44,6 @@ Pipe generate_pipe(Pipetype type) {
 }
 
 Pipe get_random_pipe() {
-
-    //Randomizing technique called XOR-shift. Each shift, random_int becomes a new number and there is no repetition
-    //until it has cycled between all possbile integers. Since the starting seed is "random", this generates pseudorandom numbers.
-    random_int ^= random_int << 13;
-    random_int ^= random_int >> 17;
-    random_int ^= random_int << 5;
 
     Pipetype random_pipe_type = usable_types[random_int % 7]; //There are 7 different usable pipe types
 
