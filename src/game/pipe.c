@@ -52,8 +52,11 @@ int get_outflow_side(Pipe pipe, int inflow_side) {
     int outflow_side;
 
     if(pipe.type == PIPE_CROSSING) {
-        
+        outflow_side = get_opposite_dir(inflow_side);
+    } else {
+        outflow_side = pipe.type ^ inflow_side;
     }
+    return outflow_side;
 }
 
 int get_opposite_dir(int direction) {
