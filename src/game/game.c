@@ -82,7 +82,7 @@ void start_level() {
     //Gives the current timer snapshot as a random seed for pipe.c to use
     unsigned int timer_snapshot = get_timer_snapshot();
     set_random_seed(timer_snapshot);
-    printdec(timer_snapshot);
+    print_dec(timer_snapshot);
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
 

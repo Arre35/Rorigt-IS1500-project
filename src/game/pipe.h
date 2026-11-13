@@ -8,12 +8,6 @@
 #define OPENING_LEFT    0b1000
 
 
-//Queue for incoming pipes
-typedef struct {
-    Pipe items[5];
-    int front;
-} PipeLine;
-
 typedef enum {
    PIPE_NONE = 0, 
    PIPE_HORIZONTAL = 0xa,
@@ -22,7 +16,8 @@ typedef enum {
    PIPE_CORNER_UR = 0x3,
    PIPE_CORNER_DL = 0xc,
    PIPE_CORNER_DR = 0x6,
-   PIPE_CROSSING = 0xf
+   PIPE_CROSSING = 0xf,
+    //Should have only the value of its outflow direction
 
 } Pipetype;
 
@@ -30,6 +25,12 @@ typedef struct {
     Pipetype type;
     int has_fluid;
 } Pipe;
+
+//Queue for incoming pipes
+typedef struct {
+    Pipe items[5];
+    int front;
+} PipeLine;
 
 
 void set_random_seed(unsigned int seed);
