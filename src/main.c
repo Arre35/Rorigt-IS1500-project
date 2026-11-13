@@ -9,14 +9,18 @@
 #include "hardware/timer.h"
 #include "game/game.h"
 
+int exitGame = 0;
 
 int main(void) {
     timerinit();
+
     vga_clear(VGA_BLUE);
     vga_show_text();
 
-    while (1) {
+    while(!exitGame) {
+        game_tick();
     }
+
 
     return 0;
 }
