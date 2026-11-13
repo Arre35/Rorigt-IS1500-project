@@ -72,3 +72,26 @@ int get_opposite_dir(int direction) {
 
     return opposite_direction;
 }
+
+
+//Below is adapted boilerplate code for a Queue datatype, borrowed from: https://www.geeksforgeeks.org/c/queue-in-c/
+
+void init_pipeline(PipeLine *q)
+{
+    q->front = 0;
+    for(int i = 0; i < 5; i++) {
+        q->items[i] = get_random_pipe();
+    }
+   
+}
+
+// Function to remove an element from the queue and return that element (Dequeue
+// operation)
+Pipe get_next_pipe(PipeLine *q)
+{
+    Pipe current = q->items[q->front];
+    q->items[q->front] = get_random_pipe();
+    q->front = (q->front + 1) % 5; 
+
+    return current;
+}

@@ -7,6 +7,13 @@
 #define OPENING_DOWN    0b0100
 #define OPENING_LEFT    0b1000
 
+
+//Queue for incoming pipes
+typedef struct {
+    Pipe items[5];
+    int front;
+} PipeLine;
+
 typedef enum {
    PIPE_NONE = 0, 
    PIPE_HORIZONTAL = 0xa,
@@ -30,6 +37,8 @@ Pipe generate_pipe(Pipetype type);
 Pipe get_random_pipe();
 int get_outflow_direction(Pipe pipe, int inflow_direction);
 int get_opposite_dir(int direction);
+void init_pipeline(PipeLine *q);
+Pipe get_next_pipe(PipeLine *q);
 
 
 #endif
