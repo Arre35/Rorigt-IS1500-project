@@ -1,112 +1,53 @@
 /* vga.c
-   Arvid Björne & Theodor Poli
+   Arvid Björne
 */
 
 #include "vga.h"
+#include "../res/sprites.h"
 
-static volatile unsigned char *const framebuffer =
-    (volatile unsigned char *) VGA_FRAMEBUFFER_ADDR;
+//Pointer to screenbuffer. 320 x 240 pixels
+static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x08000000; 
 
-void vga_clear(unsigned char color) {
-    for (int i = 0; i < VGA_WIDTH * VGA_HEIGHT; i++) {
-        framebuffer[i] = color;
-    }
+void vga_fill_screen(unsigned char color) {
+    for(int y = 0; y < VGA_HEIGHT; y++) {
+        for(int x = 0; x < VGA_WIDTH; x++) {
+            screenbuffer[y * VGA_WIDTH + x] = color;
+        }
+    } 
 }
 
 void vga_set_pixel(int x, int y, unsigned char color) {
-    if (x < 0 || x >= VGA_WIDTH || y < 0 || y >= VGA_HEIGHT)
+    if(x < 0 || x >= VGA_WIDTH || y < 0 || y >= VGA_HEIGHT) {
         return;
-    framebuffer[y * VGA_WIDTH + x] = color;
+    }
+    screenbuffer[y * VGA_WIDTH + x] = color;
 }
 
 unsigned char vga_get_pixel(int x, int y) {
-    if (x < 0 || x >= VGA_WIDTH || y < 0 || y >= VGA_HEIGHT)
-        return VGA_BLACK;
-    return framebuffer[y * VGA_WIDTH + x];
+    return screenbuffer[y * VGA_WIDTH + x];
 }
 
-void vga_fill_rect(int x, int y, int w, int h, unsigned char color) {
-    for (int j = y; j < y + h; j++) {
-        if (j < 0 || j >= VGA_HEIGHT) continue;
-        for (int i = x; i < x + w; i++) {
-            if (i < 0 || i >= VGA_WIDTH) continue;
-            framebuffer[j * VGA_WIDTH + i] = color;
+//Draw a filled rectangle. starting top left corner (x,y) to bottom right corner (u, v)
+void vga_draw_rect(int x, int y, int u, int v, unsigned char color) {
+    for(int y_st = y; y_st < v; y_st++) {
+        for(int x_st = x; x_st < u; x_st++) {
+
+            vga_set_pixel(x_st, y_st, color);
         }
-    }
+    } 
 }
 
-#define FONT_W 5
-#define FONT_H 7
+//Draw a sprite, which is represented as a sequence of pixels
+void vga_draw_sprite(int x, int y, int sprite_width, int sprite_height, unsigned char *pixel_arr) {
+    for(int  y0 = 0; y0 < sprite_height; y0++) {
+        for(int x0 = 0; x0 < sprite_width; x0++) {
 
-static const unsigned char font[26][FONT_H] = {
-    {0x0E,0x11,0x11,0x1F,0x11,0x11,0x11}, /* A */
-    {0x1E,0x11,0x11,0x1E,0x11,0x11,0x1E}, /* B */
-    {0x0E,0x11,0x10,0x10,0x10,0x11,0x0E}, /* C */
-    {0x1E,0x11,0x11,0x11,0x11,0x11,0x1E}, /* D */
-    {0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F}, /* E */
-    {0x1F,0x10,0x10,0x1E,0x10,0x10,0x10}, /* F */
-    {0x0E,0x11,0x10,0x17,0x11,0x11,0x0F}, /* G */
-    {0x11,0x11,0x11,0x1F,0x11,0x11,0x11}, /* H */
-    {0x0E,0x04,0x04,0x04,0x04,0x04,0x0E}, /* I */
-    {0x07,0x02,0x02,0x02,0x02,0x12,0x0C}, /* J */
-    {0x11,0x12,0x14,0x18,0x14,0x12,0x11}, /* K */
-    {0x10,0x10,0x10,0x10,0x10,0x10,0x1F}, /* L */
-    {0x11,0x1B,0x15,0x15,0x11,0x11,0x11}, /* M */
-    {0x11,0x11,0x19,0x15,0x13,0x11,0x11}, /* N */
-    {0x0E,0x11,0x11,0x11,0x11,0x11,0x0E}, /* O */
-    {0x1E,0x11,0x11,0x1E,0x10,0x10,0x10}, /* P */
-    {0x0E,0x11,0x11,0x11,0x15,0x12,0x0D}, /* Q */
-    {0x1E,0x11,0x11,0x1E,0x14,0x12,0x11}, /* R */
-    {0x0F,0x10,0x10,0x0E,0x01,0x01,0x1E}, /* S */
-    {0x1F,0x04,0x04,0x04,0x04,0x04,0x04}, /* T */
-    {0x11,0x11,0x11,0x11,0x11,0x11,0x0E}, /* U */
-    {0x11,0x11,0x11,0x11,0x11,0x0A,0x04}, /* V */
-    {0x11,0x11,0x11,0x15,0x15,0x1B,0x11}, /* W */
-    {0x11,0x11,0x0A,0x04,0x0A,0x11,0x11}, /* X */
-    {0x11,0x11,0x0A,0x04,0x04,0x04,0x04}, /* Y */
-    {0x1F,0x01,0x02,0x04,0x08,0x10,0x1F}, /* Z */
-};
+            unsigned char current_pixel_color = pixel_arr[y0 * sprite_width + x0];
 
-static const unsigned char *get_glyph(char c) {
-    if (c >= 'a' && c <= 'z')
-        c = c - 'a' + 'A';           /* små bokstäver ritas som stora */
-    if (c >= 'A' && c <= 'Z')
-        return font[c - 'A'];
-    return 0;                        /* mellanslag / okänt tecken: rita inget */
-}
+            if(current_pixel_color != VGA_TRANSPARENT) {
 
-void vga_draw_char(int x, int y, char c, int scale, unsigned char color) {
-    const unsigned char *glyph = get_glyph(c);
-    if (!glyph)
-        return;
-
-    for (int row = 0; row < FONT_H; row++) {
-        for (int col = 0; col < FONT_W; col++) {
-            if (glyph[row] & (1 << (FONT_W - 1 - col))) {
-                vga_fill_rect(x + col * scale, y + row * scale, scale, scale, color);
-            }
+                vga_set_pixel(x + x0, y + y0, current_pixel_color);
+            }  
         }
-    }
-}
-
-void vga_draw_string(int x, int y, const char *s, int scale, unsigned char color) {
-    for (; *s; s++) {
-        vga_draw_char(x, y, *s, scale, color);
-        x += (FONT_W + 1) * scale;
-    }
-}
-
-void vga_show_text(void) {
-    const char *msg = "HEJ HEJ";
-    const int scale = 3;
-
-    int len = 0;
-    while (msg[len])
-        len++;
-
-    int text_w = len * (FONT_W + 1) * scale - scale;
-    int text_h = FONT_H * scale;
-
-    vga_draw_string((VGA_WIDTH - text_w) / 2, (VGA_HEIGHT - text_h) / 2,
-                    msg, scale, VGA_WHITE);
+    } 
 }

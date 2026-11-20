@@ -7,23 +7,20 @@
 
 #define VGA_WIDTH             320
 #define VGA_HEIGHT            240
-#define VGA_FRAMEBUFFER_ADDR  0x08000000
-#define VGA_CTRL_ADDR         0x04000100
 
-/* 8-bit färger */
-#define VGA_BLACK             0x00
+//Colors in 8-bit rgb format
+#define VGA_TRANSPARENT       0x00 //Used as a transparent pixel indicator
+#define VGA_BLACK             0x01
 #define VGA_BLUE              0x03
 #define VGA_GREEN             0x1C
 #define VGA_RED               0xE0
 #define VGA_WHITE             0xFF
 
-/* Funktionsdeklarationer */
-void vga_clear(unsigned char color);
-void vga_set_pixel(int x, int y, unsigned char color);
-unsigned char vga_get_pixel(int x, int y);
-void vga_fill_rect(int x, int y, int w, int h, unsigned char color);
-void vga_draw_char(int x, int y, char c, int scale, unsigned char color);
-void vga_draw_string(int x, int y, const char *s, int scale, unsigned char color);
-void vga_show_text(void);
 
-#endif /* VGA_H */
+void vga_fill_screen(unsigned char color)
+void vga_set_pixel(int x, int y, unsigned char color)
+unsigned char vga_get_pixel(int x, int y)
+void vga_draw_rect(int x, int y, int u, int v, unsigned char color)
+void vga_draw_sprite(int x, int y, int sprite_width, int sprite_height, unsigned char *pixel_arr)
+
+#endif
