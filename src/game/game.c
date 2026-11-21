@@ -15,11 +15,36 @@
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 static Fluid fluid;
-
+static Position current_square;
 
 //Initialize game, boot to main menu
 void init_game() {
+    current_square = (Position){0, 0};
+    initialize_grid();
+}
 
+void move_up() {
+    if (current_square.row > 0) {
+        current_square.row--;
+    }
+}
+
+void move_down() {
+    if (current_square.row < ROWS - 1) {
+        current_square.row++;
+    }
+}
+
+void move_left() {
+    if (current_square.col > 0) {
+        current_square.col--;
+    }
+}
+
+void move_right() {
+    if (current_square.col < COLS - 1) {
+        current_square.col++;
+    }
 }
 
 //Updates each tick

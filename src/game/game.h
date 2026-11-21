@@ -13,10 +13,17 @@ typedef struct {
     int outflow_direction;
 } Fluid;
 
+typedef struct {
+    int row;
+    int col;
+} Position;
+
 void init_game();
 void game_tick();
 void start_level();
-
-
+void move_up();
+void move_down();
+void move_left();
+void move_right();
 
 #endif
