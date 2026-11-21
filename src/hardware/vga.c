@@ -37,7 +37,7 @@ void vga_draw_rect(int x, int y, int u, int v, unsigned char color) {
     } 
 }
 
-//Draw a sprite, which is represented as a sequence of pixels
+//Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
 void vga_draw_sprite(int x, int y, int sprite_width, int sprite_height, unsigned char *pixel_arr) {
     for(int  y0 = 0; y0 < sprite_height; y0++) {
         for(int x0 = 0; x0 < sprite_width; x0++) {
