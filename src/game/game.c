@@ -1,7 +1,5 @@
 /*
-
-
-
+    Arvid Björne & Theodor Poli
 */
 
 #include "dtekv-lib.h"
@@ -19,8 +17,16 @@ static Position current_square;
 
 //Initialize game, boot to main menu
 void init_game() {
-    current_square = (Position){0, 0};
-    initialize_grid();
+    //Gives the current timer snapshot as a random seed for pipe.c to use
+    unsigned int timer_snapshot = get_timer_snapshot();
+    set_random_seed(timer_snapshot);
+    print_dec(timer_snapshot);
+    //Fill the pipeline with 5 random pipes
+    init_pipeline(&pipe_line);
+
+    initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
+    generate_start_point(); // Generate a starting point for the fluid to flow from
+    current_square = (Position){0, 0}; // Start at the top-left corner of the grid
 }
 
 void move_up() {
@@ -47,12 +53,21 @@ void move_right() {
     }
 }
 
+void place_pipe() {
+    if (grid[current_square.row][current_square.col].has_fluid) { //the pipe has fluid in it, cannot place a new pipe here
+            return; // Could add an animation or sound effect here to indicate that the pipe cannot be placed
+    }
+    Pipe next_pipe = get_next_pipe(&pipe_line); //Pop the next pipe from pipeline
+    grid[current_square.row][current_square.col] = next_pipe;
+    //Graphically place the pipe on the screen
+}
+
+
+
 //Updates each tick
 void game_tick() {
     
 }
-
-
 
 void initialize_grid(){
     for (int i = 0; i < ROWS; i++) {
@@ -104,13 +119,9 @@ void print_grid(void) {
 //When the player clicks on start game in the menu
 void start_level() {
 
-    //Gives the current timer snapshot as a random seed for pipe.c to use
-    unsigned int timer_snapshot = get_timer_snapshot();
-    set_random_seed(timer_snapshot);
-    print_dec(timer_snapshot);
-    //Fill the pipeline with 5 random pipes
-    init_pipeline(&pipe_line);
+    initialize_grid();
 
-    generate_start_point();
+
+    
     print_grid();
 }
