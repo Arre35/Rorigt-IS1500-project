@@ -18,7 +18,7 @@ int main(void) {
     vga_fill_screen(0x01);
 
     for(int i = 0; i < 10; i++) {
-        vga_draw_sprite(i*20 + 10, 50, 24, 24, sprite_empty_square.pixels_arr);
+        vga_draw_sprite(i*20 + 10, 50, 20, 20, sprite_empty_square.pixels_arr);
     }
 
     while (1) {
