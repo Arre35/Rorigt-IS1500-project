@@ -17,11 +17,7 @@ int main(void) {
 
     vga_fill_screen(0x01);
 
-    for(int j = 0; j < 7; j++) {
-        for(int i = 0; i < 10; i++) {
-            vga_draw_sprite(i*20 + 10, j*20 + 10, 20, 20, sprite_empty_square.pixels_arr);
-        }
-    }
+    vga_draw_grid(10, 10, 10, 7);
 
 
     while (1) {

@@ -37,12 +37,13 @@ void vga_draw_rect(int x, int y, int u, int v, unsigned char color) {
     } 
 }
 
-//Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
-void vga_draw_sprite(int x, int y, int sprite_width, int sprite_height, unsigned char *pixel_arr) {
-    for(int  y0 = 0; y0 < sprite_height; y0++) {
-        for(int x0 = 0; x0 < sprite_width; x0++) {
 
-            unsigned char current_pixel_color = pixel_arr[y0 * sprite_width + x0];
+//Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
+void vga_draw_sprite(int x, int y, Sprite sprite) {
+    for(int  y0 = 0; y0 < sprite.height; y0++) {
+        for(int x0 = 0; x0 < sprite.width; x0++) {
+
+            unsigned char current_pixel_color = sprite.pixels_arr[y0 * sprite_width + x0];
 
             if(current_pixel_color != VGA_TRANSPARENT) {
 
@@ -50,4 +51,13 @@ void vga_draw_sprite(int x, int y, int sprite_width, int sprite_height, unsigned
             }  
         }
     } 
+}
+
+//Draws a grid of empty boxes. Starting from top left corner x,y. Grid has (m x n) boxes. Standard game is 10x7
+void vga_draw_grid(int x, int y, int m, int n) {
+    for(int j = 0; j < n; j++) {
+        for(int i = 0; i < m; i++) {
+            vga_draw_sprite(i * 20, j * 20, sprite_empty_square);
+        }
+    }
 }
