@@ -190,31 +190,31 @@ unsigned char pixels_pipe_corner_dr[24 * 24] = {
 };
 
 Sprite sprite_empty_square = {
-    .pixels_arr = pixels_empty_square;
-    .width = 24;
-    .height = 24;
+    .pixels_arr = pixels_empty_square,
+    .width = 24,
+    .height = 24
 };
 
 Sprite sprite_pipe_corner_ul = {
-    .pixels_arr = pixels_pipe_corner_ul;
-    .width = 24;
-    .height = 24;
+    .pixels_arr = pixels_pipe_corner_ul,
+    .width = 24,
+    .height = 24
 };
 
 Sprite sprite_pipe_corner_ur = {
-    .pixels_arr = pixels_pipe_corner_ur;
-    .width = 24;
+    .pixels_arr = pixels_pipe_corner_ur,
+    .width = 24,
     .height = 24;
 };
 
 Sprite sprite_pipe_corner_dl = {
-    .pixels_arr = pixels_pipe_corner_dl;
-    .width = 24;
-    .height = 24;
+    .pixels_arr = pixels_pipe_corner_dl,
+    .width = 24,
+    .height = 24
 };
 
 Sprite sprite_pipe_corner_dr = {
-    .pixels_arr = pixels_pipe_corner_dr;
-    .width = 24;
-    .height = 24;
+    .pixels_arr = pixels_pipe_corner_dr,
+    .width = 24,
+    .height = 24
 };
