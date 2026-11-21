@@ -43,7 +43,7 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
     for(int  y0 = 0; y0 < sprite.height; y0++) {
         for(int x0 = 0; x0 < sprite.width; x0++) {
 
-            unsigned char current_pixel_color = sprite.pixels_arr[y0 * sprite_width + x0];
+            unsigned char current_pixel_color = sprite.pixels_arr[y0 * sprite.width + x0];
 
             if(current_pixel_color != VGA_TRANSPARENT) {
 

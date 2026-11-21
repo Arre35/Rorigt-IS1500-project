@@ -21,6 +21,7 @@ void vga_fill_screen(unsigned char color);
 void vga_set_pixel(int x, int y, unsigned char color);
 unsigned char vga_get_pixel(int x, int y);
 void vga_draw_rect(int x, int y, int u, int v, unsigned char color);
-void vga_draw_sprite(int x, int y, int sprite_width, int sprite_height, unsigned char *pixel_arr);
+void vga_draw_sprite(int x, int y, Sprite sprite);
+void vga_draw_grid(int x, int y, int m, int n);
 
 #endif
