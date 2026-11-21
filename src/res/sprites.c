@@ -204,7 +204,7 @@ Sprite sprite_pipe_corner_ul = {
 Sprite sprite_pipe_corner_ur = {
     .pixels_arr = pixels_pipe_corner_ur,
     .width = 24,
-    .height = 24;
+    .height = 24
 };
 
 Sprite sprite_pipe_corner_dl = {
