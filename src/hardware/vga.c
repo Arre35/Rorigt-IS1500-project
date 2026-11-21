@@ -57,7 +57,7 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
 void vga_draw_grid(int x, int y, int m, int n) {
     for(int j = 0; j < n; j++) {
         for(int i = 0; i < m; i++) {
-            vga_draw_sprite(i * 20, j * 20, sprite_empty_square);
+            vga_draw_sprite(i * 20 + x, j * 20 + y, sprite_empty_square);
         }
     }
 }
