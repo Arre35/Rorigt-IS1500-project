@@ -45,7 +45,7 @@ Pipe generate_pipe(Pipetype type) {
 
 Pipe get_random_pipe() {
 
-    Pipetype random_pipe_type = usable_types[random_int % 7]; //There are 7 different usable pipe types
+    Pipetype random_pipe_type = usable_types[get_random_int() % 7]; //There are 7 different usable pipe types
 
     Pipe random_pipe = generate_pipe(random_pipe_type);
     

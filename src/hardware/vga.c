@@ -153,7 +153,7 @@ void vga_draw_pipeline_inner(PipeLine *pl) {
 }
 
 //Drop down animation
-//Draws a black rectangle in the bottom and triggers the animation
+//Draws a black rectangle in the bottom square and triggers the animation
 void vga_refresh_pipeline() {
     vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 80, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 100, VGA_BLACK);
     pipeline_animation_phase = 1;
@@ -164,5 +164,5 @@ void vga_refresh_pipeline() {
 
 //TBC
 void vga_draw_main_menu() {
-    
+
 }
