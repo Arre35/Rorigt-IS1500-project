@@ -5,7 +5,7 @@
 
 #include "timer.h"
 #include "dtekv-lib.h"
-
+#include "../game/game.h"
 
 
 
@@ -16,7 +16,7 @@ int timeout_counter = 0;
 void handle_interrupt(unsigned cause) {
 
     //1 second
-  if(timeout_counter > 9) {
+  if(timeout_counter > 49) {
     print("1 second has passed\n");
 
     timeout_counter = 0;
@@ -25,20 +25,21 @@ void handle_interrupt(unsigned cause) {
   timeout_counter++;
 
   *timer_pointer = *timer_pointer & 0xfffffff0;
-  
+
+  game_tick();
   
 }
 
 /* code for initializing interrupts. */
 void timerinit(void) {  
-  //100 ms interval and 30MHz gives us 3000000 cycles
-  //3000000 in hex: 0x2DC6C0
+  //20 ms interval and 30MHz gives us 600000 cycles
+  //600000 in hex: 0x927C0
 
   //periodl register
-  *(timer_pointer + 2) = 0xC6C0;
+  *(timer_pointer + 2) = 0x27C0;
 
   //periodh register
-  *(timer_pointer + 3) = 0x2D;
+  *(timer_pointer + 3) = 0x9;
 
   //control register, set to start and cont and ito
   *(timer_pointer + 1) = 0x7;
