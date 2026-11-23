@@ -8,6 +8,7 @@
 #include "hardware/vga.h"
 #include "hardware/timer.h"
 #include "res/sprites.h"
+#include "game/game.h"
 
 
 

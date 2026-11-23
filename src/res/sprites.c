@@ -748,70 +748,70 @@ Sprite sprite_pipe_crossing = {
     .pixels_arr = pixels_pipe_crossing,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_start_pipe_down = {
     .pixels_arr = pixels_start_pipe_down,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_start_pipe_up = {
     .pixels_arr = pixels_start_pipe_up,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_start_pipe_right = {
     .pixels_arr = pixels_start_pipe_right,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_start_pipe_left = {
     .pixels_arr = pixels_start_pipe_left,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_selector_0 = {
     .pixels_arr = pixels_selector_0,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_selector_1 = {
     .pixels_arr = pixels_selector_1,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_selector_2 = {
     .pixels_arr = pixels_selector_2,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_selector_3 = {
     .pixels_arr = pixels_selector_3,
     .width = 20,
     .height = 20    
-}
+};
 
 Sprite sprite_pipeline_frame_left = {
     .pixels_arr = pixels_pipeline_frame_left,
     .width = 4,
     .height = 104    
-}
+};
 
 Sprite sprite_pipeline_frame_right = {
     .pixels_arr = pixels_pipeline_frame_right,
     .width = 4,
     .height = 104    
-}
+};
 
 Sprite sprite_pipeline_frame_bottom = {
     .pixels_arr = pixels_pipeline_frame_bottom,
     .width = 20,
     .height = 4    
-}
+};

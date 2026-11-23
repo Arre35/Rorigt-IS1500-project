@@ -6,6 +6,7 @@
 #define VGA_H
 
 #include "../res/sprites.h"
+#include "../game/pipe.h"
 
 #define VGA_WIDTH             320
 #define VGA_HEIGHT            240
@@ -38,7 +39,7 @@ void vga_draw_grid(int m, int n);
 void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type);
 void vga_draw_pipe(int m, int n, Pipetype pipe_type);
 void vga_draw_pipeline_frame();
-void vga_draw_pipeline_inner(PipeLine *pl)
+void vga_draw_pipeline_inner(PipeLine *pl);
 void vga_refresh_pipeline();
 void vga_draw_main_menu();
 

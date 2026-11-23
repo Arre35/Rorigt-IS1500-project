@@ -17,6 +17,8 @@ typedef struct {
     int outflow_direction;
 } Fluid;
 
+Extern Fluid fluid;
+
 void init_game();
 void game_tick();
 void start_level();
