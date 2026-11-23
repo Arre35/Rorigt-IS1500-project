@@ -8,6 +8,7 @@
 
 //Pointer to screenbuffer. 320 x 240 pixels
 static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x08000000; 
+int pipeline_animation_phase = 0;
 
 void vga_fill_screen(unsigned char color) {
     for(int y = 0; y < VGA_HEIGHT; y++) {
@@ -42,7 +43,16 @@ void vga_draw_rect(int x, int y, int u, int v, unsigned char color) {
 //Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
 void vga_draw_sprite(int x, int y, Sprite sprite) {
     for(int  y0 = 0; y0 < sprite.height; y0++) {
+
+        if(y + y0 < 0 || y + y0 >= 240) { //Do not do anything if pixels are out of bounds of the screen
+            continue;
+        }
+
         for(int x0 = 0; x0 < sprite.width; x0++) {
+
+            if(x + x0 < 0 || x + x0 >= 320) { //Do not do anything if pixels are out of bounds of the screen
+                continue;
+            }
 
             unsigned char current_pixel_color = sprite.pixels_arr[y0 * sprite.width + x0];
 
@@ -82,47 +92,74 @@ void vga_draw_grid(int m, int n) {
     }
 }
 
+static void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type) {
+    switch(pipe_type) {
+        case PIPE_CORNER_UL:
+            vga_draw_sprite(x, y, sprite_pipe_corner_ul);
+            break;
+        case PIPE_CORNER_UR: 
+            vga_draw_sprite(x, y, sprite_pipe_corner_ur);
+            break;
+        case PIPE_CORNER_DL: 
+            vga_draw_sprite(x, y, sprite_pipe_corner_dl);
+            break;
+        case PIPE_CORNER_DR: 
+            vga_draw_sprite(x, y, sprite_pipe_corner_dr);
+            break;
+        case PIPE_VERTICAL: 
+            vga_draw_sprite(x, y, sprite_pipe_vertical);
+            break;
+        case PIPE_HORIZONTAL: 
+            vga_draw_sprite(x, y, sprite_pipe_horizontal);
+            break;
+        case PIPE_CROSSING: 
+            vga_draw_sprite(x, y, sprite_pipe_crossing);
+            break;
+    }
+}
+
+//(m,n) are the grid square coordinates, not pixels
+void vga_draw_pipe(int m, int n, Pipetype pipe_type) {
+    int x = VGA_GRID_POS.x + m * 20;
+    int y = VGA_GRID_POS.y + n * 20;
+    vga_draw_pipe_at_pixel(x, y, pipe_type);
+}
+
 void vga_draw_pipeline_frame() {
     vga_draw_sprite(VGA_PIPELINE_POS.x, VGA_PIPELINE_POS.y, sprite_pipeline_frame_left);
     vga_draw_sprite(VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y, sprite_pipeline_frame_right);
     vga_draw_sprite(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 100, sprite_pipeline_frame_bottom);
 }
 
-void vga_draw_pipeline() {
+//phase = animation phase
+void vga_draw_pipeline_inner(PipeLine *pl) {
+    int offset_y = -20 + (pipeline_animation_phase * 2);
 
+    vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 100, VGA_BLACK);
+
+    for(int i = 0; i < 5; i++) {
+        int pipeline_index = (pl->front + i) % 5;
+        int pipe_y = VGA_PIPELINE_POS.y + offset_y + (20 * (4 - i)); 
+
+        vga_draw_sprite(VGA_PIPELINE_POS.x + 4, pipe_y, sprite_empty_square);
+        vga_draw_pipe_at_pixel(VGA_PIPELINE_POS.x + 4, pipe_y, pl->items[pipeline_index].type);
+    }
+
+    pipeline_animation_phase++;
+
+    if(pipeline_animation_phase > 10) {
+        pipeline_animation_phase = 0;
+    }
 }
 
 //Drop down animation
+//Draws a black rectangle in the bottom and triggers the animation
 void vga_refresh_pipeline() {
-    
+    vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 80, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 100, VGA_BLACK);
+    pipeline_animation_phase = 1;
 }
 
-//(m,n) are the grid square coordinates, not pixels
-void vga_draw_pipe(int m, int n, Pipetype pipe_type) {
-    switch(pipe_type) {
-        case PIPE_CORNER_UL:
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_ul);
-            break;
-        case PIPE_CORNER_UR: 
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_ur);
-            break;
-        case PIPE_CORNER_DL: 
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_dl);
-            break;
-        case PIPE_CORNER_DR: 
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_dr);
-            break;
-        case PIPE_VERTICAL: 
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_vertical);
-            break;
-        case PIPE_HORIZONTAL: 
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_horizontal);
-            break;
-        case PIPE_CROSSING: 
-            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_crossing);
-            break;
-    }
-}
+
 
 
 //TBC

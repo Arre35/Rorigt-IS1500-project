@@ -63,7 +63,9 @@ void place_pipe() {
 
 //Updates each tick
 void game_tick() {
-    
+    if(pipeline_animation_phase > 0) {
+        vga_draw_pipeline_inner(&pipe_line);
+    }
 }
 
 void initialize_grid(){
@@ -123,12 +125,16 @@ void start_level() {
 
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
-    vga_draw_pipeline();
+    vga_draw_pipeline_frame();
+    vga_draw_pipeline_inner(&pipe_line);
+    vga_refresh_pipeline();
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point(); // Generate a starting point for the fluid to flow from
     vga_draw_grid(ROWS, COLS);
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
+
+
     
     print_grid();
 }

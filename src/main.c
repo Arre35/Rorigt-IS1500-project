@@ -17,7 +17,10 @@ int main(void) {
 
     vga_fill_screen(0x01);
 
-    vga_draw_grid(10, 10, 10, 7);
+
+    start_level();
+
+
 
 
     while (1) {
