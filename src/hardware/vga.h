@@ -11,12 +11,22 @@
 #define VGA_HEIGHT            240
 
 //Colors in 8-bit rgb format
-#define VGA_TRANSPARENT       0x00 //Used as a transparent pixel indicator
-#define VGA_BLACK             0x01
+#define VGA_TRANSPARENT       0xE3 //Used as a transparent pixel indicator
+#define VGA_BLACK             0x00
 #define VGA_BLUE              0x03
 #define VGA_GREEN             0x1C
 #define VGA_RED               0xE0
 #define VGA_WHITE             0xFF
+
+typedef struct {
+    int x;
+    int y; 
+} Point;
+
+#define VGA_PIPELINE_POS    (Point) {70, 0} //Exempel
+#define VGA_GRID_POS        (Point) {100, 30} //Ex
+
+
 
 
 void vga_fill_screen(unsigned char color);
@@ -24,6 +34,9 @@ void vga_set_pixel(int x, int y, unsigned char color);
 unsigned char vga_get_pixel(int x, int y);
 void vga_draw_rect(int x, int y, int u, int v, unsigned char color);
 void vga_draw_sprite(int x, int y, Sprite sprite);
-void vga_draw_grid(int x, int y, int m, int n);
+void vga_draw_grid(int m, int n);
+void vga_draw_pipeline_frame();
+void vga_draw_pipeline();
+void vga_draw_main_menu();
 
 #endif

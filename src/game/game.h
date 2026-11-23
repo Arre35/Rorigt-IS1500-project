@@ -8,15 +8,14 @@ typedef enum {
 } GameState;
 
 typedef struct {
-    int x;
-    int y;
-    int outflow_direction;
-} Fluid;
+    int row; //x
+    int col; //y
+} Position;
 
 typedef struct {
-    int row;
-    int col;
-} Position;
+    Position pos;
+    int outflow_direction;
+} Fluid;
 
 void init_game();
 void game_tick();

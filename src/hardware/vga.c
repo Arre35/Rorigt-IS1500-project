@@ -4,6 +4,7 @@
 
 #include "vga.h"
 #include "../res/sprites.h"
+#include "../game/game.h"
 
 //Pointer to screenbuffer. 320 x 240 pixels
 static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x08000000; 
@@ -54,10 +55,43 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
 }
 
 //Draws a grid of empty boxes. Starting from top left corner x,y. Grid has (m x n) boxes. Standard game is 10x7
-void vga_draw_grid(int x, int y, int m, int n) {
+//Also places the starting point
+void vga_draw_grid(int m, int n) {
     for(int j = 0; j < n; j++) {
         for(int i = 0; i < m; i++) {
-            vga_draw_sprite(i * 20 + x, j * 20 + y, sprite_empty_square);
+            vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_empty_square);
+
+            //Starting point pipe
+            if(fluid.pos.row == j && fluid.pos.col == i) {
+                switch(fluid.outflow_direction) {
+                    case 0b0001: //Up
+                        vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_start_pipe_up);
+                        break;
+                    case 0b0010: //Right
+                        vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_start_pipe_right);
+                        break;
+                    case 0b0100: //Down
+                        vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_start_pipe_down);
+                        break;
+                    case 0b1000: //Left
+                        vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_start_pipe_left);
+                        break;
+                }
+            }
         }
     }
 }
+
+void vga_draw_pipeline_frame() {
+    vga_draw_sprite(VGA_PIPELINE_POS.x, VGA_PIPELINE_POS.y, sprite_pipeline_frame_left);
+    vga_draw_sprite(VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y, sprite_pipeline_frame_right);
+    vga_draw_sprite(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 100, sprite_pipeline_frame_bottom);
+}
+
+void vga_draw_pipeline() {
+
+}
+
+
+//TBC
+void vga_draw_main_menu();

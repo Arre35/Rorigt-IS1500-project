@@ -12,21 +12,14 @@
 
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
-static Fluid fluid;
+Fluid fluid;
 static Position current_square;
+
+
 
 //Initialize game, boot to main menu
 void init_game() {
-    //Gives the current timer snapshot as a random seed for pipe.c to use
-    unsigned int timer_snapshot = get_timer_snapshot();
-    set_random_seed(timer_snapshot);
-    print_dec(timer_snapshot);
-    //Fill the pipeline with 5 random pipes
-    init_pipeline(&pipe_line);
-
-    initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
-    generate_start_point(); // Generate a starting point for the fluid to flow from
-    current_square = (Position){0, 0}; // Start at the top-left corner of the grid
+    vga_draw_main_menu();
 }
 
 void move_up() {
@@ -81,12 +74,15 @@ void generate_start_point() {
     int x = (get_random_int() % (ROWS - 2)) + 1;
     int y = (get_random_int() % (COLS -2)) + 1;
     int outflow_direction = 1 << (get_random_int() % 4);
-    fluid.x = x;
-    fluid.y = y;
+
+    fluid.pos = (Position) {x, y};
     fluid.outflow_direction = outflow_direction;
+
     grid[x][y] = generate_pipe(outflow_direction);
     grid[x][y].has_fluid = 1;
     //Graphically place the starting point
+
+
 }
 
 
@@ -118,10 +114,16 @@ void print_grid(void) {
 
 //When the player clicks on start game in the menu
 void start_level() {
+    //Gives the current timer snapshot as a random seed for pipe.c to use
+    unsigned int timer_snapshot = get_timer_snapshot();
+    set_random_seed(timer_snapshot);
+    print_dec(timer_snapshot);
+    //Fill the pipeline with 5 random pipes
+    init_pipeline(&pipe_line);
 
-    initialize_grid();
-
-
+    initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
+    generate_start_point(); // Generate a starting point for the fluid to flow from
+    current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     
     print_grid();
 }

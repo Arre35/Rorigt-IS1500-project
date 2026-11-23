@@ -12,11 +12,24 @@ typedef struct {
 } Sprite;
 
 extern Sprite sprite_empty_square;
+extern Sprite sprite_broken_square;
+
 extern Sprite sprite_pipe_corner_ul;
 extern Sprite sprite_pipe_corner_ur;
 extern Sprite sprite_pipe_corner_dl;
 extern Sprite sprite_pipe_corner_dr;
+extern Sprite sprite_pipe_vertical;
+extern Sprite sprite_pipe_horizontal; 
+extern Sprite sprite_pipe_crossing;
 
+extern Sprite sprite_selector_0;
+extern Sprite sprite_selector_1;
+extern Sprite sprite_selector_2;
+extern Sprite sprite_selector_3;
+
+extern Sprite sprite_pipeline_frame_left;
+extern Sprite sprite_pipeline_frame_right;
+extern Sprite sprite_pipeline_frame_bottom;
 
 
 #endif
