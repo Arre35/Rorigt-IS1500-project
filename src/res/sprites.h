@@ -22,6 +22,11 @@ extern Sprite sprite_pipe_vertical;
 extern Sprite sprite_pipe_horizontal; 
 extern Sprite sprite_pipe_crossing;
 
+extern Sprite sprite_start_pipe_down;
+extern Sprite sprite_start_pipe_up;
+extern Sprite sprite_start_pipe_right;
+extern Sprite sprite_start_pipe_left;
+
 extern Sprite sprite_selector_0;
 extern Sprite sprite_selector_1;
 extern Sprite sprite_selector_2;
@@ -30,6 +35,7 @@ extern Sprite sprite_selector_3;
 extern Sprite sprite_pipeline_frame_left;
 extern Sprite sprite_pipeline_frame_right;
 extern Sprite sprite_pipeline_frame_bottom;
+
 
 
 #endif
