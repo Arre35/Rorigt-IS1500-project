@@ -118,11 +118,13 @@ void start_level() {
     unsigned int timer_snapshot = get_timer_snapshot();
     set_random_seed(timer_snapshot);
     print_dec(timer_snapshot);
+
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point(); // Generate a starting point for the fluid to flow from
+    vga_draw_grid(ROWS, COLS);
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     
     print_grid();

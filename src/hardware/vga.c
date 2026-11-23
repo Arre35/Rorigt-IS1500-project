@@ -54,8 +54,8 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
     } 
 }
 
-//Draws a grid of empty boxes. Starting from top left corner x,y. Grid has (m x n) boxes. Standard game is 10x7
-//Also places the starting point
+//Draws a grid of empty boxes. Starting from top left corner VGA_GRID_POS. Grid has (m x n) boxes. Standard game is 10x7
+//Also places the starting point pipe
 void vga_draw_grid(int m, int n) {
     for(int j = 0; j < n; j++) {
         for(int i = 0; i < m; i++) {
