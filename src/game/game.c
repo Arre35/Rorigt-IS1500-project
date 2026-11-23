@@ -6,6 +6,7 @@
 #include "game.h"
 #include "pipe.h"
 #include "../hardware/timer.h"
+#include "../hardware/vga.h"
 
 #define ROWS 10
 #define COLS 7
@@ -52,6 +53,9 @@ void place_pipe() {
     }
     Pipe next_pipe = get_next_pipe(&pipe_line); //Pop the next pipe from pipeline
     grid[current_square.row][current_square.col] = next_pipe;
+
+    vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
+    vga_refresh_pipeline();
     //Graphically place the pipe on the screen
 }
 
@@ -80,8 +84,6 @@ void generate_start_point() {
 
     grid[x][y] = generate_pipe(outflow_direction);
     grid[x][y].has_fluid = 1;
-    //Graphically place the starting point
-
 
 }
 
@@ -121,6 +123,7 @@ void start_level() {
 
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
+    vga_draw_pipeline();
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point(); // Generate a starting point for the fluid to flow from

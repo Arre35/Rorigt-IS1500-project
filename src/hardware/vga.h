@@ -37,6 +37,8 @@ void vga_draw_sprite(int x, int y, Sprite sprite);
 void vga_draw_grid(int m, int n);
 void vga_draw_pipeline_frame();
 void vga_draw_pipeline();
+void vga_refresh_pipeline();
+void vga_draw_pipe(int m, int n, Pipetype pipe_type);
 void vga_draw_main_menu();
 
 #endif

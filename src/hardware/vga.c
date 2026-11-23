@@ -92,6 +92,38 @@ void vga_draw_pipeline() {
 
 }
 
+//Drop down animation
+void vga_refresh_pipeline() {
+    
+}
+
+//(m,n) are the grid square coordinates, not pixels
+void vga_draw_pipe(int m, int n, Pipetype pipe_type) {
+    switch(pipe_type) {
+        case PIPE_CORNER_UL:
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_ul);
+            break;
+        case PIPE_CORNER_UR: 
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_ur);
+            break;
+        case PIPE_CORNER_DL: 
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_dl);
+            break;
+        case PIPE_CORNER_DR: 
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_corner_dr);
+            break;
+        case PIPE_VERTICAL: 
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_vertical);
+            break;
+        case PIPE_HORIZONTAL: 
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_horizontal);
+            break;
+        case PIPE_CROSSING: 
+            vga_draw_sprite(VGA_GRID_POS.x + m * 20, VGA_GRID_POS.y + n * 20, sprite_pipe_crossing);
+            break;
+    }
+}
+
 
 //TBC
 void vga_draw_main_menu();
