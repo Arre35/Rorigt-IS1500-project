@@ -163,4 +163,6 @@ void vga_refresh_pipeline() {
 
 
 //TBC
-void vga_draw_main_menu();
+void vga_draw_main_menu() {
+    
+}
