@@ -126,24 +126,27 @@ void vga_draw_pipe(int m, int n, Pipetype pipe_type) {
 }
 
 void vga_draw_pipeline_frame() {
-    vga_draw_sprite(VGA_PIPELINE_POS.x, VGA_PIPELINE_POS.y, sprite_pipeline_frame_left);
-    vga_draw_sprite(VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y, sprite_pipeline_frame_right);
-    vga_draw_sprite(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 100, sprite_pipeline_frame_bottom);
+    vga_draw_sprite(VGA_PIPELINE_POS.x, VGA_PIPELINE_POS.y + 16, sprite_pipeline_frame_left);
+    vga_draw_sprite(VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 16, sprite_pipeline_frame_right);
+    vga_draw_sprite(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 116, sprite_pipeline_frame_bottom);
+    vga_draw_sprite(VGA_PIPELINE_POS.x, VGA_PIPELINE_POS.y, sprite_pipeline_frame_top_pipe);
 }
 
 //phase = animation phase
 void vga_draw_pipeline_inner(PipeLine *pl) {
     int offset_y = -20 + (pipeline_animation_phase * 2);
 
-    vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 100, VGA_BLACK);
+    vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 16, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 116, VGA_BLACK);
 
     for(int i = 0; i < 5; i++) {
         int pipeline_index = (pl->front + i) % 5;
-        int pipe_y = VGA_PIPELINE_POS.y + offset_y + (20 * (4 - i)); 
+        int pipe_y = VGA_PIPELINE_POS.y + 16 + offset_y + (20 * (4 - i)); 
 
         vga_draw_sprite(VGA_PIPELINE_POS.x + 4, pipe_y, sprite_empty_square);
         vga_draw_pipe_at_pixel(VGA_PIPELINE_POS.x + 4, pipe_y, pl->items[pipeline_index].type);
     }
+
+    vga_draw_sprite(VGA_PIPELINE_POS.x, VGA_PIPELINE_POS.y, sprite_pipeline_frame_top_pipe);
 
     pipeline_animation_phase++;
 
@@ -155,7 +158,7 @@ void vga_draw_pipeline_inner(PipeLine *pl) {
 //Drop down animation
 //Draws a black rectangle in the bottom square and triggers the animation
 void vga_refresh_pipeline() {
-    vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 80, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 100, VGA_BLACK);
+    vga_draw_rect(VGA_PIPELINE_POS.x + 4, VGA_PIPELINE_POS.y + 96, VGA_PIPELINE_POS.x + 24, VGA_PIPELINE_POS.y + 116, VGA_BLACK);
     pipeline_animation_phase = 1;
 }
 

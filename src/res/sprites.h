@@ -35,6 +35,7 @@ extern Sprite sprite_selector_3;
 extern Sprite sprite_pipeline_frame_left;
 extern Sprite sprite_pipeline_frame_right;
 extern Sprite sprite_pipeline_frame_bottom;
+extern Sprite sprite_pipeline_frame_top_pipe;
 
 
 
