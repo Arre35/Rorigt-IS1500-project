@@ -211,7 +211,6 @@ void vga_clear_selector() {
 }
 
 
-//TBC
 void vga_draw_main_menu() {
-
+    vga_draw_sprite(0, 0, sprite_main_menu_t1);
 }

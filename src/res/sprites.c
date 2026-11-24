@@ -5,6 +5,7 @@
 */
 
 #include "sprites.h"
+#include "menu_sprites.h"
 
 const unsigned char pixels_empty_square[20 * 20] = {
     // Rad 0 (Yttre svart ram)
@@ -846,3 +847,9 @@ Sprite sprite_pipeline_frame_top_pipe = {
     .width = 28,
     .height = 16    
 };
+
+Sprite sprite_main_menu_t1 = {
+    .pixels_arr = pixels_main_menu_t1;
+    .width 320,
+    .height = 240
+}
