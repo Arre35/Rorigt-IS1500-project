@@ -16,8 +16,6 @@ static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid;
 Position current_square;
 
-
-
 //Initialize game, boot to main menu
 void init_game() {
     vga_draw_main_menu();

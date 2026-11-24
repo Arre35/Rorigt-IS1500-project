@@ -27,6 +27,8 @@ typedef struct {
 #define VGA_PIPELINE_POS    (Point) {70, 0} //Exempel
 #define VGA_GRID_POS        (Point) {100, 30} //Ex
 
+#define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
+
 extern int pipeline_animation_phase;
 
 

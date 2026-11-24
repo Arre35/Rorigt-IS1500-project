@@ -164,27 +164,38 @@ void vga_refresh_pipeline() {
 }
 
 
+//Called every tick
 void vga_draw_selector() {
+    static int spin_delay_counter = 0; //static variable only defined one time and keeps its value through calls
+
     int x = VGA_GRID_POS.x + current_square.row * 20;
     int y = VGA_GRID_POS.y + current_square.col * 20;
 
     switch(selector_animation_phase) {
             case 0:
                 vga_draw_sprite(x, y, sprite_selector_0);
-                selector_animation_phase++;
                 break;
             case 1: 
                 vga_draw_sprite(x, y, sprite_selector_1);
-                selector_animation_phase++;
                 break;
             case 2: 
                 vga_draw_sprite(x, y, sprite_selector_2);
-                selector_animation_phase++;
                 break;
             case 3: 
                 vga_draw_sprite(x, y, sprite_selector_3);
-                selector_animation_phase = 0;
                 break;    
+    }
+
+    spin_delay_counter++;
+
+    if(spin_delay_counter >= SELECTOR_SPIN_SPEED) {
+
+        spin_delay_counter = 0;
+        selector_animation_phase++;
+
+        if(selector_animation_phase > 3) {
+            selector_animation_phase = 0;
+        }
     }
 }
 
