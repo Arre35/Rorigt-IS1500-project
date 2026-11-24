@@ -13,13 +13,10 @@
 
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
-Fluid fluid;
-Position current_square;
+Fluid fluid; //The fluid that is flowing through the pipes
+Position current_square; //The square the player is currently selecting with the selector
 
 //Initialize game, boot to main menu
-void init_game() {
-    vga_draw_main_menu();
-}
 
 void move_up() {
     if (current_square.row > 0) {
@@ -46,12 +43,12 @@ void move_right() {
 }
 
 void place_pipe() {
-
     if (grid[current_square.row][current_square.col].has_fluid) { //the pipe has fluid in it, cannot place a new pipe here
             return; // Could add an animation or sound effect here to indicate that the pipe cannot be placed
     }
 
     if(grid[current_square.row][current_square.col].type != PIPE_NONE) {
+        replace_pipe_animation(); // Trigger the animation for replacing a pipe
         //If replacing another pipe on that square, 
         //play a little animation and there will be a small time delay before the new gets placed
     }
@@ -65,6 +62,53 @@ void place_pipe() {
     //Graphically place the pipe on the screen
 }
 
+void flow_to_next_square() {
+    flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
+    flow_y = fluid.pos.col;
+    grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
+
+    outflow_dir = get_outflow_side(grid[flow_x][flow_y], fluid.outflow_direction); get the direction the fluid is flowing to
+
+    switch(outflow_dir) {
+        case OPENING_UP:
+            flow_x--;
+            break;
+        case OPENING_RIGHT:
+            flow_y++;
+            break;
+        case OPENING_DOWN:
+            flow_x++;
+            break;
+        case OPENING_LEFT:
+            flow_y--;
+            break;
+    }
+
+    if (flow_x < 0 || flow_x >= ROWS || flow_y < 0 || flow_y >= COLS) {
+        fluid_spill(); // The fluid has spilled out of the grid
+        return;
+    }
+
+    if (grid[flow_x][flow_y].type == PIPE_NONE) {
+        fluid_spill(); // The fluid has spilled out of the grid
+        return;
+    }
+
+    if (can_flow_to(grid[flow_x][flow_y], fluid.outflow_direction)) {
+        fluid.pos = (Position){flow_x, flow_y};
+        fluid.outflow_direction = outflow_dir;
+    } else {
+        fluid_spill();
+    }
+}
+
+void fluid_spill(){
+    
+}
+
+void game_over(){
+
+}
 
 
 //Updates each tick

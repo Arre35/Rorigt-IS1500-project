@@ -18,7 +18,9 @@ int main(void) {
 
     vga_fill_screen(0x01);
 
+    vga_draw_main_menu();
 
+    
     start_level();
 
 

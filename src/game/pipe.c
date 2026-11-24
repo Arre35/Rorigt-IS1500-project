@@ -77,6 +77,16 @@ int get_opposite_dir(int direction) {
     return opposite_direction;
 }
 
+bool can_flow_to(Pipe pipe, int inflow_direction) {
+    if(pipe.type == PIPE_CROSSING) {
+        return true;
+
+    }
+    if(pipe.type & inflow_direction == PIPE_NONE){
+        return false;
+    }
+    return true;
+}
 
 //Below is adapted boilerplate code for a Queue datatype, borrowed from: https://www.geeksforgeeks.org/c/queue-in-c/
 
@@ -88,6 +98,7 @@ void init_pipeline(PipeLine *q)
     }
    
 }
+
 
 // Function to remove an element from the queue and return that element (Dequeue
 // operation)
