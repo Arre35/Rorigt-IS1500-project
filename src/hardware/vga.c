@@ -8,7 +8,8 @@
 
 //Pointer to screenbuffer. 320 x 240 pixels
 static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x08000000; 
-int pipeline_animation_phase = 0;
+int pipeline_animation_phase = 0; //0 means no current animation, animation has stages 1-10
+int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
 
 void vga_fill_screen(unsigned char color) {
     for(int y = 0; y < VGA_HEIGHT; y++) {
@@ -163,6 +164,40 @@ void vga_refresh_pipeline() {
 }
 
 
+void vga_draw_selector() {
+    int x = VGA_GRID_POS.x + current_square.row * 20;
+    int y = VGA_GRID_POS.y + current_square.col * 20;
+
+    switch(selector_animation_phase) {
+            case 0:
+                vga_draw_sprite(x, y, sprite_selector_0);
+                selector_animation_phase++;
+                break;
+            case 1: 
+                vga_draw_sprite(x, y, sprite_selector_1);
+                selector_animation_phase++;
+                break;
+            case 2: 
+                vga_draw_sprite(x, y, sprite_selector_2);
+                selector_animation_phase++;
+                break;
+            case 3: 
+                vga_draw_sprite(x, y, sprite_selector_3);
+                selector_animation_phase = 0;
+                break;    
+    }
+}
+
+//May need to be revised later for cleaner design, will now probably overwrite edges of pipes and fluid
+void vga_clear_selector() {
+    int x = VGA_GRID_POS.x + current_square.row * 20;
+    int y = VGA_GRID_POS.y + current_square.col * 20;
+
+    vga_draw_rect(x, y, x + 20, y + 1, VGA_BLACK);
+    vga_draw_rect(x, y + 19, x + 20, y + 20, VGA_BLACK);
+    vga_draw_rect(x, y, x + 1, y + 20, VGA_BLACK);
+    vga_draw_rect(x + 19, y, x + 20, y + 20, VGA_BLACK);
+}
 
 
 //TBC

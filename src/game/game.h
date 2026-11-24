@@ -18,6 +18,7 @@ typedef struct {
 } Fluid;
 
 extern Fluid fluid;
+extern Position position;
 
 void init_game();
 void game_tick();

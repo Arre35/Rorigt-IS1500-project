@@ -14,7 +14,7 @@
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid;
-static Position current_square;
+Position current_square;
 
 
 
@@ -48,11 +48,19 @@ void move_right() {
 }
 
 void place_pipe() {
+
     if (grid[current_square.row][current_square.col].has_fluid) { //the pipe has fluid in it, cannot place a new pipe here
             return; // Could add an animation or sound effect here to indicate that the pipe cannot be placed
     }
+
+    if(grid[current_square.row][current_square.col].type != PIPE_NONE) {
+        //If replacing another pipe on that square, 
+        //play a little animation and there will be a small time delay before the new gets placed
+    }
+
     Pipe next_pipe = get_next_pipe(&pipe_line); //Pop the next pipe from pipeline
     grid[current_square.row][current_square.col] = next_pipe;
+
 
     vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
     vga_refresh_pipeline();

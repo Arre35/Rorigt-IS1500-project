@@ -40,6 +40,7 @@ void vga_draw_pipe(int m, int n, Pipetype pipe_type);
 void vga_draw_pipeline_frame();
 void vga_draw_pipeline_inner(PipeLine *pl);
 void vga_refresh_pipeline();
+void vga_draw_selector();
 void vga_draw_main_menu();
 
 #endif
