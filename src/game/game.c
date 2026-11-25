@@ -17,6 +17,11 @@ Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
+float flow_period = 3.25; // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game. 1 = 20ms, 2 = 40ms, 3 = 60ms, etc.
+int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
+int grace_period_counter = 2; // The number of seconds for the grace period.
+int grace_counter = 0; 
+
 void move_up() {
     if (current_square.row > 0) {
         current_square.row--;
@@ -62,11 +67,11 @@ void place_pipe() {
 }
 
 void flow_to_next_square() {
-    flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
-    flow_y = fluid.pos.col;
+    int flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
+    int flow_y = fluid.pos.col;
     grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
 
-    outflow_dir = get_outflow_side(grid[flow_x][flow_y], fluid.outflow_direction); get the direction the fluid is flowing to
+    int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_direction(fluid.outflow_direction)); //get the direction the fluid is flowing to
 
     switch(outflow_dir) {
         case OPENING_UP:
@@ -116,6 +121,32 @@ void game_tick() {
     if(pipeline_animation_phase > 0) {
         vga_draw_pipeline_inner(&pipe_line);
     }
+
+    // 1 second
+    if(grace_counter > 49){
+        print("1 second has passed\n");
+        if (game_state == GRACE_PERIOD) {
+            grace_period_counter--;
+            if (grace_period_counter <= 0) {
+                game_state = IN_GAME; // Transition to IN_GAME state after grace period
+                flow_counter = 0; // Reset the flow counter when the game starts
+            }
+        }
+       grace_counter = 0;
+    }
+
+    //1 flow_period
+    if(flow_counter > 49*flow_period) {
+        print("1 flow period has passed\n");
+        if (game_state == IN_GAME) {
+            flow_to_next_square(); //Call the function to flow the fluid to the next square
+        }
+    
+        flow_counter = 0;
+    }
+    timeout_counter++;
+    flow_counter++;
+    grace_counter++;
 }
 
 void initialize_grid(){
@@ -184,6 +215,7 @@ void start_level() {
     vga_draw_grid(ROWS, COLS);
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = GRACE_PERIOD; // Set the game state to grace period
+    grace_counter = 0; // Reset the grace period counter
 
 
     

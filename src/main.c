@@ -15,17 +15,17 @@
 int main(void) {
     //Start timer in background, will regulate game ticks
     timerinit();
+    game_state = MAIN_MENU; // Start in the main menu state
 
     vga_fill_screen(0x01);
 
     vga_draw_main_menu();
 
-    while (1) {
+    while (game_state != EXIT) {
 
         start_level();
-        while(game_state) { //Playing the game, game_state is true
-            //Game logic is handled in the timer interrupt handler, which calls game_tick() every tick
-            game_tick();
+        while(game_state == IN_GAME) { //Playing the game
+            //Game logic is handled in the timer interrupt handler
         }
     }
 
