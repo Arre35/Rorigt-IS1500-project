@@ -20,6 +20,8 @@ int main(void) {
     vga_fill_screen(0x01);
 
     vga_draw_main_menu();
+    current_level = 1; // Start with the first level
+
 
     while (game_state != EXIT) {
 
