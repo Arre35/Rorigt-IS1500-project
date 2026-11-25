@@ -15,7 +15,7 @@ static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
-
+GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
 void move_up() {
     if (current_square.row > 0) {
@@ -102,11 +102,12 @@ void flow_to_next_square() {
 }
 
 void fluid_spill(){
-    
+    // Add an animation for the fluid spilling out from the current pipe
 }
 
 void game_over(){
-
+    game_state = GAME_OVER; // Set the game state to game over
+    vga_draw_game_over_screen(); // Draw the game over screen
 }
 
 
@@ -182,6 +183,7 @@ void start_level() {
     generate_start_point(); // Generate a starting point for the fluid to flow from
     vga_draw_grid(ROWS, COLS);
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
+    game_state = GRACE_PERIOD; // Set the game state to grace period
 
 
     

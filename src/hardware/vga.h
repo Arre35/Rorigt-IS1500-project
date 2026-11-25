@@ -47,5 +47,6 @@ void vga_clear_selector();
 void vga_draw_flow_delay_bar();
 void vga_decrease_flow_delay_bar();
 void vga_draw_main_menu();
+void vga_draw_game_over_screen();
 
 #endif

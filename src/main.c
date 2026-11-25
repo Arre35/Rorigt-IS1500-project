@@ -20,13 +20,13 @@ int main(void) {
 
     vga_draw_main_menu();
 
-    
-    start_level();
-
-
-
-
     while (1) {
+
+        start_level();
+        while(game_state) { //Playing the game, game_state is true
+            //Game logic is handled in the timer interrupt handler, which calls game_tick() every tick
+            game_tick();
+        }
     }
 
     return 0;

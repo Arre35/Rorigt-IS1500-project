@@ -229,6 +229,10 @@ void vga_decrease_flow_delay_bar() {
     //Finish this when delay time is decided
 }
 
+void vga_draw_game_over_screen() {
+    // Draw the game over screen sprite at the center of the screen
+}
+
 
 void vga_draw_main_menu() {
     vga_draw_sprite(0, 0, sprite_main_menu_t1);

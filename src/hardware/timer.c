@@ -10,23 +10,41 @@
 
 
 volatile int* timer_pointer = (volatile int*) 0x04000020;
+int flow_period = 1; // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game. 1 = 20ms, 2 = 40ms, 3 = 60ms, etc.
+int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
+int grace_period_counter = 5; // The number of seconds for the grace period.
 int timeout_counter = 0;
 
 /* Below is the function that will be called when an interrupt is triggered. */
 void handle_interrupt(unsigned cause) {
 
-    //1 second
-  if(timeout_counter > 49) {
+  // 1 second
+  if(timeout_counter > 49){
     print("1 second has passed\n");
-
+    if (game_state == GRACE_PERIOD) {
+        grace_period_counter--;
+        if (grace_period_counter <= 0) {
+            game_state = IN_GAME; // Transition to IN_GAME state after grace period
+        }
+    }
     timeout_counter = 0;
   }
 
-  timeout_counter++;
+  //1 flow_period
+  if(flow_counter > 49*flow_period) {
+    print("1 flow period has passed\n");
+    if game_state == IN_GAME {
+        flow_to_next_square(); //Call the function to flow the fluid to the next square
+    }
+  
+    flow_counter = 0;
+  }
 
+  timeout_counter++;
+  flow_counter++;
   *timer_pointer = *timer_pointer & 0xfffffff0;
 
-  game_tick();
+  game_tick(); //Call the game_tick function to update the game every 20ms
   
 }
 
