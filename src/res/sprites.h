@@ -37,6 +37,13 @@ extern Sprite sprite_pipeline_frame_right;
 extern Sprite sprite_pipeline_frame_bottom;
 extern Sprite sprite_pipeline_frame_top_pipe;
 
+extern Sprite sprite_grid_frame_top;
+extern Sprite sprite_grid_frame_bottom;
+extern Sprite sprite_grid_frame_left;
+extern Sprite sprite_grid_frame_right;
+
+extern Sprite sprite_flow_delay_bar;
+
 extern Sprite sprite_main_menu_t1;
 
 #endif

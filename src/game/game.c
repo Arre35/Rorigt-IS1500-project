@@ -16,7 +16,6 @@ static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 
-//Initialize game, boot to main menu
 
 void move_up() {
     if (current_square.row > 0) {

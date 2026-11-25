@@ -93,6 +93,14 @@ void vga_draw_grid(int m, int n) {
     }
 }
 
+//Frame is adapted for a standard 10x7 grid
+void vga_draw_standard_grid_frame() {
+    vga_draw_sprite(VGA_GRID_POS.x, VGA_GRID_POS.y - 4, sprite_grid_frame_top);
+    vga_draw_sprite(VGA_GRID_POS.x, VGA_GRID_POS.y + 140, sprite_grid_frame_bottom);
+    vga_draw_sprite(VGA_GRID_POS.x - 4, VGA_GRID_POS.y - 4, sprite_grid_frame_left);
+    vga_draw_sprite(VGA_GRID_POS.x + 200, VGA_GRID_POS.y - 4, sprite_grid_frame_right);
+}
+
 static void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type) {
     switch(pipe_type) {
         case PIPE_CORNER_UL:
@@ -208,6 +216,17 @@ void vga_clear_selector() {
     vga_draw_rect(x, y + 19, x + 20, y + 20, VGA_BLACK);
     vga_draw_rect(x, y, x + 1, y + 20, VGA_BLACK);
     vga_draw_rect(x + 19, y, x + 20, y + 20, VGA_BLACK);
+}
+
+
+void vga_draw_flow_delay_bar() {
+    vga_draw_sprite(VGA_GRID_POS.x + 203, VGA_GRID_POS.y - 4, sprite_flow_delay_bar);
+}
+
+
+void vga_decrease_flow_delay_bar() {
+    //The blue progress bar inside goes from x=4 through x=9 and y=7 through y=140 (inside the sprite)
+    //Finish this when delay time is decided
 }
 
 

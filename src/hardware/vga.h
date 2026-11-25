@@ -25,7 +25,7 @@ typedef struct {
 } Point;
 
 #define VGA_PIPELINE_POS    (Point) {70, 0} //Exempel
-#define VGA_GRID_POS        (Point) {100, 30} //Ex
+#define VGA_GRID_POS        (Point) {100, 30} //Ex, Grid starts relative from top left corner of the top left inner square
 
 #define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
 
@@ -43,6 +43,9 @@ void vga_draw_pipeline_frame();
 void vga_draw_pipeline_inner(PipeLine *pl);
 void vga_refresh_pipeline();
 void vga_draw_selector();
+void vga_clear_selector();
+void vga_draw_flow_delay_bar();
+void vga_decrease_flow_delay_bar();
 void vga_draw_main_menu();
 
 #endif
