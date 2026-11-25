@@ -11,6 +11,8 @@ static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x
 int pipeline_animation_phase = 0; //0 means no current animation, animation has stages 1-10
 int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
 
+unsigned char fluid_color = 0xAB; //Example
+
 void vga_fill_screen(unsigned char color) {
     for(int y = 0; y < VGA_HEIGHT; y++) {
         for(int x = 0; x < VGA_WIDTH; x++) {
@@ -234,32 +236,53 @@ void vga_draw_fluid(Pipe current_pipe, Fluid fluid) {
     int x = VGA_GRID_POS.x + (fluid.pos.row * 20);
     int y = VGA_GRID_POS.y + (fluid.pos.col * 20);
 
-    int anim_phase = fluid.flow_phase;
-
     //Using the function backwards
     int inflow_side = get_outflow_side(current_pipe, fluid.outflow_direction);
 
     switch(current_pipe.type) {
         case PIPE_CORNER_UL:
-            vga_draw_sprite(x, y, sprite_pipe_corner_ul);
+            if(inflow_side == OPENING_UP) {
+                if(fluid.flow_phase < 3) {
+
+                } else if (fluid.flow_phase < 6) {
+
+                } else if (fluid.flow_phase < 10) {
+
+                }
+            } else { //Corner pipes are technically shorter than straight ones so they should have fewer phases...
+
+            }
             break;
         case PIPE_CORNER_UR: 
-            vga_draw_sprite(x, y, sprite_pipe_corner_ur);
             break;
         case PIPE_CORNER_DL: 
-            vga_draw_sprite(x, y, sprite_pipe_corner_dl);
             break;
         case PIPE_CORNER_DR: 
-            vga_draw_sprite(x, y, sprite_pipe_corner_dr);
             break;
         case PIPE_VERTICAL: 
-            vga_draw_sprite(x, y, sprite_pipe_vertical);
+            if (inflow_side == OPENING_UP) {
+                vga_draw_rect(x + 8, y + fluid.flow_phase, x + 12, y + fluid.flow_phase + 1, fluid_color);
+            } else {
+                vga_draw_rect(x + 8, y + 19 - fluid.flow_phase, x + 12, y + 19 - fluid.flow_phase + 1, fluid_color);
+            }
             break;
         case PIPE_HORIZONTAL: 
-            vga_draw_sprite(x, y, sprite_pipe_horizontal);
+            if (inflow_side == OPENING_LEFT) {
+                vga_draw_rect(x + fluid.flow_phase, y + 8, x + fluid.flow_phase + 1, y + 12, fluid_color);
+            } else {
+                vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
+            }
             break;
         case PIPE_CROSSING: 
-            vga_draw_sprite(x, y, sprite_pipe_crossing);
+            if (inflow_side == OPENING_UP) {
+                vga_draw_rect(x + 8, y + fluid.flow_phase, x + 12, y + fluid.flow_phase + 1, fluid_color);
+            } else if (inflow_side == OPENING_DOWN) {
+                vga_draw_rect(x + 8, y + 19 - fluid.flow_phase, x + 12, y + 19 - fluid.flow_phase + 1, fluid_color);
+            } else if (inflow_side == OPENING_LEFT) {
+                vga_draw_rect(x + fluid.flow_phase, y + 8, x + fluid.flow_phase + 1, y + 12, fluid_color);
+            } else {
+                vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
+            }
             break;         
     }
 
