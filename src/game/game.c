@@ -15,11 +15,11 @@ static Level levels[5] = {
     {0, 3260}, // Level 1: 0 holes, 3260 ms flow period
     {2, 2740}, // Level 2: 2 holes, 2740 ms flow period
     {4, 2220},  // Level 3: 4 holes, 2220 ms flow period
-    {8, 1700}, // Level 4: 5 holes, 1700 ms flow period
-    {16, 1180} // Level 5: 6 holes, 1180 ms flow period
+    {8, 1700}, // Level 4: 8 holes, 1700 ms flow period
+    {16, 1180} // Level 5: 16 holes, 1180 ms flow period
 };
 
-static Level current_level; //The current level being played
+static int current_level; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
@@ -27,9 +27,7 @@ Position current_square; //The square the player is currently selecting with the
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
 
-int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
-int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
-int grace_period_counter = 2; // The number of seconds for the grace period.
+int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks
 
 
 
@@ -138,7 +136,7 @@ void game_tick() {
 
     // 1 second
     if(grace_counter > 49){
-        print("1 second has passed\n");
+        printc("1 second has passed\n");
         if (game_state == GRACE_PERIOD) {
             grace_period_counter--;
             if (grace_period_counter <= 0) {
@@ -151,7 +149,7 @@ void game_tick() {
 
     //1 flow_period
     if(flow_counter > 49*flow_period) {
-        print("1 flow period has passed\n");
+        printc("1 flow period has passed\n");
         if (game_state == IN_GAME) {
             flow_to_next_square(); //Call the function to flow the fluid to the next square
         }
@@ -171,7 +169,36 @@ void initialize_grid(){
     }
 }
 
-void generate_start_point() {
+// x, y: the start point. direction: the side the start point flows out of.
+void generate_holes(int x, int y, int direction) {
+    // Find the square the start point flows into
+    int next_x = x;
+    int next_y = y;
+    switch (direction) {
+        case OPENING_UP:    next_x--; break;
+        case OPENING_RIGHT: next_y++; break;
+        case OPENING_DOWN:  next_x++; break;
+        case OPENING_LEFT:  next_y--; break;
+    }
+
+    int hole_count = levels[current_level - 1].hole_count;
+    for (int i = 0; i < hole_count; i++) {
+        int hole_x, hole_y;
+        // Re-roll until the hole is not on the start point, the next square, or an existing hole
+        do {
+            hole_x = (get_random_int() % (ROWS - 2)) + 1;
+            hole_y = (get_random_int() % (COLS - 2)) + 1;
+        } while ((hole_x == x && hole_y == y) ||
+                 (hole_x == next_x && hole_y == next_y) ||
+                 grid[hole_x][hole_y].has_fluid);
+
+        grid[hole_x][hole_y] = generate_pipe(PIPE_NONE);
+        grid[hole_x][hole_y].has_fluid = 1; // Ensure that holes are marked as having fluid to prevent pipe placement
+    }
+}
+
+
+void generate_start_point_and_holes() {
     int x = (get_random_int() % (ROWS - 2)) + 1;
     int y = (get_random_int() % (COLS -2)) + 1;
     int outflow_direction = 1 << (get_random_int() % 4);
@@ -182,6 +209,7 @@ void generate_start_point() {
     grid[x][y] = generate_pipe(outflow_direction);
     grid[x][y].has_fluid = 1;
 
+    generate_holes(x, y, outflow_direction);
 }
 
 
@@ -225,7 +253,7 @@ void start_level() {
     vga_refresh_pipeline();
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
-    generate_start_point(); // Generate a starting point for the fluid to flow from
+    generate_start_point_and_holes(); // Generate a starting point and holes
     vga_draw_grid(ROWS, COLS);
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = GRACE_PERIOD; // Set the game state to grace period
@@ -233,8 +261,7 @@ void start_level() {
     flow_counter = 0; // Reset the flow counter
     point_counter = 0; // Reset the point counter
 
-    grace_period_counter = 2; // Reset the grace period counter to 2 seconds
+    grace_period_counter = 3; // Reset the grace period counter to 3 seconds
 
-    
     print_grid();
 }
