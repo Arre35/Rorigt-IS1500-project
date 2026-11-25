@@ -17,6 +17,8 @@ Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
+int fluid_flow_phase = 0; //We will have 20 phases of flow through one square. 0-19
+
 int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
 int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
 int grace_period_counter = 2; // The number of seconds for the grace period.
