@@ -229,17 +229,38 @@ void vga_decrease_flow_delay_bar() {
     //Finish this when delay time is decided
 }
 
-void vga_draw_fluid(Pipe current_pipe, int inflow_direction) {
-    static int flow_delay_counter = 0; //In ticks
+void vga_draw_fluid(Pipe current_pipe, Fluid fluid) {
     
-    current_square = fluid.pos;
+    int x = VGA_GRID_POS.x + (fluid.pos.row * 20);
+    int y = VGA_GRID_POS.y + (fluid.pos.col * 20);
 
-    if(flow_delay_counter >= flow_period_ticks / 20) { //20 phases of the animation. Divide to get ticks per animation phase
-            fluid_animation_phase++;
+    int anim_phase = fluid.flow_phase;
 
-        if(fluid_animation_phase > 19) {
-            fluid_animation_phase = 0;
-        }
+    //Using the function backwards
+    int inflow_side = get_outflow_side(current_pipe, fluid.outflow_direction);
+
+    switch(current_pipe.type) {
+        case PIPE_CORNER_UL:
+            vga_draw_sprite(x, y, sprite_pipe_corner_ul);
+            break;
+        case PIPE_CORNER_UR: 
+            vga_draw_sprite(x, y, sprite_pipe_corner_ur);
+            break;
+        case PIPE_CORNER_DL: 
+            vga_draw_sprite(x, y, sprite_pipe_corner_dl);
+            break;
+        case PIPE_CORNER_DR: 
+            vga_draw_sprite(x, y, sprite_pipe_corner_dr);
+            break;
+        case PIPE_VERTICAL: 
+            vga_draw_sprite(x, y, sprite_pipe_vertical);
+            break;
+        case PIPE_HORIZONTAL: 
+            vga_draw_sprite(x, y, sprite_pipe_horizontal);
+            break;
+        case PIPE_CROSSING: 
+            vga_draw_sprite(x, y, sprite_pipe_crossing);
+            break;         
     }
 
 }

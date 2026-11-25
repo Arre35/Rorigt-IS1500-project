@@ -26,10 +26,11 @@ Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
-int fluid_flow_phase = 0; //We will have 20 phases of flow through one square. 0-19
+int flow_ticks_per_square = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
+int flow_ticks_per_animation_phase = flow_period_ticks / 20; //Time it takes for fluid to move through one animation phase, In ticks
 
-int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
-int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
+int flow_counter_phase = 0; // Counter to keep track of the number of ticks for fluid flow for one animation phase
+
 int grace_period_counter = 2; // The number of seconds for the grace period.
 
 
@@ -150,18 +151,26 @@ void game_tick() {
        grace_counter = 0;
     }
 
-    //1 flow_period
-    if(flow_counter > 49*flow_period) {
-        print("1 flow period has passed\n");
-        if (game_state == IN_GAME) {
-            flow_to_next_square(); //Call the function to flow the fluid to the next square
+    //Per animation phase of fluid flow.
+    if(flow_counter_phase >= flow_ticks_per_animation_phase) { //20 phases of the animation
+
+        vga_draw_fluid();
+
+        fluid.flow_phase++;
+
+        if(fluid.flow_phase > 19) {
+            fluid.flow_phase = 0;
+            flow_to_next_square();
         }
-    
-        flow_counter = 0;
+
+        flow_counter_phase = 0;
+
     }
+
     timeout_counter++;
-    flow_counter++;
+    flow_counter_phase++;
     grace_counter++;
+    flow_delay_counter++;
 }
 
 void initialize_grid(){
@@ -231,7 +240,7 @@ void start_level() {
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = GRACE_PERIOD; // Set the game state to grace period
     grace_counter = 0; // Reset the grace period counter
-    flow_counter = 0; // Reset the flow counter
+    fluid.flow_phase = 0;
     point_counter = 0; // Reset the point counter
 
     grace_period_counter = 2; // Reset the grace period counter to 2 seconds

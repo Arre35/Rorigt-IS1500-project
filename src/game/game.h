@@ -1,7 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
-#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms
+#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms. 
 // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game.
 //Easy diff: 3260 ms, ...
 
@@ -21,6 +21,7 @@ typedef struct {
 typedef struct {
     Position pos;
     int outflow_direction;
+    int flow_phase; //From 0-19
 } Fluid;
 
 typedef struct {
