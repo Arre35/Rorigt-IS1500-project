@@ -230,7 +230,16 @@ void vga_decrease_flow_delay_bar() {
     //Finish this when delay time is decided
 }
 
-void vga_draw_fluid(Pipe ) {
+void vga_draw_fluid(Pipe current_pipe, ) {
+    static int flow_delay_counter = 0; //In ticks
+    
+    if(flow_delay_counter >= flow_period_ticks / 20) { //20 phases of the animation. Divide to get ticks per animation phase
+            fluid_animation_phase++;
+
+        if(fluid_animation_phase > 19) {
+            fluid_animation_phase = 0;
+        }
+    }
 
 }
 

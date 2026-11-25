@@ -17,7 +17,7 @@ Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
-int flow_period_ticks = FLUID_FLOW_TIME / 20; // In ticks, Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game. 1 = 20ms, 2 = 40ms, 3 = 60ms, etc.
+int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
 int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
 int grace_period_counter = 2; // The number of seconds for the grace period.
 
@@ -222,8 +222,6 @@ void start_level() {
     point_counter = 0; // Reset the point counter
 
     grace_period_counter = 2; // Reset the grace period counter to 2 seconds
-
-    flow_time = 3260;
 
     
     print_grid();

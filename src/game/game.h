@@ -2,6 +2,7 @@
 #define GAME_H
 
 #define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms
+// Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game.
 //Easy diff: 3260 ms, ...
 
 typedef enum {
