@@ -10,6 +10,7 @@
 static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x08000000; 
 int pipeline_animation_phase = 0; //0 means no current animation, animation has stages 1-10
 int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
+int fluid_animation_phase = 0; //We will have 20 phases. 0-19
 
 void vga_fill_screen(unsigned char color) {
     for(int y = 0; y < VGA_HEIGHT; y++) {
@@ -227,6 +228,10 @@ void vga_draw_flow_delay_bar() {
 void vga_decrease_flow_delay_bar() {
     //The blue progress bar inside goes from x=4 through x=9 and y=7 through y=140 (inside the sprite)
     //Finish this when delay time is decided
+}
+
+void vga_draw_fluid(Pipe ) {
+
 }
 
 void vga_draw_game_over_screen() {

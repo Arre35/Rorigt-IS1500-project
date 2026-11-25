@@ -14,7 +14,7 @@ volatile int* timer_pointer = (volatile int*) 0x04000020;
 
 /* Below is the function that will be called when an interrupt is triggered. */
 void handle_interrupt(unsigned cause) {
-*timer_pointer = *timer_pointer & 0xfffffff0;
+  *timer_pointer = *timer_pointer & 0xfffffff0;
 
   game_tick(); //Call the game_tick function to update the game every 20ms
   

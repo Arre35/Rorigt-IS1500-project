@@ -1,6 +1,9 @@
 #ifndef GAME_H
 #define GAME_H
 
+#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms
+//Easy diff: 3260 ms, ...
+
 typedef enum {
         EXIT,
         MAIN_MENU,
