@@ -17,10 +17,9 @@ Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
-float flow_period = 3.25; // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game. 1 = 20ms, 2 = 40ms, 3 = 60ms, etc.
+int flow_period = 0; // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game. 1 = 20ms, 2 = 40ms, 3 = 60ms, etc.
 int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
 int grace_period_counter = 2; // The number of seconds for the grace period.
-int grace_counter = 0; 
 
 void move_up() {
     if (current_square.row > 0) {
@@ -69,7 +68,6 @@ void place_pipe() {
 void flow_to_next_square() {
     int flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
     int flow_y = fluid.pos.col;
-    grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
 
     int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_direction(fluid.outflow_direction)); //get the direction the fluid is flowing to
 
@@ -93,13 +91,9 @@ void flow_to_next_square() {
         return;
     }
 
-    if (grid[flow_x][flow_y].type == PIPE_NONE) {
-        fluid_spill(); // The fluid has spilled out of the grid
-        return;
-    }
-
     if (can_flow_to(grid[flow_x][flow_y], fluid.outflow_direction)) {
         fluid.pos = (Position){flow_x, flow_y};
+        grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
         fluid.outflow_direction = outflow_dir;
     } else {
         fluid_spill();
@@ -108,11 +102,19 @@ void flow_to_next_square() {
 
 void fluid_spill(){
     // Add an animation for the fluid spilling out from the current pipe
+    game_over(); // End the game when the fluid spills out
 }
 
 void game_over(){
     game_state = GAME_OVER; // Set the game state to game over
+    if (point_counter >= 350) {
+        default:
+            print("You scored ");
+            print_dec(point_counter);
+            print(" points\n");
+    }
     vga_draw_game_over_screen(); // Draw the game over screen
+    print("1 second has passed\n");
 }
 
 
@@ -216,6 +218,12 @@ void start_level() {
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = GRACE_PERIOD; // Set the game state to grace period
     grace_counter = 0; // Reset the grace period counter
+    flow_counter = 0; // Reset the flow counter
+    point_counter = 0; // Reset the point counter
+
+    grace_period_counter = 2; // Reset the grace period counter to 2 seconds
+    flow_period = 163; // Number of tick equivalent to 3.25 seconds (163 ticks * 20ms = 3.26 seconds)
+
 
 
     
