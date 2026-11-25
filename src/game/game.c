@@ -11,15 +11,27 @@
 #define ROWS 10
 #define COLS 7
 
+static Level levels[5] = {
+    {0, 3260}, // Level 1: 0 holes, 3260 ms flow period
+    {2, 2740}, // Level 2: 2 holes, 2740 ms flow period
+    {4, 2220},  // Level 3: 4 holes, 2220 ms flow period
+    {8, 1700}, // Level 4: 5 holes, 1700 ms flow period
+    {16, 1180} // Level 5: 6 holes, 1180 ms flow period
+};
+
+static Level current_level; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
+
 int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
 int flow_counter = 0; // Counter to keep track of the number of ticks for fluid flow
 int grace_period_counter = 2; // The number of seconds for the grace period.
+
+
 
 void move_up() {
     if (current_square.row > 0) {

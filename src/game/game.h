@@ -23,6 +23,11 @@ typedef struct {
     int outflow_direction;
 } Fluid;
 
+typedef struct {
+    int holes; //Number of holes in the grid
+    int flow_period; //Time it takes for fluid to flow through pipe. In ms
+} Level;
+
 extern Fluid fluid;
 extern Position position;
 extern GameState game_state;
