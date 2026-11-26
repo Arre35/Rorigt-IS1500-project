@@ -123,13 +123,17 @@ void fluid_spill(){
 void game_over(){
     game_state = GAME_OVER; // Set the game state to game over
     if (point_counter >= 350) {
-        default:
-            print("You scored ");
-            print_dec(point_counter);
-            print(" points\n");
+        print("You scored ");
+        print_dec(point_counter);
+        print(" points\n");
+        if (current_level < 5) {
+            print("Level completed! Moving to the next level.\n");
+            current_level++; // Move to the next level
+        }
+        point_counter = 0; // Reset the point counter for the next level
+        
     }
     vga_draw_game_over_screen(); // Draw the game over screen
-    print("1 second has passed\n");
 }
 
 
@@ -138,10 +142,10 @@ void game_tick() {
     if(pipeline_animation_phase > 0) {
         vga_draw_pipeline_inner(&pipe_line);
     }
-
+    
     // 1 second
     if(grace_counter > 49){
-        printc("1 second has passed\n");
+        print("1 second has passed\n");
         if (game_state == GRACE_PERIOD) {
             grace_period_counter--;
             if (grace_period_counter <= 0) {
