@@ -7,6 +7,10 @@
 #define OPENING_DOWN    0b0100
 #define OPENING_LEFT    0b1000
 
+#define ANIM_PHASES_CORNER        14; //Example for now
+#define ANIM_PHASES_STRAIGHT      20;
+#define ANIM_PHASES_START_POINT   10; //Example for now
+
 
 typedef enum {
    PIPE_NONE = 0, 
@@ -16,7 +20,7 @@ typedef enum {
    PIPE_CORNER_UR = 0x3,
    PIPE_CORNER_DL = 0xc,
    PIPE_CORNER_DR = 0x6,
-   PIPE_CROSSING = 0xf,
+   PIPE_CROSSING = 0xf
     //Should have only the value of its outflow direction
 
 } Pipetype;
@@ -24,6 +28,7 @@ typedef enum {
 typedef struct {
     Pipetype type;
     int has_fluid;
+    int anim_phases; //How many phases/frames in filling animation
 } Pipe;
 
 //Queue for incoming pipes
@@ -41,6 +46,7 @@ int get_opposite_dir(int direction);
 void init_pipeline(PipeLine *q);
 Pipe get_next_pipe(PipeLine *q);
 unsigned int get_random_int();
+int get_anim_phases(Pipe pipe);
 
 
 #endif

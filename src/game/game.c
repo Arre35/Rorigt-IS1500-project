@@ -12,11 +12,11 @@
 #define COLS 7
 
 static Level levels[5] = {
-    {0, 3260}, // Level 1: 0 holes, 3260 ms flow period
-    {2, 2740}, // Level 2: 2 holes, 2740 ms flow period
-    {4, 2220},  // Level 3: 4 holes, 2220 ms flow period
-    {8, 1700}, // Level 4: 8 holes, 1700 ms flow period
-    {16, 1180} // Level 5: 16 holes, 1180 ms flow period
+    {0, 8}, // Level 1: 0 holes, 8 ticks per flow animation phase
+    {2, 7}, // Level 2: 2 holes, 7 ticks per flow animation phase
+    {4, 6},  // Level 3: 4 holes, 6 ticks per flow animation phase
+    {8, 4}, // Level 4: 8 holes, 4 ticks per flow animation phase
+    {16, 3} // Level 5: 16 holes, 3 ticks per flow animation phase
 };
 
 static int current_level; //The current level being played
@@ -26,13 +26,12 @@ Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
-int flow_ticks_per_square = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
-int flow_ticks_per_animation_phase = flow_period_ticks / 20; //Time it takes for fluid to move through one animation phase, In ticks
+//int flow_ticks_per_square = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks, 
+//int flow_ticks_per_animation_phase = flow_period_ticks / 20; //Time it takes for fluid to move through one animation phase, In ticks
 
-int flow_counter_phase = 0; // Counter to keep track of the number of ticks for fluid flow for one animation phase
+int flow_counter_phase = 0; // Counter to keep track of flow phase
 
 int grace_period_counter = 2; // The number of seconds for the grace period.
-int flow_period_ticks = FLUID_FLOW_TIME / 20; // Time it takes for fluid to flow through one square/pipe, In ticks
 
 
 
@@ -157,13 +156,13 @@ void game_tick() {
     }
 
     //Per animation phase of fluid flow.
-    if(flow_counter_phase >= flow_ticks_per_animation_phase) { //20 phases of the animation
+    if(flow_counter_phase >= TICKS_PER_PHASE) { //20 phases of the animation
 
-        vga_draw_fluid();
+        vga_draw_fluid(grid[fluid.pos.row][fluid.pos.col]);
 
         fluid.flow_phase++;
 
-        if(fluid.flow_phase > 19) {
+        if(fluid.flow_phase >= grid[fluid.pos.row][fluid.pos.col].anim_phases) {
             fluid.flow_phase = 0;
             flow_to_next_square();
         }
@@ -172,10 +171,9 @@ void game_tick() {
 
     }
 
-    timeout_counter++;
     flow_counter_phase++;
     grace_counter++;
-    flow_delay_counter++;
+
 }
 
 void initialize_grid(){

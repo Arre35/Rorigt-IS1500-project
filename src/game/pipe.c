@@ -36,10 +36,45 @@ unsigned int get_random_int() {
     return random_int;
 }
 
+//Return how many phases/frames of a filling animation there is for each pipe
+int get_anim_phases(int pipetype) {
+
+    switch(pipetype) {
+        case PIPE_CORNER_UL:
+            return ANIM_PHASES_CORNER;
+            break;
+        case PIPE_CORNER_UR:
+            return ANIM_PHASES_CORNER;
+            break;
+        case PIPE_CORNER_DL:
+            return ANIM_PHASES_CORNER;
+            break;
+        case PIPE_CORNER_DR:
+            return ANIM_PHASES_CORNER;
+            break;
+//OPENING only has one bit on which here represents a starting pipe and its only outflow direction    
+        case OPENING_UP:
+            return ANIM_PHASES_START_POINT;
+            break; 
+        case OPENING_RIGHT:
+            return ANIM_PHASES_START_POINT;
+            break; 
+        case OPENING_DOWN:
+            return ANIM_PHASES_START_POINT;
+            break; 
+        case OPENING_LEFT:
+            return ANIM_PHASES_START_POINT;
+            break; 
+        default:
+            return ANIM_PHASES_STRAIGHT;
+    }
+}
+
 Pipe generate_pipe(Pipetype type) {
     Pipe pipe;
     pipe.type = type;
     pipe.has_fluid = 0;
+    pipe.anim_phases = get_anim_phases(type);
     return pipe;
 }
 

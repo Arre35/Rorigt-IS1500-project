@@ -1,7 +1,12 @@
 #ifndef GAME_H
 #define GAME_H
 
-#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms. 
+#define TICKS_PER_PHASE 8//Amount of ticks per animation phase in fluid flow.
+//8 ticks means it takes 3200 ms to pass through 20 animation phases
+//A straight pipe takes 20 frames to flow through
+//Corner pipe is undecided
+
+//#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms. 
 // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game.
 //Easy diff: 3260 ms, ...
 
@@ -21,12 +26,12 @@ typedef struct {
 typedef struct {
     Position pos;
     int outflow_direction;
-    int flow_phase; //From 0-19
+    int flow_phase; //Which phase in the flowing animation it is in.
 } Fluid;
 
 typedef struct {
     int holes; //Number of holes in the grid
-    int flow_period; //Time it takes for fluid to flow through pipe. In ms
+    int ticks_per_flow_phase; //Ticks it takes for fluid to flow one animation phase
 } Level;
 
 extern Fluid fluid;
