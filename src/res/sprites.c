@@ -1195,37 +1195,37 @@ Sprite sprite_pipeline_frame_top_pipe = {
 };
 
 Sprite sprite_grid_frame_top = {
-    .pixels_arr = pixels_grid_frame_top;
-    .width 200,
+    .pixels_arr = pixels_grid_frame_top,
+    .width = 200,
     .height = 4
 };
 
 Sprite sprite_grid_frame_bottom = {
-    .pixels_arr = pixels_grid_frame_bottom;
-    .width 200,
+    .pixels_arr = pixels_grid_frame_bottom,
+    .width = 200,
     .height = 4
 };
 
 Sprite sprite_grid_frame_left = {
-    .pixels_arr = pixels_grid_frame_left;
-    .width 4,
+    .pixels_arr = pixels_grid_frame_left,
+    .width = 4,
     .height = 148
 };
 
 Sprite sprite_grid_frame_right = {
-    .pixels_arr = pixels_grid_frame_right;
-    .width 4,
+    .pixels_arr = pixels_grid_frame_right,
+    .width = 4,
     .height = 148
 };
 
 Sprite sprite_flow_delay_bar = {
-    .pixels_arr = pixels_flow_delay_bar;
+    .pixels_arr = pixels_flow_delay_bar,
     .width = 14,
     .height = 148
 };
 
 Sprite sprite_main_menu_t1 = {
-    .pixels_arr = pixels_main_menu_t1;
-    .width 320,
+    .pixels_arr = pixels_main_menu_t1,
+    .width = 320,
     .height = 240
 };

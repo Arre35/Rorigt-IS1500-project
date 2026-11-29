@@ -112,15 +112,15 @@ int get_opposite_dir(int direction) {
     return opposite_direction;
 }
 
-bool can_flow_to(Pipe pipe, int inflow_direction) {
+int can_flow_to(Pipe pipe, int inflow_direction) {
     if(pipe.type == PIPE_CROSSING) {
-        return true;
+        return 1;
 
     }
     if(pipe.type & inflow_direction == PIPE_NONE){
-        return false;
+        return 0;
     }
-    return true;
+    return 1;
 }
 
 //Below is adapted boilerplate code for a Queue datatype, borrowed from: https://www.geeksforgeeks.org/c/queue-in-c/

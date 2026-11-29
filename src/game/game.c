@@ -12,14 +12,14 @@
 #define COLS 7
 
 static Level levels[5] = {
-    {0, 8}, // Level 1: 0 holes, 8 ticks per flow animation phase
-    {2, 7}, // Level 2: 2 holes, 7 ticks per flow animation phase
-    {4, 6},  // Level 3: 4 holes, 6 ticks per flow animation phase
-    {8, 4}, // Level 4: 8 holes, 4 ticks per flow animation phase
-    {16, 3} // Level 5: 16 holes, 3 ticks per flow animation phase
+    {0, 8, 100}, // Level 1: 0 holes, 8 ticks per flow animation phase, 100 tick grace period
+    {2, 7, 90}, // Level 2: 2 holes, 7 ticks per flow animation phase, 90 tick grace period
+    {4, 6, 80},  // Level 3: 4 holes, 6 ticks per flow animation phase, 80 tick grace period
+    {8, 4, 70}, // Level 4: 8 holes, 4 ticks per flow animation phase, 70 tick grace period
+    {16, 3, 60} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
 };
 
-static int current_level; //The current level being played
+static int current_level = 1; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
@@ -31,7 +31,9 @@ GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
 int flow_counter_phase = 0; // Counter to keep track of flow phase
 
-int grace_period_counter = 2; // The number of seconds for the grace period.
+int flow_start_delay = 20; //How how long until the fluid starts flowing, In ticks!
+
+int grace_period_ticks; // The number of ticks for the grace period.
 
 
 
@@ -141,22 +143,21 @@ void game_tick() {
     if(pipeline_animation_phase > 0) {
         vga_draw_pipeline_inner(&pipe_line);
     }
-    
-    // 1 second
-    if(grace_counter > 49){
-        print("1 second has passed\n");
-        if (game_state == GRACE_PERIOD) {
-            grace_period_counter--;
-            if (grace_period_counter <= 0) {
-                game_state = IN_GAME; // Transition to IN_GAME state after grace period
-                flow_counter = 0; // Reset the flow counter when the game starts
-            }
+
+    if(game_state == GRACE_PERIOD) {
+        grace_period_ticks--;
+        int total = levels[current_level - 1].grace_period_time;
+        vga_decrease_flow_delay_bar((total - grace_period_ticks) * 132 / total);
+
+        if(grace_period_ticks <= 0) { //When grace period is done
+            game_state = IN_GAME; // Transition to IN_GAME state after grace period
+            flow_counter_phase = 0; // Reset the flow counter when the game starts
         }
-       grace_counter = 0;
     }
 
+
     //Per animation phase of fluid flow.
-    if(flow_counter_phase >= TICKS_PER_PHASE) { //20 phases of the animation
+    if(flow_counter_phase >= levels[current_level-1].ticks_per_flow_phase) { //20 phases of the animation
 
         vga_draw_fluid(grid[fluid.pos.row][fluid.pos.col]);
 
@@ -276,7 +277,7 @@ void start_level() {
     fluid.flow_phase = 0;
     point_counter = 0; // Reset the point counter
 
-    grace_period_counter = 3; // Reset the grace period counter to 3 seconds
+    grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
 
     print_grid();
 }
