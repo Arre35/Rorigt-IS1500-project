@@ -37,6 +37,7 @@ void vga_set_pixel(int x, int y, unsigned char color);
 unsigned char vga_get_pixel(int x, int y);
 void vga_draw_rect(int x, int y, int u, int v, unsigned char color);
 void vga_draw_sprite(int x, int y, Sprite sprite);
+void vga_draw_grid_square(int m, int n);
 void vga_draw_grid(int m, int n);
 void vga_draw_pipe(int m, int n, Pipetype pipe_type);
 void vga_draw_pipeline_frame();
@@ -47,6 +48,9 @@ void vga_clear_selector();
 void vga_draw_flow_delay_bar();
 void vga_decrease_flow_delay_bar();
 void vga_draw_main_menu();
+void vga_draw_replace_animation(int m, int n);
+void vga_draw_fluid(Pipe current_pipe);
+void vga_fluid_spill(int m, int n, int direction);
 void vga_draw_game_over_screen();
 
 #endif

@@ -25,6 +25,11 @@ void vga_set_pixel(int x, int y, unsigned char color) {
     if(x < 0 || x >= VGA_WIDTH || y < 0 || y >= VGA_HEIGHT) {
         return;
     }
+
+    if(color == VGA_TRANSPARENT) {
+        return;
+    }
+
     screenbuffer[y * VGA_WIDTH + x] = color;
 }
 
@@ -67,12 +72,16 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
     } 
 }
 
+void vga_draw_grid_square(int m, int n) {
+    vga_draw_sprite(m * 20 + VGA_GRID_POS.x, n * 20 + VGA_GRID_POS.y, sprite_empty_square);
+}
+
 //Draws a grid of empty boxes. Starting from top left corner VGA_GRID_POS. Grid has (m x n) boxes. Standard game is 10x7
 //Also places the starting point pipe
 void vga_draw_grid(int m, int n) {
     for(int j = 0; j < n; j++) {
         for(int i = 0; i < m; i++) {
-            vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_empty_square);
+            vga_draw_grid_square(m, n);
 
             //Starting point pipe
             if(fluid.pos.row == j && fluid.pos.col == i) {
@@ -287,6 +296,26 @@ void vga_draw_fluid(Pipe current_pipe) {
     }
 
 }
+
+//Draws random noise of pixels between replacing a pipe
+void vga_draw_replace_animation(int m, int n) {
+    int x = VGA_GRID_POS.x + m * 20;
+    int y = VGA_GRID_POS.y + n * 20;
+    static const unsigned char anim_colors[5] = {VGA_TRANSPARENT, VGA_BLACK, 0xE0, 0x80, 0xEC};
+
+    vga_draw_grid_square(m, n);
+
+    for(int i = 0; i < 20; i++) {
+        for(int j = 0; j < 20; j++) {
+            vga_set_pixel(x + i, y + j, anim_colors[get_random_int() % 5]);
+        }
+    }
+}
+
+void vga_fluid_spill(int m, int n, int direction) {
+    
+}
+
 
 void vga_draw_game_over_screen() {
     // Draw the game over screen sprite at the center of the screen

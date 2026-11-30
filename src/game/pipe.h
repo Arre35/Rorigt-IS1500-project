@@ -29,6 +29,8 @@ typedef struct {
     Pipetype type;
     int has_fluid;
     int anim_phases; //How many phases/frames in filling animation
+    int replace_ticks; //If in a replace animation, how many ticks are left. If not this is = 0
+    Pipetype new_pipe; //If in a replace animation, this is the new/next pipe
 } Pipe;
 
 //Queue for incoming pipes

@@ -75,6 +75,8 @@ Pipe generate_pipe(Pipetype type) {
     pipe.type = type;
     pipe.has_fluid = 0;
     pipe.anim_phases = get_anim_phases(type);
+    pipe.replace_ticks = 0;
+    pipe.new_pipe = PIPE_NONE;
     return pipe;
 }
 

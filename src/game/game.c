@@ -62,23 +62,24 @@ void move_right() {
 }
 
 void place_pipe() {
-    if (grid[current_square.row][current_square.col].has_fluid) { //the pipe has fluid in it, cannot place a new pipe here
+    Pipe *cell = &grid[current_square.row][current_square.col];
+
+    if (cell->has_fluid || cell->replace_ticks > 0) { //the pipe has fluid in it or is undergoing a replace animation, cannot place a new pipe here
             return; // Could add an animation or sound effect here to indicate that the pipe cannot be placed
     }
 
-    if(grid[current_square.row][current_square.col].type != PIPE_NONE) {
-        replace_pipe_animation(); // Trigger the animation for replacing a pipe
-        //If replacing another pipe on that square, 
-        //play a little animation and there will be a small time delay before the new gets placed
+    Pipe next_pipe = get_next_pipe(&pipe_line); //Pop the next pipe from pipeline
+
+    if(cell->type == PIPE_NONE) {
+        *cell = next_pipe;
+        vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
+    } else { //If replacing another pipe on that square
+        cell->new_pipe = next_pipe.type;
+        cell->type = PIPE_NONE;
+        cell->replace_ticks = REPLACE_PIPE_DELAY;
     }
 
-    Pipe next_pipe = get_next_pipe(&pipe_line); //Pop the next pipe from pipeline
-    grid[current_square.row][current_square.col] = next_pipe;
-
-
-    vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
     vga_refresh_pipeline();
-    //Graphically place the pipe on the screen
 }
 
 void flow_to_next_square() {
@@ -170,6 +171,23 @@ void game_tick() {
 
         flow_counter_phase = 0;
 
+    }
+
+    //Check each square for a current replacement animation and tick down or place pipe
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
+            if(grid[i][j].replace_ticks > 0) {
+                grid[i][j].replace_ticks--;
+
+                if(grid[i][j].replace_ticks > 0) {
+                    vga_draw_replace_animation(i, j);
+                } else {
+                    grid[i][j] = generate_pipe(grid[i][j].new_pipe);
+                    vga_draw_grid_square(i, j);
+                    vga_draw_pipe(i, j, grid[i][j].type);
+                }
+            } 
+        }
     }
 
     flow_counter_phase++;

@@ -6,6 +6,8 @@
 //A straight pipe takes 20 frames to flow through
 //Corner pipe is undecided
 
+#define REPLACE_PIPE_DELAY  25 //Amount of ticks until a pipe replacement is complete
+
 //#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms. 
 // Can be changed to ajust the speed of the fluid flow. and increase the difficulty of the game.
 //Easy diff: 3260 ms, ...
