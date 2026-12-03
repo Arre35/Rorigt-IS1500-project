@@ -34,6 +34,8 @@ int flow_counter_phase = 0; // Counter to keep track of flow phase
 
 int flow_start_delay = 20; //How how long until the fluid starts flowing, In ticks!
 
+int start_pipe_flow_phase = 0;
+
 int grace_period_ticks; // The number of ticks for the grace period.
 
 int point_counter = 0;
@@ -41,24 +43,28 @@ int point_counter = 0;
 
 
 void move_up() {
+    vga_clear_selector();
     if (current_square.row > 0) {
         current_square.row--;
     }
 }
 
 void move_down() {
+    vga_clear_selector();
     if (current_square.row < ROWS - 1) {
         current_square.row++;
     }
 }
 
 void move_left() {
+    vga_clear_selector();
     if (current_square.col > 0) {
         current_square.col--;
     }
 }
 
 void move_right() {
+    vga_clear_selector();
     if (current_square.col < COLS - 1) {
         current_square.col++;
     }
@@ -151,8 +157,8 @@ void game_tick() {
 
     if(game_state == GRACE_PERIOD) {
 
-        gpio_read();
-        
+        read_gpio();
+
         grace_period_ticks--;
         int total = levels[current_level - 1].grace_period_time;
         vga_decrease_flow_delay_bar((total - grace_period_ticks) * 132 / total);
@@ -172,7 +178,7 @@ void game_tick() {
 
     if(game_state == IN_GAME) {
 
-        gpio_read();
+        read_gpio();
 
         //Per animation phase of fluid flow.
         if(flow_counter_phase >= levels[current_level-1].ticks_per_flow_phase) { //20 phases of the animation

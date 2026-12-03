@@ -292,7 +292,16 @@ void vga_draw_fluid(Pipe current_pipe) {
             } else {
                 vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
             }
-            break;         
+            break;  
+        case OPENING_UP: //Starting point UP
+            vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
+            break;
+        case OPENING_RIGHT: //Starting point RIGHT
+            break;
+        case OPENING_DOWN: //Starting point DOWN
+            break; 
+        case OPENING_LEFT: //Starting point LEFT
+            break;     
     }
 
 }
