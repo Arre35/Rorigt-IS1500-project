@@ -7,6 +7,7 @@
 #include "pipe.h"
 #include "../hardware/timer.h"
 #include "../hardware/vga.h"
+#include "../hardware/joystick.h"
 
 #define ROWS 10
 #define COLS 7
@@ -149,6 +150,9 @@ void game_over(){
 void game_tick() {
 
     if(game_state == GRACE_PERIOD) {
+
+        gpio_read();
+        
         grace_period_ticks--;
         int total = levels[current_level - 1].grace_period_time;
         vga_decrease_flow_delay_bar((total - grace_period_ticks) * 132 / total);
@@ -168,42 +172,44 @@ void game_tick() {
 
     if(game_state == IN_GAME) {
 
-    //Per animation phase of fluid flow.
-    if(flow_counter_phase >= levels[current_level-1].ticks_per_flow_phase) { //20 phases of the animation
+        gpio_read();
 
-        vga_draw_fluid(grid[fluid.pos.row][fluid.pos.col]);
+        //Per animation phase of fluid flow.
+        if(flow_counter_phase >= levels[current_level-1].ticks_per_flow_phase) { //20 phases of the animation
 
-        fluid.flow_phase++;
+            vga_draw_fluid(grid[fluid.pos.row][fluid.pos.col]);
 
-        if(fluid.flow_phase >= grid[fluid.pos.row][fluid.pos.col].anim_phases) {
-            fluid.flow_phase = 0;
-            flow_to_next_square();
+            fluid.flow_phase++;
+
+            if(fluid.flow_phase >= grid[fluid.pos.row][fluid.pos.col].anim_phases) {
+                fluid.flow_phase = 0;
+                flow_to_next_square();
+            }
+
+            flow_counter_phase = 0;
+
         }
 
-        flow_counter_phase = 0;
-
-    }
-
-    //Check each square for a current replacement animation and tick down or place pipe
-    for(int i = 0; i < ROWS; i++) {
-        for(int j = 0; j < COLS; j++) {
-            if(grid[i][j].replace_ticks > 0) {
-                grid[i][j].replace_ticks--;
-
+        //Check each square for a current replacement animation and tick down or place pipe
+        for(int i = 0; i < ROWS; i++) {
+            for(int j = 0; j < COLS; j++) {
                 if(grid[i][j].replace_ticks > 0) {
-                    vga_draw_replace_animation(i, j);
-                } else {
-                    grid[i][j] = generate_pipe(grid[i][j].new_pipe);
-                    vga_draw_grid_square(i, j);
-                    vga_draw_pipe(i, j, grid[i][j].type);
-                }
-            } 
+                    grid[i][j].replace_ticks--;
+
+                    if(grid[i][j].replace_ticks > 0) {
+                        vga_draw_replace_animation(i, j);
+                    } else {
+                        grid[i][j] = generate_pipe(grid[i][j].new_pipe);
+                        vga_draw_grid_square(i, j);
+                        vga_draw_pipe(i, j, grid[i][j].type);
+                    }
+                } 
+            }
         }
-    }
 
-    flow_counter_phase++;
+        flow_counter_phase++;
 
-    vga_draw_selector();
+        vga_draw_selector();
 
     }
     

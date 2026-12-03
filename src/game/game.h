@@ -57,6 +57,7 @@ void move_right();
 void game_over();
 void flow_to_next_square();
 void fluid_spill();
+void place_pipe();
 void handle_mid();
 
 #endif
