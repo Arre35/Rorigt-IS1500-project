@@ -49,7 +49,7 @@ void move_up() {
 
 void move_down() {
     vga_clear_selector();
-    if (current_square.col < COLS - 1) {
+    if (current_square.col < ROWS - 1) {
         current_square.col++;
     }
 }
@@ -63,7 +63,7 @@ void move_left() {
 
 void move_right() {
     vga_clear_selector();
-    if (current_square.row < ROWS - 1) {
+    if (current_square.row < COLS - 1) {
         current_square.row++;
     }
 }

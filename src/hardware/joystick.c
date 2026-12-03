@@ -13,44 +13,44 @@ int last_pressed = 0;
 
 void read_gpio() {
 
-    int pressed = (~(*gpio_pointer)) & 0x00AAA800;
+    int raw_input = ~(*gpio_pointer);
 
-    if(pressed == 0) {
+    int pressed_nav = raw_input & 0x000AA800; //Mask for the up left down right mid bits
+
+    if(pressed_nav == 0) {
         wait_ticks++;
         last_pressed = 0;
         return;
-    }
-
-    if(wait_ticks >= 3) {
-        if(pressed == last_pressed) {
-            if (pressed & (1 << 11)){
+    } else {
+        if(wait_ticks >= 2 && pressed_nav == last_pressed) {
+            if (pressed_nav & (1 << 11)){
                 move_up();
             }
-            else if (pressed & (1 << 13)){
+            else if (pressed_nav & (1 << 13)){
                 move_down();
             }
-            else if (pressed & (1 << 15)){
+            else if (pressed_nav & (1 << 15)){
                 move_left();
             }
-            else if (pressed & (1 << 17)){
+            else if (pressed_nav & (1 << 17)){
                 move_right();
             }
-            else if (pressed & (1 << 19)){ //Mid press
+            else if (pressed_nav & (1 << 19)){ //Mid press
             handle_mid();
             }
-            else if (pressed & (1 << 21)){ //Set button
-                
-            }
-            else if (pressed & (1 << 23)){ //RST button
-                
-            }
+            wait_ticks = 0;
+        } else {
             wait_ticks = 0;
         }
-    
-    } else {
-        wait_ticks = 0;
+        last_pressed = pressed_nav;
+    } 
+
+    int pressed_but = raw_input & 0x00A00000;
+
+    if(pressed_but == 0) {
+
     }
-    last_pressed = pressed;
+    
 
 }
 
