@@ -212,6 +212,10 @@ void game_over(){
 
 //Updates each tick
 void game_tick() {
+    if(game_state == GAME_OVER) {
+        
+        return;
+    }
 
     if(game_state == GRACE_PERIOD) {
 
@@ -226,13 +230,13 @@ void game_tick() {
             flow_counter_phase = 0; // Reset the flow counter when the game starts
         }
 
-        if(pipeline_animation_phase > 0) {
-        vga_draw_pipeline_inner(&pipe_line);
-        }
-
         vga_draw_selector();
 
     }
+
+    if(pipeline_animation_phase > 0) {
+        vga_draw_pipeline_inner(&pipe_line);
+        }
 
     if(game_state == IN_GAME) {
 
@@ -254,6 +258,8 @@ void game_tick() {
 
         }
 
+        flow_counter_phase++;
+
         //Check each square for a current replacement animation and tick down or place pipe
         for(int i = 0; i < COLS; i++) {
             for(int j = 0; j < ROWS; j++) {
@@ -270,8 +276,6 @@ void game_tick() {
                 } 
             }
         }
-
-        flow_counter_phase++;
 
         vga_draw_selector();
 
@@ -361,6 +365,7 @@ void start_level() {
     vga_draw_pipeline_inner(&pipe_line);
     vga_refresh_pipeline();
     vga_draw_flow_delay_bar();
+    vga_draw_point_bar();
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point_and_holes(); // Generate a starting point and holes

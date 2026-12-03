@@ -112,6 +112,10 @@ void vga_draw_standard_grid_frame() {
     vga_draw_sprite(VGA_GRID_POS.x + 200, VGA_GRID_POS.y - 4, sprite_grid_frame_right);
 }
 
+void vga_draw_point_bar() {
+    vga_draw_sprite(VGA_GRID_POS.x - 4, VGA_GRID_POS.y - 25, sprite_point_bar);
+}
+
 static void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type) {
     switch(pipe_type) {
         case PIPE_CORNER_UL:
@@ -410,7 +414,13 @@ void vga_fluid_spill(int m, int n, int direction) {
 
 
 void vga_draw_game_over_screen() {
-    // Draw the game over screen sprite at the center of the screen
+    vga_fill_screen(VGA_BLACK);
+    vga_draw_sprite(89, 85, sprite_gameover_text);
+    vga_draw_sprite(102, 117, sprite_gameover_subtext);
+}
+
+void vga_draw_completed_level_screen() {
+    vga_fill_screen(VGA_BLACK);
 }
 
 
