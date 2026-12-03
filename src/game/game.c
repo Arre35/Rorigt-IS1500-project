@@ -96,6 +96,11 @@ void place_pipe() {
 void flow_to_next_square() {
     int flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
     int flow_y = fluid.pos.col;
+    print("Fluid is at: ");
+    print_dec(flow_x);
+    print(", ");
+    print_dec(flow_y);
+    print("\n");
 
     int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_dir(fluid.outflow_direction)); //get the direction the fluid is flowing to
 
@@ -113,9 +118,15 @@ void flow_to_next_square() {
             flow_x--;
             break;
     }
+    print("Fluid will flow to: ");
+    print_dec(flow_x);
+    print(", ");
+    print_dec(flow_y);
+    print("\n");
 
     if (flow_x < 0 || flow_x >= COLS || flow_y < 0 || flow_y >= ROWS) {
         fluid_spill(); // The fluid has spilled out of the grid
+        print("Fluid spilled out of the grid!\n");
         return;
     }
 
@@ -123,8 +134,10 @@ void flow_to_next_square() {
         fluid.pos = (Position){flow_x, flow_y};
         grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
         fluid.outflow_direction = outflow_dir;
+        print("Fluid flows to the next square!\n");
     } else {
         fluid_spill();
+        print("Fluid cannot flow to the next square!\n");
     }
 }
 
