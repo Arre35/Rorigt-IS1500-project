@@ -102,19 +102,39 @@ void flow_to_next_square() {
     print_dec(flow_y);
     print("\n");
 
+    print("Fluid inside the pipe is flowing in direction: ");
+    switch (fluid.outflow_direction) {
+        case 1:
+            print("UP\n");
+            break;
+        case 2:
+            print("RIGHT\n");
+            break;
+        case 4:
+            print("DOWN\n");
+            break;
+        case 8:
+            print("LEFT\n");
+            break;
+    }
     int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_dir(fluid.outflow_direction)); //get the direction the fluid is flowing to
+    print("The fluid will leave the pipe in direction: ");
 
     switch(outflow_dir) {
         case OPENING_UP:
+            print("UP\n");
             flow_y--;
             break;
         case OPENING_RIGHT:
+            print("RIGHT\n");
             flow_x++;
             break;
         case OPENING_DOWN:
+            print("DOWN\n");
             flow_y++;
             break;
         case OPENING_LEFT:
+            print("LEFT\n");
             flow_x--;
             break;
     }
@@ -138,6 +158,33 @@ void flow_to_next_square() {
     } else {
         fluid_spill();
         print("Fluid cannot flow to the next square!\n");
+        print("The next pipe is:");
+        switch(grid[flow_x][flow_y].type) {
+            case PIPE_NONE:
+                print("PIPE_NONE\n");
+                break;
+            case PIPE_HORIZONTAL:
+                print("PIPE_HORIZONTAL\n");
+                break;
+            case PIPE_VERTICAL:
+                print("PIPE_VERTICAL\n");
+                break;
+            case PIPE_CORNER_UL:
+                print("PIPE_CORNER_UL\n");
+                break;
+            case PIPE_CORNER_UR:
+                print("PIPE_CORNER_UR\n");
+                break;
+            case PIPE_CORNER_DL:
+                print("PIPE_CORNER_DL\n");
+                break;
+            case PIPE_CORNER_DR:
+                print("PIPE_CORNER_DR\n");
+                break;
+            case PIPE_CROSSING:
+                print("PIPE_CROSSING\n");
+                break;
+        }
     }
 }
 
