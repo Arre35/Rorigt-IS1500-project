@@ -115,13 +115,24 @@ int get_opposite_dir(int direction) {
 }
 
 int can_flow_to(Pipe pipe, int inflow_direction) {
+
+    print("Can flow to check:\n");
+    print("Pipe type: ");
+    printdec(pipe.type);
+    print("\n");
+    print("Inflow direction: ");
+    printdec(inflow_direction);
+    print("\n");
     if(pipe.type == PIPE_CROSSING) {
+        print("yes\n");
         return 1;
 
     }
     if((pipe.type & inflow_direction) == PIPE_NONE){
+        print("no\n");
         return 0;
     }
+    print("yes\n");
     return 1;
 }
 
