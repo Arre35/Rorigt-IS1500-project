@@ -48,6 +48,8 @@ extern Sprite sprite_point_bar;
 
 extern Sprite sprite_gameover_text;
 extern Sprite sprite_gameover_subtext;
+extern Sprite sprite_lvlcomplete_text;
+extern Sprite sprite_lvlcomplete_subtext;
 
 extern Sprite sprite_main_menu_t1;
 

@@ -54,5 +54,6 @@ void vga_draw_replace_animation(int m, int n);
 void vga_draw_fluid(Pipe current_pipe);
 void vga_fluid_spill(int m, int n, int direction);
 void vga_draw_game_over_screen();
+void vga_draw_completed_level_screen();
 
 #endif

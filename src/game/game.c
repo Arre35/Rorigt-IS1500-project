@@ -201,19 +201,21 @@ void game_over(){
         print(" points\n");
         if (current_level < 5) {
             print("Level completed! Moving to the next level.\n");
-            current_level++; // Move to the next level
+            vga_draw_completed_level_screen();
+            current_level++; // Move to the next level, check if we need to keep this
         }
         point_counter = 0; // Reset the point counter for the next level
         
+    } else {
+        vga_draw_game_over_screen(); // Draw the game over screen
     }
-    vga_draw_game_over_screen(); // Draw the game over screen
 }
 
 
 //Updates each tick
 void game_tick() {
     if(game_state == GAME_OVER) {
-        
+        //Check input for SET RST to go main menu or move level
         return;
     }
 

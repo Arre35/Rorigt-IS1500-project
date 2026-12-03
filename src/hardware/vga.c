@@ -421,6 +421,8 @@ void vga_draw_game_over_screen() {
 
 void vga_draw_completed_level_screen() {
     vga_fill_screen(VGA_BLACK);
+    vga_draw_sprite(72, 85, sprite_lvlcomplete_text);
+    vga_draw_sprite(102, 117, sprite_lvlcomplete_subtext);
 }
 
 
