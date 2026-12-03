@@ -34,8 +34,6 @@ int flow_counter_phase = 0; // Counter to keep track of flow phase
 
 int flow_start_delay = 20; //How how long until the fluid starts flowing, In ticks!
 
-int start_pipe_flow_phase = 0;
-
 int grace_period_ticks; // The number of ticks for the grace period.
 
 int point_counter = 0;
