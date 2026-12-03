@@ -246,7 +246,7 @@ void vga_draw_fluid(Pipe current_pipe) {
     int y = VGA_GRID_POS.y + (fluid.pos.col * 20);
 
     //Using the function backwards
-    int inflow_side = get_outflow_side(current_pipe, fluid.outflow_direction);
+    int inflow_side = get_opposite_dir(fluid.outflow_direction);
 
     switch(current_pipe.type) {
         case PIPE_CORNER_UL:
