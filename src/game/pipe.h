@@ -7,9 +7,9 @@
 #define OPENING_DOWN    0b0100
 #define OPENING_LEFT    0b1000
 
-#define ANIM_PHASES_CORNER        14; //Example for now
-#define ANIM_PHASES_STRAIGHT      20;
-#define ANIM_PHASES_START_POINT   6; //Example for now
+#define ANIM_PHASES_CORNER        14 //Example for now
+#define ANIM_PHASES_STRAIGHT      20
+#define ANIM_PHASES_START_POINT   6 //Example for now
 
 
 typedef enum {

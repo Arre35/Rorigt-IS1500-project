@@ -22,34 +22,30 @@ void read_gpio() {
         last_pressed = 0;
         return;
     } else {
-        if(wait_ticks >= 2 && pressed_nav == last_pressed) {
-            if (pressed_nav & (1 << 11)){
-                move_up();
+        if(wait_ticks >= 3) {
+            if(pressed_nav == last_pressed) {
+                if (pressed_nav & (1 << 11)){
+                    move_up();
+                }
+                else if (pressed_nav & (1 << 13)){
+                    move_down();
+                }
+                else if (pressed_nav & (1 << 15)){
+                    move_left();
+                }
+                else if (pressed_nav & (1 << 17)){
+                    move_right();
+                }
+                else if (pressed_nav & (1 << 19)){ //Mid press
+                handle_mid();
+                }
+                wait_ticks = 0;
             }
-            else if (pressed_nav & (1 << 13)){
-                move_down();
-            }
-            else if (pressed_nav & (1 << 15)){
-                move_left();
-            }
-            else if (pressed_nav & (1 << 17)){
-                move_right();
-            }
-            else if (pressed_nav & (1 << 19)){ //Mid press
-            handle_mid();
-            }
-            wait_ticks = 0;
         } else {
             wait_ticks = 0;
         }
         last_pressed = pressed_nav;
     } 
-
-    int pressed_but = raw_input & 0x00A00000;
-
-    if(pressed_but == 0) {
-
-    }
     
 
 }

@@ -4,6 +4,7 @@
 
 #include "pipe.h"
 #include "hardware/timer.h"
+#include "../../dtekv-lib.h"
 
 static unsigned int random_int;
 
@@ -118,10 +119,10 @@ int can_flow_to(Pipe pipe, int inflow_direction) {
 
     print("Can flow to check:\n");
     print("Pipe type: ");
-    printdec(pipe.type);
+    print_dec(pipe.type);
     print("\n");
     print("Inflow direction: ");
-    printdec(inflow_direction);
+    print_dec(inflow_direction);
     print("\n");
     if(pipe.type == PIPE_CROSSING) {
         print("yes\n");

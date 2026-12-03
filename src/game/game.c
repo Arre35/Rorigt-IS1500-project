@@ -150,7 +150,7 @@ void flow_to_next_square() {
         return;
     }
 
-    if (can_flow_to(grid[flow_x][flow_y], fluid.outflow_direction)) {
+    if (can_flow_to(grid[flow_x][flow_y], get_opposite_dir(outflow_dir))) {
         fluid.pos = (Position){flow_x, flow_y};
         grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
         fluid.outflow_direction = outflow_dir;
@@ -345,16 +345,6 @@ static char pipe_to_char(Pipetype type) {
     }
 }
 
-void print_grid(void) {
-    for (int i = 0; i < COLS; i++) {
-        for (int j = 0; j < ROWS; j++) {
-            printc(pipe_to_char(grid[i][j].type));
-            printc(' ');
-        }
-        printc('\n');
-    }
-    printc('\n');                           /* blank line between printouts */
-}
 
 
 //When the player clicks on start game in the menu
@@ -383,5 +373,4 @@ void start_level() {
 
     grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
 
-    print_grid();
 }
