@@ -11,7 +11,7 @@ static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x
 int pipeline_animation_phase = 0; //0 means no current animation, animation has stages 1-10
 int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
 
-unsigned char fluid_color = 0xAB; //Example
+unsigned char fluid_color = 0xFC; //Example
 
 void vga_fill_screen(unsigned char color) {
     for(int y = 0; y < VGA_HEIGHT; y++) {
