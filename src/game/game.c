@@ -214,6 +214,10 @@ void game_over(){
 
 //Updates each tick
 void game_tick() {
+    if(game_state == MAIN_MENU) {
+        return;
+    }
+
     if(game_state == GAME_OVER) {
         //Check input for SET RST to go main menu or move level
         return;
