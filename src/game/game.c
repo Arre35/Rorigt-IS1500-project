@@ -63,6 +63,10 @@ void move_right() {
     }
 }
 
+void handle_mid() {
+    place_pipe();
+}
+
 void place_pipe() {
     Pipe *cell = &grid[current_square.row][current_square.col];
 
