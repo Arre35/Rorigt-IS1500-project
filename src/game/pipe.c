@@ -119,7 +119,7 @@ int can_flow_to(Pipe pipe, int inflow_direction) {
         return 1;
 
     }
-    if(pipe.type & inflow_direction == PIPE_NONE){
+    if((pipe.type & inflow_direction) == PIPE_NONE){
         return 0;
     }
     return 1;

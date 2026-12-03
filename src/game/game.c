@@ -12,14 +12,14 @@
 #define COLS 7
 
 static Level levels[5] = {
-    {0, 8, 100}, // Level 1: 0 holes, 8 ticks per flow animation phase, 100 tick grace period
+    {0, 8, 1000}, // Level 1: 0 holes, 8 ticks per flow animation phase, 100 tick grace period
     {2, 7, 90}, // Level 2: 2 holes, 7 ticks per flow animation phase, 90 tick grace period
     {4, 6, 80},  // Level 3: 4 holes, 6 ticks per flow animation phase, 80 tick grace period
     {8, 4, 70}, // Level 4: 8 holes, 4 ticks per flow animation phase, 70 tick grace period
     {16, 3, 60} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
 };
 
-static int current_level = 1; //The current level being played
+int current_level = 1; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
@@ -34,6 +34,8 @@ int flow_counter_phase = 0; // Counter to keep track of flow phase
 int flow_start_delay = 20; //How how long until the fluid starts flowing, In ticks!
 
 int grace_period_ticks; // The number of ticks for the grace period.
+
+int point_counter = 0;
 
 
 
@@ -86,7 +88,7 @@ void flow_to_next_square() {
     int flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
     int flow_y = fluid.pos.col;
 
-    int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_direction(fluid.outflow_direction)); //get the direction the fluid is flowing to
+    int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_dir(fluid.outflow_direction)); //get the direction the fluid is flowing to
 
     switch(outflow_dir) {
         case OPENING_UP:
@@ -141,9 +143,6 @@ void game_over(){
 
 //Updates each tick
 void game_tick() {
-    if(pipeline_animation_phase > 0) {
-        vga_draw_pipeline_inner(&pipe_line);
-    }
 
     if(game_state == GRACE_PERIOD) {
         grace_period_ticks--;
@@ -154,8 +153,16 @@ void game_tick() {
             game_state = IN_GAME; // Transition to IN_GAME state after grace period
             flow_counter_phase = 0; // Reset the flow counter when the game starts
         }
+
+        if(pipeline_animation_phase > 0) {
+        vga_draw_pipeline_inner(&pipe_line);
+        }
+
+        vga_draw_selector();
+
     }
 
+    if(game_state == IN_GAME) {
 
     //Per animation phase of fluid flow.
     if(flow_counter_phase >= levels[current_level-1].ticks_per_flow_phase) { //20 phases of the animation
@@ -191,8 +198,11 @@ void game_tick() {
     }
 
     flow_counter_phase++;
-    grace_counter++;
 
+    vga_draw_selector();
+
+    }
+    
 }
 
 void initialize_grid(){
@@ -215,7 +225,7 @@ void generate_holes(int x, int y, int direction) {
         case OPENING_LEFT:  next_y--; break;
     }
 
-    int hole_count = levels[current_level - 1].hole_count;
+    int hole_count = levels[current_level - 1].holes;
     for (int i = 0; i < hole_count; i++) {
         int hole_x, hole_y;
         // Re-roll until the hole is not on the start point, the next square, or an existing hole
@@ -280,18 +290,20 @@ void start_level() {
     set_random_seed(timer_snapshot);
     print_dec(timer_snapshot);
 
+    vga_fill_screen(VGA_BLACK);
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
     vga_draw_pipeline_frame();
     vga_draw_pipeline_inner(&pipe_line);
     vga_refresh_pipeline();
+    vga_draw_flow_delay_bar();
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point_and_holes(); // Generate a starting point and holes
     vga_draw_grid(ROWS, COLS);
+    vga_draw_standard_grid_frame();
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = GRACE_PERIOD; // Set the game state to grace period
-    grace_counter = 0; // Reset the grace period counter
     fluid.flow_phase = 0;
     point_counter = 0; // Reset the point counter
 

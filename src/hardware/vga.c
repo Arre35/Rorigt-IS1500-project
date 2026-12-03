@@ -81,7 +81,7 @@ void vga_draw_grid_square(int m, int n) {
 void vga_draw_grid(int m, int n) {
     for(int j = 0; j < n; j++) {
         for(int i = 0; i < m; i++) {
-            vga_draw_grid_square(m, n);
+            vga_draw_grid_square(i, j);
 
             //Starting point pipe
             if(fluid.pos.row == j && fluid.pos.col == i) {
@@ -237,7 +237,7 @@ void vga_draw_flow_delay_bar() {
 //The delay bar har 132 pixels/steps to tick down
 void vga_decrease_flow_delay_bar(int steps) {
     //The blue progress bar inside goes from x=4 through x=9 and y=7 through y=140 (inside the sprite)
-    vga_draw_rect(VGA_GRID_POS.x + 207, VGA_GRID_POS.y + 3, VGA_GRID_POS.x + 212, VGA_GRID_POS.y + 3 + steps, 0x80);
+    vga_draw_rect(VGA_GRID_POS.x + 207, VGA_GRID_POS.y + 3, VGA_GRID_POS.x + 214, VGA_GRID_POS.y + 5 + steps, 0x80);
 }
 
 void vga_draw_fluid(Pipe current_pipe) {

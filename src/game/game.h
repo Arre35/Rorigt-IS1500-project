@@ -46,6 +46,7 @@ extern int current_level; //The current level being played
 extern int flow_counter_phase; // Counter to keep track of the number of ticks for fluid flow
 extern int grace_period_counter; // The number of seconds for the grace period.
 extern int grace_counter; // Counter to keep track of the number of ticks for the grace period.
+extern int point_counter;
 
 void game_tick();
 void start_level();
@@ -53,6 +54,8 @@ void move_up();
 void move_down();
 void move_left();
 void move_right();
+void game_over();
 void flow_to_next_square();
+void fluid_spill();
 
 #endif

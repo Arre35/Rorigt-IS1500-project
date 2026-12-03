@@ -43,12 +43,13 @@ typedef struct {
 void set_random_seed(unsigned int seed);
 Pipe generate_pipe(Pipetype type);
 Pipe get_random_pipe();
-int get_outflow_direction(Pipe pipe, int inflow_direction);
+int get_outflow_side(Pipe pipe, int inflow_side);
 int get_opposite_dir(int direction);
 void init_pipeline(PipeLine *q);
 Pipe get_next_pipe(PipeLine *q);
 unsigned int get_random_int();
-int get_anim_phases(Pipe pipe);
+int can_flow_to(Pipe pipe, int inflow_direction);
+int get_anim_phases(int pipetype);
 
 
 #endif
