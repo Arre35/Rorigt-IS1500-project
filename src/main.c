@@ -21,6 +21,13 @@ int main(void) {
     current_level = 1; // Start with the first level
 
     start_level();
+    
+    print_hex32(~(*gpio_pointer) & 0x000AA800);
+    print("\n");
+    for (volatile int i = 0; i < 300000; i++) { }   /* slow the printing down */
+
+
+    
 
 
 
