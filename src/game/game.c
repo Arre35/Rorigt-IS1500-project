@@ -9,8 +9,8 @@
 #include "../hardware/vga.h"
 #include "../hardware/joystick.h"
 
-#define ROWS 10
-#define COLS 7
+#define COLS 10
+#define ROWS 7
 
 static Level levels[5] = {
     {0, 8, 1000}, // Level 1: 0 holes, 8 ticks per flow animation phase, 100 tick grace period
@@ -22,7 +22,7 @@ static Level levels[5] = {
 
 int current_level = 1; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
-static Pipe grid[ROWS][COLS]; //Game grid where the game is played.
+static Pipe grid[COLS][ROWS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
@@ -42,29 +42,29 @@ int point_counter = 0;
 
 void move_up() {
     vga_clear_selector();
-    if (current_square.row > 0) {
-        current_square.row--;
-    }
-}
-
-void move_down() {
-    vga_clear_selector();
-    if (current_square.row < ROWS - 1) {
-        current_square.row++;
-    }
-}
-
-void move_left() {
-    vga_clear_selector();
     if (current_square.col > 0) {
         current_square.col--;
     }
 }
 
-void move_right() {
+void move_down() {
     vga_clear_selector();
     if (current_square.col < COLS - 1) {
         current_square.col++;
+    }
+}
+
+void move_left() {
+    vga_clear_selector();
+    if (current_square.row > 0) {
+        current_square.row--;
+    }
+}
+
+void move_right() {
+    vga_clear_selector();
+    if (current_square.row < ROWS - 1) {
+        current_square.row++;
     }
 }
 
@@ -101,20 +101,20 @@ void flow_to_next_square() {
 
     switch(outflow_dir) {
         case OPENING_UP:
-            flow_x--;
+            flow_y--;
             break;
         case OPENING_RIGHT:
-            flow_y++;
-            break;
-        case OPENING_DOWN:
             flow_x++;
             break;
+        case OPENING_DOWN:
+            flow_y++;
+            break;
         case OPENING_LEFT:
-            flow_y--;
+            flow_x--;
             break;
     }
 
-    if (flow_x < 0 || flow_x >= ROWS || flow_y < 0 || flow_y >= COLS) {
+    if (flow_x < 0 || flow_x >= COLS || flow_y < 0 || flow_y >= ROWS) {
         fluid_spill(); // The fluid has spilled out of the grid
         return;
     }
@@ -195,8 +195,8 @@ void game_tick() {
         }
 
         //Check each square for a current replacement animation and tick down or place pipe
-        for(int i = 0; i < ROWS; i++) {
-            for(int j = 0; j < COLS; j++) {
+        for(int i = 0; i < COLS; i++) {
+            for(int j = 0; j < ROWS; j++) {
                 if(grid[i][j].replace_ticks > 0) {
                     grid[i][j].replace_ticks--;
 
@@ -220,8 +220,8 @@ void game_tick() {
 }
 
 void initialize_grid(){
-    for (int i = 0; i < ROWS; i++) {
-        for (int j = 0; j < COLS; j++) {
+    for (int i = 0; i < COLS; i++) {
+        for (int j = 0; j < ROWS; j++) {
             grid[i][j] = generate_pipe(PIPE_NONE); // PIPE_NONE indicates an empty cell
         }
     }
@@ -233,10 +233,10 @@ void generate_holes(int x, int y, int direction) {
     int next_x = x;
     int next_y = y;
     switch (direction) {
-        case OPENING_UP:    next_x--; break;
-        case OPENING_RIGHT: next_y++; break;
-        case OPENING_DOWN:  next_x++; break;
-        case OPENING_LEFT:  next_y--; break;
+        case OPENING_UP:    next_y--; break;
+        case OPENING_RIGHT: next_x++; break;
+        case OPENING_DOWN:  next_y++; break;
+        case OPENING_LEFT:  next_x--; break;
     }
 
     int hole_count = levels[current_level - 1].holes;
@@ -244,8 +244,8 @@ void generate_holes(int x, int y, int direction) {
         int hole_x, hole_y;
         // Re-roll until the hole is not on the start point, the next square, or an existing hole
         do {
-            hole_x = (get_random_int() % (ROWS - 2)) + 1;
-            hole_y = (get_random_int() % (COLS - 2)) + 1;
+            hole_x = (get_random_int() % (COLS - 2)) + 1;
+            hole_y = (get_random_int() % (ROWS - 2)) + 1;
         } while ((hole_x == x && hole_y == y) ||
                  (hole_x == next_x && hole_y == next_y) ||
                  grid[hole_x][hole_y].has_fluid);
@@ -257,8 +257,8 @@ void generate_holes(int x, int y, int direction) {
 
 
 void generate_start_point_and_holes() {
-    int x = (get_random_int() % (ROWS - 2)) + 1;
-    int y = (get_random_int() % (COLS -2)) + 1;
+    int x = (get_random_int() % (COLS - 2)) + 1;
+    int y = (get_random_int() % (ROWS -2)) + 1;
     int outflow_direction = 1 << (get_random_int() % 4);
 
     fluid.pos = (Position) {x, y};
@@ -286,8 +286,8 @@ static char pipe_to_char(Pipetype type) {
 }
 
 void print_grid(void) {
-    for (int i = 0; i < ROWS; i++) {
-        for (int j = 0; j < COLS; j++) {
+    for (int i = 0; i < COLS; i++) {
+        for (int j = 0; j < ROWS; j++) {
             printc(pipe_to_char(grid[i][j].type));
             printc(' ');
         }
@@ -314,7 +314,7 @@ void start_level() {
 
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point_and_holes(); // Generate a starting point and holes
-    vga_draw_grid(ROWS, COLS);
+    vga_draw_grid(COLS, ROWS);
     vga_draw_standard_grid_frame();
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = GRACE_PERIOD; // Set the game state to grace period

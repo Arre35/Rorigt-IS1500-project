@@ -84,7 +84,7 @@ void vga_draw_grid(int m, int n) {
             vga_draw_grid_square(i, j);
 
             //Starting point pipe
-            if(fluid.pos.row == j && fluid.pos.col == i) {
+            if(fluid.pos.row == i && fluid.pos.col == j) {
                 switch(fluid.outflow_direction) {
                     case 0b0001: //Up
                         vga_draw_sprite(i * 20 + VGA_GRID_POS.x, j * 20 + VGA_GRID_POS.y, sprite_start_pipe_up);
@@ -294,13 +294,16 @@ void vga_draw_fluid(Pipe current_pipe) {
             }
             break;  
         case OPENING_UP: //Starting point UP
-            vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
+            vga_draw_rect(x + 8, y + 5 - fluid.flow_phase, x + 12, y + 6 - fluid.flow_phase, fluid_color);
             break;
         case OPENING_RIGHT: //Starting point RIGHT
+            vga_draw_rect(x + 14 + fluid.flow_phase, y + 8, x + 15 + fluid.flow_phase, y + 12, fluid_color);
             break;
         case OPENING_DOWN: //Starting point DOWN
+            vga_draw_rect(x + 8, y + 14 + fluid.flow_phase, x + 12, y + 15 + fluid.flow_phase, fluid_color);
             break; 
         case OPENING_LEFT: //Starting point LEFT
+            vga_draw_rect(x + 5 - fluid.flow_phase, y + 8, x + 6 - fluid.flow_phase, y + 12, fluid_color);
             break;     
     }
 

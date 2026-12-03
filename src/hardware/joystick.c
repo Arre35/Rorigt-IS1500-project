@@ -24,16 +24,16 @@ void read_gpio() {
     if(wait_ticks >= 3) {
         if(pressed == last_pressed) {
             if (pressed & (1 << 11)){
-                move_left();
-            }
-            else if (pressed & (1 << 13)){
-                move_right();
-            }
-            else if (pressed & (1 << 15)){
                 move_up();
             }
-            else if (pressed & (1 << 17)){
+            else if (pressed & (1 << 13)){
                 move_down();
+            }
+            else if (pressed & (1 << 15)){
+                move_left();
+            }
+            else if (pressed & (1 << 17)){
+                move_right();
             }
             else if (pressed & (1 << 19)){ //Mid press
             handle_mid();
