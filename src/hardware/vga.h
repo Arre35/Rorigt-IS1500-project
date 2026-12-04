@@ -32,7 +32,7 @@ typedef struct {
 #define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
 
 extern int pipeline_animation_phase;
-
+extern int explosion_animation_phase;
 
 void vga_fill_screen(unsigned char color);
 void vga_set_pixel(int x, int y, unsigned char color);
