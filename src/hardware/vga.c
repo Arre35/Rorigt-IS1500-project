@@ -12,6 +12,7 @@ const Theme *current_theme = &themes[0]; //First theme
 int pipeline_animation_phase = 0; //0 means no current animation, animation has stages 1-10
 int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
 int explosion_animation_phase = 0; //0 means no current animation, anim Has stages 1-4
+int point_text_animation_phase = 0; //Alternates between 0 and 1
 
 unsigned char fluid_color = 0xFC; //Example
 
@@ -577,6 +578,18 @@ void vga_draw_main_menu() {
     vga_draw_sprite(0, 0, *current_theme->sprite_main_menu);
 }
 
-void vga_flash_points(unsigned char color) {
+void vga_flash_points(int points, unsigned char color) {
     static int flash_delay_counter = 0;
+
+    if(flash_delay_counter > POINTS_FLASH_DELAY) {
+        if(point_text_animation_phase == 0) {
+            vga_draw_sprite(118, 146, sprite_points_text);
+            vga_draw_number(points, 174, 146, color);
+            point_text_animation_phase = 1;
+        } else {
+            vga_draw_rect(118, 146, 170, 156, VGA_BLACK);
+            point_text_animation_phase = 0;
+        }
+    }
+
 }

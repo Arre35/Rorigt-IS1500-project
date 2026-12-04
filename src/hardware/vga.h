@@ -31,6 +31,7 @@ typedef struct {
 #define MENU_BG_COLOR  0x04   /* dark green behind the START text */
 
 #define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
+#define POINTS_FLASH_DELAY    10
 
 extern int pipeline_animation_phase;
 extern int explosion_animation_phase;
@@ -62,6 +63,7 @@ void vga_fluid_spill(int m, int n, int direction);
 void vga_draw_game_over_screen();
 void vga_draw_completed_level_screen();
 void vga_draw_background();
+void vga_flash_points(int points, unsigned char color);
 void vga_set_theme(const Theme *theme);
 
 #endif

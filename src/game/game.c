@@ -343,6 +343,7 @@ void game_tick() {
     if(game_state == GAME_OVER) {
         //Check input for SET RST to go main menu or move level
         read_gpio();
+        vga_flash_points(point_counter, ((point_counter >= 350) ? VGA_GREEN : VGA_RED));
         return;
     }
 
