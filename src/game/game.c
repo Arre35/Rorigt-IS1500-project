@@ -74,7 +74,12 @@ void handle_mid() {
 }
 
 void handle_RST() {
-    game_state = MAIN_MENU; // Reset the game state to main menu
+    if (game_state == GAME_OVER) {
+        vga_draw_main_menu();
+        flicker_counter = 0;
+        flicker_state = 0;
+        game_state = MAIN_MENU; // Reset the game state to main menu from game over state
+    }
 }
 
 void handle_SET() {
@@ -267,10 +272,26 @@ void game_over(){
     }
 }
 
+void flickering_start_text() {
+
+    if (flicker_counter >= 30) { // Change state every 30 ticks
+        flicker_state = !flicker_state; // Toggle state
+        flicker_counter = 0; // Reset counter
+    }
+
+    if (flicker_state) {
+        vga_draw_menu_start(); // Draw the start text
+    } else {
+        vga_hide_start_text(); // Hide the start text
+    }
+
+    flicker_counter++;
+}
 
 //Updates each tick
 void game_tick() {
     if(game_state == MAIN_MENU) {
+        flickering_start_text();
         read_gpio();
         return;
     }

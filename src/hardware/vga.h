@@ -28,6 +28,7 @@ typedef struct {
 #define VGA_GRID_POS        (Point) {80, 50} //Ex, Grid starts relative from top left corner of the top left inner square
 
 #define VGA_MENU_START_POS  (Point) {104, 100} //Ex, Menu start text position
+#define MENU_BG_COLOR  0x04   /* dark green behind the START text */
 
 #define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
 
