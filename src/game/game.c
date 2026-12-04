@@ -69,21 +69,36 @@ void handle_mid() {
     if (game_state == MAIN_MENU) {
         start_level(); // Start the game when mid button is pressed in main menu
         return;
+    } else if (game_state == IN_GAME || game_state == GRACE_PERIOD) {
+        place_pipe();
     }
-    place_pipe();
 }
 
 void handle_RST() {
-    game_state = MAIN_MENU; // Reset the game state to main menu
+    if(game_state == IN_GAME) {
+        start_level();
+    } else if(game_state == GAME_OVER) {
+        game_state = MAIN_MENU; // Reset the game state to main menu
+    }
+    print("RST pressed\n");
 }
 
 void handle_SET() {
-    if (current_level < 5) {
-        current_level++; // Move to the next level
-        start_level(); // Start the next level
-    } else {
-        game_state = MAIN_MENU; // If already at the last level, go back to main menu
-        print("You have completed all levels! Returning to main menu.\n");
+    print("SET pressed\n");
+    if (game_state == GAME_OVER) {
+        if(point_counter >= 350){
+            if(current_level > 5) {
+                game_state = MAIN_MENU; // If already at the last level, go back to main menu
+                print("You have completed all levels! Returning to main menu.\n");
+            } else {
+                current_level++; // Move to the next level
+                start_level(); // Start the next level
+            }
+        } else {
+            start_level();
+        }
+    } else if (game_state == IN_GAME) {
+        //Speed up fluid. fix later
     }
 }
 
@@ -425,6 +440,7 @@ static char pipe_to_char(Pipetype type) {
 
 //When the player clicks on start game in the menu
 void start_level() {
+    game_state = WAITING; // Set the game state to grace period
     //Gives the current timer snapshot as a random seed for pipe.c to use
     unsigned int timer_snapshot = get_timer_snapshot();
     set_random_seed(timer_snapshot);
@@ -445,7 +461,6 @@ void start_level() {
     vga_draw_standard_grid_frame();
     point_counter = 0; // Reset the point counter for the new level
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
-    game_state = WAITING; // Set the game state to grace period
     fluid.flow_phase = 0;
     point_counter = 0; // Reset the point counter
 

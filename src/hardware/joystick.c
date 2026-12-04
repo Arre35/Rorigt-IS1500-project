@@ -53,20 +53,27 @@ static void read_other() { //Reads the SET and RST button
 
     int pressed_other = raw_input & 0x00A00000; //Mask for the SET RST bits
 
+    static int hold_ticks = 0;
+
     if(pressed_other == 0) {
         last_pressed_other = 0; //Resets this when none of the buttons are pressed
+        hold_ticks = 0;
         return;
     } else {
         if(pressed_other == last_pressed_other) {
-            if (pressed_other & (1 << 23)){ // RST
+            hold_ticks++;
+            if ((pressed_other & (1 << 23)) && hold_ticks > 10){ // RST
                     handle_RST();
+                    last_pressed_other = pressed_other | 1; //"Locks" until button is released so it doesnt spam function calls
                 }
-                else if (pressed_other & (1 << 21)){ //SET
+                else if ((pressed_other & (1 << 21) && hold_ticks > 5)){ //SET
                     handle_SET();
+                    last_pressed_other = pressed_other | 1; //"Locks" until button is released so it doesnt spam function calls
                 }
-                last_pressed_other = pressed_other | 1; //"Locks" until button is released so it doesnt spam function calls
+        
         } else if ((last_pressed_other & 1) == 0) {
             last_pressed_other = pressed_other;
+            hold_ticks = 1;
         } 
     }
 }
