@@ -30,6 +30,16 @@ typedef struct {
    Sprite sprite_start_pipe_right;
    Sprite sprite_start_pipe_left;
 
+   Sprite sprite_selector_0;
+   Sprite sprite_selector_1;
+   Sprite sprite_selector_2;
+   Sprite sprite_selector_3;
+
+   Sprite sprite_explosion_1;
+   Sprite sprite_explosion_2;
+   Sprite sprite_explosion_3;
+   Sprite sprite_explosion_4;
+
    Sprite sprite_pipeline_frame_left;
    Sprite sprite_pipeline_frame_right;
    Sprite sprite_pipeline_frame_bottom;
