@@ -27,7 +27,8 @@ typedef struct {
 #define VGA_PIPELINE_POS    (Point) {30, 0} //Exempel
 #define VGA_GRID_POS        (Point) {80, 50} //Ex, Grid starts relative from top left corner of the top left inner square
 
-#define VGA_MENU_START_POS  (Point) {104, 100} //Ex, Menu start text position
+#define VGA_MENU_START_POS  (Point) {104, 115} //Ex, Menu start text position
+#define MENU_BG_COLOR  0x04   /* dark green behind the START text */
 
 #define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
 
@@ -51,6 +52,8 @@ void vga_draw_selector();
 void vga_draw_explosion();
 void vga_clear_selector();
 void vga_draw_flow_delay_bar();
+void vga_draw_menu_start();
+void vga_hide_start_text();
 void vga_decrease_flow_delay_bar(int steps);
 void vga_draw_main_menu();
 void vga_draw_replace_animation(int m, int n);

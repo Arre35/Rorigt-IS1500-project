@@ -34,6 +34,9 @@ int flow_counter_phase = 0; // Counter to keep track of flow phase
 
 int grace_period_ticks; // The number of ticks for the grace period.
 
+int flicker_counter = 0;
+int flicker_state = 0;
+
 int point_counter;
 
 
@@ -79,6 +82,9 @@ void handle_RST() {
         start_level();
     } else if(game_state == GAME_OVER) {
         game_state = MAIN_MENU; // Reset the game state to main menu
+        vga_draw_main_menu();
+        flicker_counter = 0;
+        flicker_state = 0;
     }
     print("RST pressed\n");
 }
@@ -122,6 +128,25 @@ void place_pipe() {
     }
 
     vga_refresh_pipeline();
+}
+
+void check_replace_pipe() {
+    //Check each square for a current replacement animation and tick down or place pipe
+    for(int i = 0; i < COLS; i++) {
+        for(int j = 0; j < ROWS; j++) {
+            if(grid[i][j].replace_ticks > 0) {
+                grid[i][j].replace_ticks--;
+
+                if(grid[i][j].replace_ticks > 0) {
+                    vga_draw_replace_animation(i, j);
+                } else {
+                    grid[i][j] = generate_pipe(grid[i][j].new_pipe);
+                    vga_draw_grid_square(i, j);
+                    vga_draw_pipe(i, j, grid[i][j].type);
+                    }
+                } 
+            }
+     }
 }
 
 void flow_to_next_square() {
@@ -282,10 +307,27 @@ void game_over(){
     }
 }
 
+void flickering_start_text() {
+
+    if (flicker_counter >= 30) { // Change state every 30 ticks
+        flicker_state = !flicker_state; // Toggle state
+        flicker_counter = 0; // Reset counter
+
+        if (flicker_state) {
+            vga_draw_menu_start(); // Draw the start text
+        } else {
+            vga_hide_start_text(); // Hide the start text
+        }
+    }
+
+
+    flicker_counter++;
+}
 
 //Updates each tick
 void game_tick() {
     if(game_state == MAIN_MENU) {
+        flickering_start_text();
         read_gpio();
         return;
     }
@@ -307,6 +349,8 @@ void game_tick() {
     if(game_state == GRACE_PERIOD) {
 
         read_gpio();
+
+        check_replace_pipe();
 
         grace_period_ticks--;
         int total = levels[current_level - 1].grace_period_time;
@@ -347,22 +391,7 @@ void game_tick() {
 
         flow_counter_phase++;
 
-        //Check each square for a current replacement animation and tick down or place pipe
-        for(int i = 0; i < COLS; i++) {
-            for(int j = 0; j < ROWS; j++) {
-                if(grid[i][j].replace_ticks > 0) {
-                    grid[i][j].replace_ticks--;
-
-                    if(grid[i][j].replace_ticks > 0) {
-                        vga_draw_replace_animation(i, j);
-                    } else {
-                        grid[i][j] = generate_pipe(grid[i][j].new_pipe);
-                        vga_draw_grid_square(i, j);
-                        vga_draw_pipe(i, j, grid[i][j].type);
-                    }
-                } 
-            }
-        }
+        check_replace_pipe();
 
         vga_draw_selector();
 

@@ -22,6 +22,7 @@ static void read_nav() { //Reads the navigation buttons
         last_pressed = 0;
         return;
     } else {
+        print_hex32(pressed_nav); print("\n");
         if(wait_ticks >= 3) {
             if(pressed_nav == last_pressed) {
                 if (pressed_nav & (1 << 11)){
