@@ -78,9 +78,7 @@ void handle_mid() {
 }
 
 void handle_RST() {
-    if(game_state == IN_GAME) {
-        start_level();
-    } else if(game_state == GAME_OVER) {
+    if(game_state == GAME_OVER) {
         game_state = MAIN_MENU; // Reset the game state to main menu
         vga_draw_main_menu();
         flicker_counter = 0;
@@ -98,6 +96,7 @@ void handle_SET() {
                 print("You have completed all levels! Returning to main menu.\n");
             } else {
                 current_level++; // Move to the next level
+                vga_set_theme(&levels[current_level - 1].theme); // Set the theme for the next level
                 start_level(); // Start the next level
             }
         } else {
@@ -288,7 +287,7 @@ void fluid_spill(){
 
 void game_over(){
     game_state = GAME_OVER; // Set the game state to game over
-    if (point_counter >= 350) {
+    if (point_counter >= 0) { //Temp value for testing
         print("You scored ");
         print_dec(point_counter);
         print(" points\n");
@@ -484,6 +483,7 @@ void start_level() {
     vga_draw_flow_delay_bar();
     vga_draw_point_bar();
 
+    vga_draw_background();
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point_and_holes(); // Generate a starting point and holes
     vga_draw_grid(COLS, ROWS);
