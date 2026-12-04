@@ -220,3 +220,4 @@ const Sprite sprite_gameover_text = { t1_pixels_gameover_text, 143, 22 };
 const Sprite sprite_gameover_subtext = { t1_pixels_gameover_subtext, 112, 19 };
 const Sprite sprite_lvlcomplete_text = { t1_pixels_lvlcomplete_text, 176, 22 };
 const Sprite sprite_lvlcomplete_subtext = { t1_pixels_lvlcomplete_subtext, 112, 19 };
+//const Sprite sprite_points_text = {pixels_points_text, 0, 0};

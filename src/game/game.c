@@ -96,7 +96,7 @@ void handle_SET() {
                 print("You have completed all levels! Returning to main menu.\n");
             } else {
                 current_level++; // Move to the next level
-                vga_set_theme(&levels[current_level - 1].theme); // Set the theme for the next level
+                vga_set_theme(levels[current_level - 1].theme); // Set the theme for the next level
                 start_level(); // Start the next level
             }
         } else {
@@ -474,7 +474,7 @@ void start_level() {
     set_random_seed(timer_snapshot);
     print_dec(timer_snapshot);
 
-    vga_fill_screen(VGA_BLACK);
+    vga_draw_background();
     //Fill the pipeline with 5 random pipes
     init_pipeline(&pipe_line);
     vga_draw_pipeline_frame();
@@ -483,7 +483,6 @@ void start_level() {
     vga_draw_flow_delay_bar();
     vga_draw_point_bar();
 
-    vga_draw_background();
     initialize_grid(); // Initialize the grid with the empty pipe type (PIPE_NONE)
     generate_start_point_and_holes(); // Generate a starting point and holes
     vga_draw_grid(COLS, ROWS);

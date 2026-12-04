@@ -57,6 +57,86 @@ void vga_draw_background() {
     vga_draw_sprite(0, 0, *current_theme->sprite_game_bg);
 }
 
+void vga_draw_digit(int digit, int x, int y, unsigned char color) {
+    switch (digit) {
+        case 0:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x,     y,     2, 10, color); // vänster
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            break;
+        case 1:
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            break;
+        case 2:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x + 4, y,     2, 6,  color); // uppe höger
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x,     y + 4, 2, 6,  color); // nere vänster
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            break;
+        case 3:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            break;
+        case 4:
+            vga_draw_rect(x,     y,     2, 6,  color); // uppe vänster
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            break;
+        case 5:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x,     y,     2, 6,  color); // uppe vänster
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x + 4, y + 4, 2, 6,  color); // nere höger
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            break;
+        case 6:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x,     y,     2, 10, color); // vänster
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x + 4, y + 4, 2, 6,  color); // nere höger
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            break;
+        case 7:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            break;
+        case 8:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x,     y,     2, 10, color); // vänster
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            break;
+        case 9:
+            vga_draw_rect(x,     y,     6, 2,  color); // topp
+            vga_draw_rect(x,     y,     2, 6,  color); // uppe vänster
+            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
+            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            break;
+    }
+}
+
+void vga_draw_number(int number, int x, int y, unsigned char color) {
+
+    int digits[4];
+    int digit_count = 0;
+
+    do {
+        digits[digit_count++] = number % 10;
+        number /= 10;
+    } while (number > 0 && digit_count < 4);
+
+    for (int i = digit_count - 1; i >= 0; i--) {
+        vga_draw_digit(digits[i], x, y, color);
+        x += 8;
+    }
+}
+
 
 //Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
 void vga_draw_sprite(int x, int y, Sprite sprite) {
