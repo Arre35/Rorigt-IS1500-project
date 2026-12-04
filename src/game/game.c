@@ -13,11 +13,11 @@
 #define ROWS 7
 
 static Level levels[5] = {
-    {0, 8, 1000}, // Level 1: 0 holes, 8 ticks per flow animation phase, 100 tick grace period
-    {2, 7, 90}, // Level 2: 2 holes, 7 ticks per flow animation phase, 90 tick grace period
-    {4, 6, 80},  // Level 3: 4 holes, 6 ticks per flow animation phase, 80 tick grace period
-    {8, 4, 70}, // Level 4: 8 holes, 4 ticks per flow animation phase, 70 tick grace period
-    {16, 3, 60} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
+    {0, 10, 1000}, // Level 1: 0 holes, 10 ticks per flow animation phase, 1000 tick grace period
+    {2, 9, 900}, // Level 2: 2 holes, 9 ticks per flow animation phase, 900 tick grace period
+    {4, 8, 800},  // Level 3: 4 holes, 6 ticks per flow animation phase, 80 tick grace period
+    {8, 7, 700}, // Level 4: 8 holes, 4 ticks per flow animation phase, 70 tick grace period
+    {16, 5, 600} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
 };
 
 int current_level = 1; //The current level being played
@@ -66,15 +66,25 @@ void move_right() {
 }
 
 void handle_mid() {
+    if game_state == MAIN_MENU {
+        start_level(); // Start the game when mid button is pressed in main menu
+        return;
+    }
     place_pipe();
 }
 
 void handle_RST() {
-    return; //Restart level
+    game_state = MAIN_MENU; // Reset the game state to main menu
 }
 
 void handle_SET() {
-    return; //Fluid speed up, extra points , double points
+    if current_level < 5 {
+        current_level++; // Move to the next level
+        start_level(); // Start the next level
+    } else {
+        game_state = MAIN_MENU; // If already at the last level, go back to main menu
+        print("You have completed all levels! Returning to main menu.\n");
+    }
 }
 
 void place_pipe() {
@@ -88,7 +98,6 @@ void place_pipe() {
 
     if(cell->type == PIPE_NONE) {
         *cell = next_pipe;
-        point_counter += 10; //Add points for placing a new pipe
         vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
     } else { //If replacing another pipe on that square
         point_counter -= 5; //Deduct points for replacing a pipe
@@ -162,6 +171,7 @@ void flow_to_next_square() {
         grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
         fluid.outflow_direction = outflow_dir;
         print("Fluid flows to the next square!\n");
+        point_counter += 10; //Add points for successfully flowing to the next square
     } else {
         fluid_spill();
         print("Fluid cannot flow to the next square!\n");
@@ -217,7 +227,7 @@ void cleanup() {
             Pipe current = grid[i][j];
             if(!current.has_fluid && current.type != PIPE_NONE) {
                 grid[i][j].type = PIPE_NONE; //Sets to none so that next check doesnt find this square again
-
+                point_counter -= 5; //Deduct points for replacing a pipe
                 //Deduct points
 
                 current_square.row = i; //vga_draw_explosion will read from these
@@ -251,6 +261,9 @@ void game_over(){
         
     } else {
         vga_draw_game_over_screen(); // Draw the game over screen
+        print("Game Over! You scored ");
+        print_dec(point_counter);
+        print(" points\n");
     }
 }
 
