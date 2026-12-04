@@ -34,7 +34,7 @@ int flow_counter_phase = 0; // Counter to keep track of flow phase
 
 int grace_period_ticks; // The number of ticks for the grace period.
 
-int point_counter = 0;
+int point_counter;
 
 
 void move_up() {
@@ -88,8 +88,10 @@ void place_pipe() {
 
     if(cell->type == PIPE_NONE) {
         *cell = next_pipe;
+        point_counter += 10; //Add points for placing a new pipe
         vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
     } else { //If replacing another pipe on that square
+        point_counter -= 5; //Deduct points for replacing a pipe
         cell->new_pipe = next_pipe.type;
         cell->type = PIPE_NONE;
         cell->replace_ticks = REPLACE_PIPE_DELAY;
@@ -427,6 +429,7 @@ void start_level() {
     generate_start_point_and_holes(); // Generate a starting point and holes
     vga_draw_grid(COLS, ROWS);
     vga_draw_standard_grid_frame();
+    point_counter = 0; // Reset the point counter for the new level
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     game_state = WAITING; // Set the game state to grace period
     fluid.flow_phase = 0;
