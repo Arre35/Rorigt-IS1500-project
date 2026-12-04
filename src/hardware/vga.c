@@ -53,6 +53,10 @@ void vga_set_theme(const Theme *theme) {
     current_theme = theme;
 }
 
+void vga_draw_background() {
+    vga_draw_sprite(0, 0, *current_theme->sprite_game_bg);
+}
+
 
 //Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
 void vga_draw_sprite(int x, int y, Sprite sprite) {
