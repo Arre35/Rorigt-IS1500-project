@@ -32,12 +32,9 @@ GameState game_state = MAIN_MENU; //false = in main menu, true = in game
 
 int flow_counter_phase = 0; // Counter to keep track of flow phase
 
-int flow_start_delay = 20; //How how long until the fluid starts flowing, In ticks!
-
 int grace_period_ticks; // The number of ticks for the grace period.
 
 int point_counter = 0;
-
 
 
 void move_up() {
@@ -196,6 +193,18 @@ void flow_to_next_square() {
     }
 }
 
+void wait() {
+    static int wait_counter = 0;
+
+    if(wait_counter < WAIT_START_TICKS) {
+        wait_counter++;
+        return;
+    } else {
+        wait_counter = 0;
+        game_state = GRACE_PERIOD;
+    }
+}
+
 void cleanup() {
     if(explosion_animation_phase > 0) { //If currently in explosion animation, wait
         return;
@@ -248,6 +257,10 @@ void game_over(){
 void game_tick() {
     if(game_state == MAIN_MENU) {
         return;
+    }
+
+    if(game_state == WAITING) {
+        wait();
     }
 
     if(game_state == CLEANUP) {
@@ -415,7 +428,7 @@ void start_level() {
     vga_draw_grid(COLS, ROWS);
     vga_draw_standard_grid_frame();
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
-    game_state = GRACE_PERIOD; // Set the game state to grace period
+    game_state = WAITING; // Set the game state to grace period
     fluid.flow_phase = 0;
     point_counter = 0; // Reset the point counter
 

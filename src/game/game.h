@@ -6,6 +6,8 @@
 //A straight pipe takes 20 frames to flow through
 //Corner pipe is undecided
 
+#define WAIT_START_TICKS 150 //Amount of ticks to freeze until you can start playing so it doesnt kick off immediately
+
 #define REPLACE_PIPE_DELAY  25 //Amount of ticks until a pipe replacement is complete
 
 //#define FLUID_FLOW_TIME 3260 //Time it takes for fluid to flow through pipe. In ms. 
@@ -15,6 +17,7 @@
 typedef enum {
         EXIT,
         MAIN_MENU,
+        WAITING,
         IN_GAME,
         CLEANUP,
         GAME_OVER,
@@ -57,6 +60,7 @@ void move_left();
 void move_right();
 void game_over();
 void flow_to_next_square();
+void wait();
 void cleanup();
 void fluid_spill();
 void place_pipe();
