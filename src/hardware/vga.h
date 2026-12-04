@@ -46,6 +46,7 @@ void vga_draw_pipeline_frame();
 void vga_draw_pipeline_inner(PipeLine *pl);
 void vga_refresh_pipeline();
 void vga_draw_selector();
+void vga_draw_explosion();
 void vga_clear_selector();
 void vga_draw_flow_delay_bar();
 void vga_decrease_flow_delay_bar(int steps);

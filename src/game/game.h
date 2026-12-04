@@ -16,6 +16,7 @@ typedef enum {
         EXIT,
         MAIN_MENU,
         IN_GAME,
+        CLEANUP,
         GAME_OVER,
         GRACE_PERIOD //A short period for the player to lay his first pipes
 } GameState;
@@ -56,8 +57,12 @@ void move_left();
 void move_right();
 void game_over();
 void flow_to_next_square();
+void cleanup();
 void fluid_spill();
 void place_pipe();
+
 void handle_mid();
+void handle_RST();
+void handle_SET();
 
 #endif

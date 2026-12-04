@@ -10,9 +10,9 @@
 volatile int* gpio_pointer = (volatile int*) 0x040000e0;
 int wait_ticks = 0;
 int last_pressed = 0;
+int last_pressed_other = 0;
 
-void read_gpio() {
-
+static void read_nav() { //Reads the navigation buttons
     int raw_input = ~(*gpio_pointer);
 
     int pressed_nav = raw_input & 0x000AA800; //Mask for the up left down right mid bits
@@ -37,7 +37,7 @@ void read_gpio() {
                     move_right();
                 }
                 else if (pressed_nav & (1 << 19)){ //Mid press
-                handle_mid();
+                    handle_mid();
                 }
                 wait_ticks = 0;
             }
@@ -46,7 +46,33 @@ void read_gpio() {
         }
         last_pressed = pressed_nav;
     } 
-    
+}
 
+static void read_other() { //Reads the SET and RST button
+    int raw_input = ~(*gpio_pointer);
+
+    int pressed_other = raw_input & 0x00A00000; //Mask for the SET RST bits
+
+    if(pressed_other == 0) {
+        last_pressed_other = 0; //Resets this when none of the buttons are pressed
+        return;
+    } else {
+        if(pressed_other == last_pressed_other) {
+            if (pressed_other & (1 << 23)){ // RST
+                    handle_RST();
+                }
+                else if (pressed_other & (1 << 21)){ //SET
+                    handle_SET();
+                }
+                last_pressed_other = pressed_other | 1; //"Locks" until button is released so it doesnt spam function calls
+        } else if ((last_pressed_other & 1) == 0) {
+            last_pressed_other = pressed_other;
+        } 
+    }
+}
+
+void read_gpio() {
+    read_nav();
+    read_other();
 }
 

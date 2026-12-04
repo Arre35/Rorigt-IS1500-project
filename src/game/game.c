@@ -72,6 +72,14 @@ void handle_mid() {
     place_pipe();
 }
 
+void handle_RST() {
+    return; //Restart level
+}
+
+void handle_SET() {
+    return; //Fluid speed up, extra points , double points
+}
+
 void place_pipe() {
     Pipe *cell = &grid[current_square.row][current_square.col];
 
@@ -188,9 +196,33 @@ void flow_to_next_square() {
     }
 }
 
+void cleanup() {
+    if(explosion_animation_phase > 0) { //If currently in explosion animation, wait
+        return;
+    } 
+
+    for (int i = 0; i < COLS; i++) {
+        for (int j = 0; j < ROWS; j++) {
+            Pipe current = grid[i][j];
+            if(!current.has_fluid && current.type != PIPE_NONE) {
+                grid[i][j].type = PIPE_NONE; //Sets to none so that next check doesnt find this square again
+
+                //Deduct points
+
+                current_square.row = i; //vga_draw_explosion will read from these
+                current_square.col = j;
+
+                explosion_animation_phase = 1;
+                return;
+            }
+        }
+    }
+    game_over(); // End the game when all explosions are done
+}
+
 void fluid_spill(){
     // Add an animation for the fluid spilling out from the current pipe
-    game_over(); // End the game when the fluid spills out
+    game_state = CLEANUP;
 }
 
 void game_over(){
@@ -216,6 +248,11 @@ void game_over(){
 void game_tick() {
     if(game_state == MAIN_MENU) {
         return;
+    }
+
+    if(game_state == CLEANUP) {
+        cleanup(); //Explodes away unconnected pipes and deducts points
+        vga_draw_explosion(); //Draws the explosion animation
     }
 
     if(game_state == GAME_OVER) {

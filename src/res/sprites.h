@@ -32,6 +32,11 @@ extern Sprite sprite_selector_1;
 extern Sprite sprite_selector_2;
 extern Sprite sprite_selector_3;
 
+extern Sprite sprite_explosion_1;
+extern Sprite sprite_explosion_2;
+extern Sprite sprite_explosion_3;
+extern Sprite sprite_explosion_4;
+
 extern Sprite sprite_pipeline_frame_left;
 extern Sprite sprite_pipeline_frame_right;
 extern Sprite sprite_pipeline_frame_bottom;

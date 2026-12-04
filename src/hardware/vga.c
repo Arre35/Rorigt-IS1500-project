@@ -10,6 +10,7 @@
 static volatile unsigned char *const screenbuffer = (volatile unsigned char*) 0x08000000; 
 int pipeline_animation_phase = 0; //0 means no current animation, animation has stages 1-10
 int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
+int explosion_animation_phase = 0; //0 means no current animation, anim Has stages 1-4
 
 unsigned char fluid_color = 0xFC; //Example
 
@@ -114,6 +115,7 @@ void vga_draw_standard_grid_frame() {
 
 void vga_draw_point_bar() {
     vga_draw_sprite(VGA_GRID_POS.x - 4, VGA_GRID_POS.y - 25, sprite_point_bar);
+
 }
 
 static void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type) {
@@ -222,6 +224,46 @@ void vga_draw_selector() {
     }
 }
 
+void vga_draw_explosion() {
+    static int phase_delay_counter = 0;
+
+    if(explosion_animation_phase == 0) {
+        phase_delay_counter = 0;
+        return;
+    }
+
+    int x = VGA_GRID_POS.x + current_square.row * 20;
+    int y = VGA_GRID_POS.y + current_square.col * 20;
+
+    vga_draw_grid_square(current_square.row, current_square.col);
+
+    switch(explosion_animation_phase) {
+        case 1:
+            vga_draw_sprite(x, y, sprite_explosion_0);
+            break;
+        case 2: 
+            vga_draw_sprite(x, y, sprite_explosion_1);
+            break;
+        case 3: 
+            vga_draw_sprite(x, y, sprite_explosion_2);
+            break;
+        case 4: 
+            vga_draw_sprite(x, y, sprite_explosion_3);
+            break;   
+    }
+
+    phase_delay_counter++;
+    if(phase_delay_counter >= 2) { //2 tick delay between phases
+        phase_delay_counter = 0;
+        explosion_animation_phase++;
+
+        if(explosion_animation_phase > 4) {
+            vga_draw_grid_square(current_square.row, current_square.col);
+            explosion_animation_phase = 0;
+        }
+    }
+}
+
 //May need to be revised later for cleaner design, will now probably overwrite edges of pipes and fluid
 void vga_clear_selector() {
     int x = VGA_GRID_POS.x + current_square.row * 20;
@@ -252,7 +294,7 @@ void vga_draw_fluid(Pipe current_pipe) {
     int inflow_side = get_opposite_dir(fluid.outflow_direction);
 
     switch(current_pipe.type) {
-        case PIPE_CORNER_UL: //Corner animations generated with AI-assistance due to tediousness
+        case PIPE_CORNER_UL: //Corner animations generated with AI-assistance due to it being boiler-plate level
             int p = (inflow_side == OPENING_UP) ? fluid.flow_phase : (13 - fluid.flow_phase);
             if (p < 3) {
                 vga_draw_rect(x + 8, y + p, x + 12, y + p + 1, fluid_color);
