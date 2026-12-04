@@ -6,6 +6,48 @@
 
 #include "sprites.h"
 #include "menu_sprites.h"
+#include "theme_one.h"
+#include "theme_two.h"
+#include "theme_three.h"
+#include "theme_four.h"
+#include "theme_five.h"
+
+
+const Theme themes[5] = {
+    {
+        .level,
+        .fluid_color,
+        .sprite_empty_square,
+        .sprite_broken_square,
+
+        .sprite_pipe_corner_ul,
+        .sprite_pipe_corner_ur,
+        .sprite_pipe_corner_dl,
+        .sprite_pipe_corner_dr,
+        .sprite_pipe_vertical,
+        .sprite_pipe_horizontal, 
+        .sprite_pipe_crossing,
+
+        .sprite_start_pipe_down,
+        .sprite_start_pipe_up,
+        .sprite_start_pipe_right,
+        .sprite_start_pipe_left,
+
+        .sprite_pipeline_frame_left,
+        .sprite_pipeline_frame_right,
+        .sprite_pipeline_frame_bottom,
+        .sprite_pipeline_frame_top_pipe,
+
+        .sprite_grid_frame_top,
+        .sprite_grid_frame_bottom,
+        .sprite_grid_frame_left,
+        .sprite_grid_frame_right,
+
+        .sprite_flow_delay_bar,
+        .sprite_point_bar
+    },
+
+}
 
 // Rörigt - "START" text for the main menu box (112x30, 8-bit RRRGGGBB, 0xE3 = transparent)
 

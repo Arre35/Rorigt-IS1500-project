@@ -11,6 +11,39 @@ typedef struct {
    int height;
 } Sprite;
 
+typedef struct {
+   int level;
+   unsigned char fluid_color;
+   Sprite sprite_empty_square;
+   Sprite sprite_broken_square;
+
+   Sprite sprite_pipe_corner_ul;
+   Sprite sprite_pipe_corner_ur;
+   Sprite sprite_pipe_corner_dl;
+   Sprite sprite_pipe_corner_dr;
+   Sprite sprite_pipe_vertical;
+   Sprite sprite_pipe_horizontal; 
+   Sprite sprite_pipe_crossing;
+
+   Sprite sprite_start_pipe_down;
+   Sprite sprite_start_pipe_up;
+   Sprite sprite_start_pipe_right;
+   Sprite sprite_start_pipe_left;
+
+   Sprite sprite_pipeline_frame_left;
+   Sprite sprite_pipeline_frame_right;
+   Sprite sprite_pipeline_frame_bottom;
+   Sprite sprite_pipeline_frame_top_pipe;
+
+   Sprite sprite_grid_frame_top;
+   Sprite sprite_grid_frame_bottom;
+   Sprite sprite_grid_frame_left;
+   Sprite sprite_grid_frame_right;
+
+   Sprite sprite_flow_delay_bar;
+   Sprite sprite_point_bar;
+} Theme;
+
 extern Sprite sprite_start_text;
 
 extern Sprite sprite_empty_square;
