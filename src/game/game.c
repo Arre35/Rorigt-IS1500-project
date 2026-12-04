@@ -20,7 +20,7 @@ static Level levels[5] = {
     {16, 5, 600, &themes[4]} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
 };
 
-int current_level = 1; //The current level being played
+int current_level; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 static Pipe grid[COLS][ROWS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
@@ -95,8 +95,6 @@ void handle_SET() {
                 game_state = MAIN_MENU; // If already at the last level, go back to main menu
                 print("You have completed all levels! Returning to main menu.\n");
             } else {
-                current_level++; // Move to the next level
-                vga_set_theme(levels[current_level - 1].theme); // Set the theme for the next level
                 start_level(); // Start the next level
             }
         } else {
@@ -295,8 +293,11 @@ void game_over(){
             print("Level completed! Moving to the next level.\n");
             vga_draw_completed_level_screen();
             current_level++; // Move to the next level, check if we need to keep this
+            print("Moving to level ");
+            print_dec(current_level);
+            print("\n");
+            vga_set_theme(levels[current_level - 1].theme); // Set the theme for the next level
         }
-        point_counter = 0; // Reset the point counter for the next level
         
     } else {
         vga_draw_game_over_screen(); // Draw the game over screen
@@ -304,6 +305,7 @@ void game_over(){
         print_dec(point_counter);
         print(" points\n");
     }
+    point_counter = 0; // Reset the point counter for the next level
 }
 
 void flickering_start_text() {
