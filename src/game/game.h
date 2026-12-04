@@ -1,6 +1,8 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "../res/sprites.h"
+
 #define TICKS_PER_PHASE 8//Amount of ticks per animation phase in fluid flow.
 //8 ticks means it takes 3200 ms to pass through 20 animation phases
 //A straight pipe takes 20 frames to flow through

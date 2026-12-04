@@ -79,7 +79,7 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
 }
 
 void vga_draw_menu_start() {
-    vga_draw_sprite(VGA_MENU_START_POS.x, VGA_MENU_START_POS.y, sprite_start_text);
+    vga_draw_sprite(VGA_MENU_START_POS.x, VGA_MENU_START_POS.y, *current_theme->sprite_start_text);
 }
 
 void vga_hide_start_text() {
@@ -87,8 +87,8 @@ void vga_hide_start_text() {
     int y = VGA_MENU_START_POS.y;
 
     vga_draw_rect(x, y,
-                  x + sprite_start_text.width,     /* u = 104 + 112 = 216 */
-                  y + sprite_start_text.height,    /* v = 117 + 30  = 147 */
+                  x + current_theme->sprite_start_text->width,     /* u = 104 + 112 = 216 */
+                  y + current_theme->sprite_start_text->height,    /* v = 117 + 30  = 147 */
                   MENU_BG_COLOR);
 }
 
@@ -488,5 +488,5 @@ void vga_draw_completed_level_screen() {
 
 
 void vga_draw_main_menu() {
-    vga_draw_sprite(0, 0, *current_theme->sprite_main_menu_t1);
+    vga_draw_sprite(0, 0, *current_theme->sprite_main_menu);
 }
