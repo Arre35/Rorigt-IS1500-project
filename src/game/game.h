@@ -39,6 +39,7 @@ typedef struct {
     int holes; //Number of holes in the grid
     int ticks_per_flow_phase; //Ticks it takes for fluid to flow one animation phase
     int grace_period_time; //How many seconds for the grace period before fluid starts flowing
+    const Theme *theme;
 } Level;
 
 extern Fluid fluid;

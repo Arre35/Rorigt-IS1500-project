@@ -1,4 +1,5 @@
-
+#ifndef THEME_ONE_H
+#define THEME_ONE_H
 
 const unsigned char t1_pixels_start_text[112 * 30] = {
     0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3, 0xE3,
@@ -12367,3 +12368,4 @@ static const Sprite t1_sprite_game_bg = {
 }
 
 // Rörigt - Game Background Theme 1 - Original (320x240, 8-bit RRRGGGBB, 0xE3 undviks för transparens)
+#endif

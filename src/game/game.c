@@ -13,11 +13,11 @@
 #define ROWS 7
 
 static Level levels[5] = {
-    {0, 10, 1000}, // Level 1: 0 holes, 10 ticks per flow animation phase, 1000 tick grace period
-    {2, 9, 900}, // Level 2: 2 holes, 9 ticks per flow animation phase, 900 tick grace period
-    {4, 8, 800},  // Level 3: 4 holes, 6 ticks per flow animation phase, 80 tick grace period
-    {8, 7, 700}, // Level 4: 8 holes, 4 ticks per flow animation phase, 70 tick grace period
-    {16, 5, 600} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
+    {0, 10, 1000, &themes[0]}, // Level 1: 0 holes, 10 ticks per flow animation phase, 1000 tick grace period
+    {2, 9, 900, &themes[1]}, // Level 2: 2 holes, 9 ticks per flow animation phase, 900 tick grace period
+    {4, 8, 800, &themes[2]},  // Level 3: 4 holes, 6 ticks per flow animation phase, 80 tick grace period
+    {8, 7, 700, &themes[3]}, // Level 4: 8 holes, 4 ticks per flow animation phase, 70 tick grace period
+    {16, 5, 600, &themes[4]} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
 };
 
 int current_level = 1; //The current level being played
