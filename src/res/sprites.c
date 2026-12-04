@@ -5,7 +5,7 @@
 */
 
 #include "sprites.h"
-#include "menu_sprites.h"
+#include "theme_one.h"
 
 // Rörigt - "START" text for the main menu box (112x30, 8-bit RRRGGGBB, 0xE3 = transparent)
 
