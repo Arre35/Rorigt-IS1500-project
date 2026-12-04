@@ -78,13 +78,13 @@ void handle_mid() {
 }
 
 void handle_RST() {
+    print("RST pressed\n");
     if(game_state == GAME_OVER) {
         game_state = MAIN_MENU; // Reset the game state to main menu
         vga_draw_main_menu();
         flicker_counter = 0;
         flicker_state = 0;
     }
-    print("RST pressed\n");
 }
 
 void handle_SET() {
@@ -342,6 +342,7 @@ void game_tick() {
 
     if(game_state == GAME_OVER) {
         //Check input for SET RST to go main menu or move level
+        read_gpio();
         return;
     }
 

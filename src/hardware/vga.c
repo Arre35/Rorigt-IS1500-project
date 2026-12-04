@@ -15,6 +15,8 @@ int explosion_animation_phase = 0; //0 means no current animation, anim Has stag
 
 unsigned char fluid_color = 0xFC; //Example
 
+static const unsigned char menu_bg_colors[5] = { 0x04, 0x25, 0x25, 0x04, 0x24 };
+
 void vga_fill_screen(unsigned char color) {
     for(int y = 0; y < VGA_HEIGHT; y++) {
         for(int x = 0; x < VGA_WIDTH; x++) {
@@ -171,9 +173,9 @@ void vga_hide_start_text() {
     int y = VGA_MENU_START_POS.y;
 
     vga_draw_rect(x, y,
-                  x + current_theme->sprite_start_text->width,     /* u = 104 + 112 = 216 */
-                  y + current_theme->sprite_start_text->height,    /* v = 117 + 30  = 147 */
-                  MENU_BG_COLOR);
+                  x + current_theme->sprite_start_text->width,     /* 104 + 112 = 216 */
+                  y + current_theme->sprite_start_text->height,    /* 117 + 30  = 147 */
+                  menu_bg_colors[current_theme->level - 1]);
 }
 
 void vga_draw_grid_square(int m, int n) {
@@ -573,4 +575,8 @@ void vga_draw_completed_level_screen() {
 
 void vga_draw_main_menu() {
     vga_draw_sprite(0, 0, *current_theme->sprite_main_menu);
+}
+
+void vga_flash_points(unsigned char color) {
+    static int flash_delay_counter = 0;
 }

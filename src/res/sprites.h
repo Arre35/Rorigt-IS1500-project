@@ -60,5 +60,6 @@ extern const Sprite sprite_gameover_text;
 extern const Sprite sprite_gameover_subtext;
 extern const Sprite sprite_lvlcomplete_text;
 extern const Sprite sprite_lvlcomplete_subtext;
+extern const Sprite sprite_points_text;
 
 #endif
