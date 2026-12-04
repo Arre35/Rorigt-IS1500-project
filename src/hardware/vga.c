@@ -73,6 +73,10 @@ void vga_draw_sprite(int x, int y, Sprite sprite) {
     } 
 }
 
+void vga_draw_menu_start() {
+    vga_draw_sprite(VGA_MENU_START_POS.x, VGA_MENU_START_POS.y, sprite_start_text);
+}
+
 void vga_draw_grid_square(int m, int n) {
     vga_draw_sprite(m * 20 + VGA_GRID_POS.x, n * 20 + VGA_GRID_POS.y, sprite_empty_square);
 }

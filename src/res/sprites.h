@@ -11,6 +11,8 @@ typedef struct {
    int height;
 } Sprite;
 
+extern Sprite sprite_start_text;
+
 extern Sprite sprite_empty_square;
 extern Sprite sprite_broken_square;
 

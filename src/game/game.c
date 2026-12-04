@@ -271,6 +271,7 @@ void game_over(){
 //Updates each tick
 void game_tick() {
     if(game_state == MAIN_MENU) {
+        read_gpio();
         return;
     }
 

@@ -18,11 +18,7 @@ int main(void) {
     game_state = MAIN_MENU; // Start in the main menu state
     vga_draw_main_menu();
     current_level = 1; // Start with the first level
-
-
-
-
-
+    
     return 0;
 }
 
