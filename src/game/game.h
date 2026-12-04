@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "../res/sprites.h"
+#include "pipe.h"
 
 #define TICKS_PER_PHASE 8//Amount of ticks per animation phase in fluid flow.
 //8 ticks means it takes 3200 ms to pass through 20 animation phases
@@ -45,6 +46,7 @@ typedef struct {
 } Level;
 
 extern Fluid fluid;
+extern Pipe grid[10][7];
 extern Position current_square;
 extern GameState game_state;
 extern int point_counter; // Counter to keep track of the number of points the player scores

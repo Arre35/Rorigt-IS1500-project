@@ -54,6 +54,7 @@ const Theme themes[5] = {
         .sprite_flow_delay_bar = &t1_sprite_flow_delay_bar,
         .sprite_point_bar = &t1_sprite_point_bar,
 
+        .sprite_start_text = &t1_sprite_start_text,
         .sprite_game_bg = &t1_sprite_game_bg,
         .sprite_main_menu = &t1_sprite_main_menu
     },

@@ -63,69 +63,70 @@ void vga_draw_background() {
 void vga_draw_digit(int digit, int x, int y, unsigned char color) {
     switch (digit) {
         case 0:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
-            vga_draw_rect(x,     y,     2, 10, color); // vänster
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
+            vga_draw_rect(x,     y,     x + 2, y + 10, color); // vänster
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
             break;
         case 1:
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
             break;
         case 2:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x + 4, y,     2, 6,  color); // uppe höger
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x,     y + 4, 2, 6,  color); // nere vänster
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x + 4, y,     x + 6, y + 6,  color); // uppe höger
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x,     y + 4, x + 2, y + 10, color); // nere vänster
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
             break;
         case 3:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
             break;
         case 4:
-            vga_draw_rect(x,     y,     2, 6,  color); // uppe vänster
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x,     y,     x + 2, y + 6,  color); // uppe vänster
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
             break;
         case 5:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x,     y,     2, 6,  color); // uppe vänster
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x + 4, y + 4, 2, 6,  color); // nere höger
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x,     y,     x + 2, y + 6,  color); // uppe vänster
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x + 4, y + 4, x + 6, y + 10, color); // nere höger
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
             break;
         case 6:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x,     y,     2, 10, color); // vänster
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x + 4, y + 4, 2, 6,  color); // nere höger
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x,     y,     x + 2, y + 10, color); // vänster
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x + 4, y + 4, x + 6, y + 10, color); // nere höger
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
             break;
         case 7:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
             break;
         case 8:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
-            vga_draw_rect(x,     y,     2, 10, color); // vänster
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
+            vga_draw_rect(x,     y,     x + 2, y + 10, color); // vänster
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
             break;
         case 9:
-            vga_draw_rect(x,     y,     6, 2,  color); // topp
-            vga_draw_rect(x,     y,     2, 6,  color); // uppe vänster
-            vga_draw_rect(x,     y + 4, 6, 2,  color); // mitten
-            vga_draw_rect(x + 4, y,     2, 10, color); // höger
-            vga_draw_rect(x,     y + 8, 6, 2,  color); // botten
+            vga_draw_rect(x,     y,     x + 6, y + 2,  color); // topp
+            vga_draw_rect(x,     y,     x + 2, y + 6,  color); // uppe vänster
+            vga_draw_rect(x,     y + 4, x + 6, y + 6,  color); // mitten
+            vga_draw_rect(x + 4, y,     x + 6, y + 10, color); // höger
+            vga_draw_rect(x,     y + 8, x + 6, y + 10, color); // botten
             break;
     }
 }
 
 void vga_draw_number(int number, int x, int y, unsigned char color) {
 
+    if(number < 0) { number = 0;}
     int digits[4];
     int digit_count = 0;
 
@@ -189,6 +190,11 @@ void vga_draw_grid(int m, int n) {
     for(int j = 0; j < n; j++) {
         for(int i = 0; i < m; i++) {
             vga_draw_grid_square(i, j);
+
+            if(grid[i][j].has_fluid && !(fluid.pos.row == i && fluid.pos.col == j))
+            {
+                vga_draw_sprite(i * 20 + VGA_GRID_POS.x,  j * 20 + VGA_GRID_POS.y, *current_theme->sprite_broken_square);
+            }
 
             //Starting point pipe
             if(fluid.pos.row == i && fluid.pos.col == j) {
@@ -582,14 +588,17 @@ void vga_flash_points(int points, unsigned char color) {
     static int flash_delay_counter = 0;
 
     if(flash_delay_counter > POINTS_FLASH_DELAY) {
+        flash_delay_counter = 0;
         if(point_text_animation_phase == 0) {
             vga_draw_sprite(118, 146, sprite_points_text);
             vga_draw_number(points, 174, 146, color);
             point_text_animation_phase = 1;
         } else {
-            vga_draw_rect(118, 146, 170, 156, VGA_BLACK);
+            vga_draw_rect(118, 146, 208, 156, VGA_BLACK);
             point_text_animation_phase = 0;
         }
     }
+
+    flash_delay_counter++;
 
 }

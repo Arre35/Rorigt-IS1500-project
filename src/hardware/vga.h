@@ -31,7 +31,7 @@ typedef struct {
 #define MENU_BG_COLOR  0x04   /* dark green behind the START text */
 
 #define SELECTOR_SPIN_SPEED   5 //Amount of ticks between animation frames of the selector
-#define POINTS_FLASH_DELAY    10
+#define POINTS_FLASH_DELAY    30
 
 extern int pipeline_animation_phase;
 extern int explosion_animation_phase;

@@ -22,7 +22,7 @@ static Level levels[5] = {
 
 int current_level; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
-static Pipe grid[COLS][ROWS]; //Game grid where the game is played.
+Pipe grid[COLS][ROWS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
 Position current_square; //The square the player is currently selecting with the selector
 GameState game_state = MAIN_MENU; //false = in main menu, true = in game
@@ -289,7 +289,7 @@ void game_over(){
         print("You scored ");
         print_dec(point_counter);
         print(" points\n");
-        if (current_level < 5) {
+        if (current_level <= 5) {
             print("Level completed! Moving to the next level.\n");
             vga_draw_completed_level_screen();
             current_level++; // Move to the next level, check if we need to keep this
@@ -305,11 +305,10 @@ void game_over(){
         print_dec(point_counter);
         print(" points\n");
     }
-    point_counter = 0; // Reset the point counter for the next level
+
 }
 
 void flickering_start_text() {
-
     if (flicker_counter >= 30) { // Change state every 30 ticks
         flicker_state = !flicker_state; // Toggle state
         flicker_counter = 0; // Reset counter
@@ -495,6 +494,7 @@ void start_level() {
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     fluid.flow_phase = 0;
     point_counter = 0; // Reset the point counter
+    flow_counter_phase = 0;
 
     grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
 
