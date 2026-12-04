@@ -239,16 +239,16 @@ void vga_draw_explosion() {
 
     switch(explosion_animation_phase) {
         case 1:
-            vga_draw_sprite(x, y, sprite_explosion_0);
-            break;
-        case 2: 
             vga_draw_sprite(x, y, sprite_explosion_1);
             break;
-        case 3: 
+        case 2: 
             vga_draw_sprite(x, y, sprite_explosion_2);
             break;
-        case 4: 
+        case 3: 
             vga_draw_sprite(x, y, sprite_explosion_3);
+            break;
+        case 4: 
+            vga_draw_sprite(x, y, sprite_explosion_4);
             break;   
     }
 

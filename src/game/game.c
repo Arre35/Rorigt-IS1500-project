@@ -66,7 +66,7 @@ void move_right() {
 }
 
 void handle_mid() {
-    if game_state == MAIN_MENU {
+    if (game_state == MAIN_MENU) {
         start_level(); // Start the game when mid button is pressed in main menu
         return;
     }
@@ -78,7 +78,7 @@ void handle_RST() {
 }
 
 void handle_SET() {
-    if current_level < 5 {
+    if (current_level < 5) {
         current_level++; // Move to the next level
         start_level(); // Start the next level
     } else {
@@ -271,6 +271,7 @@ void game_over(){
 //Updates each tick
 void game_tick() {
     if(game_state == MAIN_MENU) {
+        read_gpio();
         return;
     }
 
