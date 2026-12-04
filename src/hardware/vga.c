@@ -48,6 +48,75 @@ void vga_draw_rect(int x, int y, int u, int v, unsigned char color) {
     } 
 }
 
+void vga_draw_digit(int digit, int x, int y, unsigned char color) {
+    switch (digit) {
+        case 0:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            vga_draw_rect(x, y, x + 2, y + 10, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 10, color);
+            break;
+        case 1:
+            vga_draw_rect(x + 2, y, x + 4, y + 10, color);
+            vga_draw_rect(x + 1, y + 1, x + 2, y + 3, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            break;
+        case 2:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 6, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x, y + 4, x + 2, y + 10, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            break;
+        case 3:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 10, color);
+            break;
+        case 4:
+            vga_draw_rect(x, y, x + 2, y + 6, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 10, color);
+            break;
+        case 5:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x, y, x + 2, y + 6, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x + 4, y + 4, x + 6, y + 10, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            break;
+        case 6:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x, y, x + 2, y + 10, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x + 4, y + 4, x + 6, y + 10, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            break;
+        case 7:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 10, color);
+            break;
+        case 8:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            vga_draw_rect(x, y, x + 2, y + 10, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 10, color);
+            break;
+        case 9:
+            vga_draw_rect(x, y, x + 6, y + 2, color);
+            vga_draw_rect(x, y, x + 2, y + 6, color);
+            vga_draw_rect(x, y + 4, x + 6, y + 6, color);
+            vga_draw_rect(x + 4, y, x + 6, y + 10, color);
+            vga_draw_rect(x, y + 8, x + 6, y + 10, color);
+            break;
+    }
+}
+
+void vga_draw_number(int number, int x, int y, unsigned char color) {
+    
+}
 
 //Draw a sprite, which is represented as a sequence of pixels. x,y is top-left corner
 void vga_draw_sprite(int x, int y, Sprite sprite) {
@@ -459,12 +528,14 @@ void vga_draw_game_over_screen() {
     vga_fill_screen(VGA_BLACK);
     vga_draw_sprite(89, 85, sprite_gameover_text);
     vga_draw_sprite(102, 117, sprite_gameover_subtext);
+    vga_draw_sprite(120, 63, sprite_points_text);
 }
 
 void vga_draw_completed_level_screen() {
     vga_fill_screen(VGA_BLACK);
     vga_draw_sprite(72, 85, sprite_lvlcomplete_text);
     vga_draw_sprite(102, 117, sprite_lvlcomplete_subtext);
+    vga_draw_sprite(120, 63, sprite_points_text);
 }
 
 
