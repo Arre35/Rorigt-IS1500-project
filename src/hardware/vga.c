@@ -236,7 +236,7 @@ static unsigned char point_bar_inner_color(void) {
 void vga_draw_point_bar() {
     vga_draw_sprite(POINT_BAR_X, POINT_BAR_Y, *current_theme->sprite_point_bar);
     vga_draw_sprite(POINT_TEXT_X, POINT_TEXT_Y, sprite_points_text);
-    vga_draw_point_bar_inner();
+    vga_draw_point_bar_inner(point_counter);
 }
 
 /* Redraw only the number. Call every time point_counter changes. */

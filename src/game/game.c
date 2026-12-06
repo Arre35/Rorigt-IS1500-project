@@ -9,6 +9,7 @@
 #include "../hardware/vga.h"
 #include "../hardware/joystick.h"
 #include "../hardware/displays.h"
+#include "../hardware/switches.h"
 
 #define COLS 10
 #define ROWS 7
@@ -21,7 +22,7 @@ static Level levels[5] = {
     {16, 5, 600, &themes[4]} // Level 5: 16 holes, 3 ticks per flow animation phase, 60 tick grace period
 };
 
-int current_level; //The current level being played
+int current_level = 1; //The current level being played
 static PipeLine pipe_line; //The pipeline for the coming pipes.
 Pipe grid[COLS][ROWS]; //Game grid where the game is played.
 Fluid fluid; //The fluid that is flowing through the pipes
@@ -94,6 +95,8 @@ void handle_SET() {
         if(point_counter >= POINTS_TO_WIN){
             if(current_level > 5) {
                 game_state = MAIN_MENU; // If already at the last level, go back to main menu
+                current_level = 5;
+                vga_draw_main_menu();
                 print("You have completed all levels! Returning to main menu.\n");
             } else {
                 start_level(); // Start the next level
@@ -112,7 +115,7 @@ void update_points(int offset) {
     } else {
         point_counter += offset;
     }
-    vga_draw_point_bar_inner();
+    vga_draw_point_bar_inner(point_counter);
     display_number(point_counter);
 }
 
@@ -266,6 +269,19 @@ void wait() {
     }
 }
 
+void read_sw() { //Reads switches in main menu and sets theme/level
+    int val = get_switch_value();
+    if(val > 4) {
+        val = 0;
+    }
+    if(val == current_level - 1) { return;}
+    current_level = val + 1;
+    vga_set_theme(levels[val].theme);
+    vga_draw_main_menu();
+    flicker_counter = 30;
+    flicker_state = 0;
+}
+
 void cleanup() {
     if(explosion_animation_phase > 0) { //If currently in explosion animation, wait
         return;
@@ -305,10 +321,12 @@ void game_over(){
             print("Level completed! Moving to the next level.\n");
             vga_draw_completed_level_screen();
             current_level++; // Move to the next level, check if we need to keep this
-            print("Moving to level ");
-            print_dec(current_level);
-            print("\n");
-            vga_set_theme(levels[current_level - 1].theme); // Set the theme for the next level
+            if(current_level <= 5) {
+                print("Moving to level ");
+                print_dec(current_level);
+                print("\n");
+                vga_set_theme(levels[current_level - 1].theme); // Set the theme for the next level
+            }
         }
         
     } else {
@@ -339,6 +357,7 @@ void flickering_start_text() {
 //Updates each tick
 void game_tick() {
     if(game_state == MAIN_MENU) {
+        read_sw();
         flickering_start_text();
         read_gpio();
         return;

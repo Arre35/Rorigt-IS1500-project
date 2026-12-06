@@ -50,6 +50,12 @@ void set_displays(int display_number, int value) {
 
 }
 
+void clear_displays() {
+  for(int i = 0; i < 6; i++) {
+    set_displays(i, 0xFF);
+  }
+}
+
 void display_number(int number) {
     if(number < 0) { number = 0;}
     int digits[4];
