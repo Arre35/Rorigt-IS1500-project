@@ -7,7 +7,7 @@
 #include "dtekv-lib.h"
 #include "hardware/displays.h"
 #include "hardware/timer.h"
-#include "res/sprites.h"
+#include "hardware/vga.h"
 #include "game/game.h"
 
 

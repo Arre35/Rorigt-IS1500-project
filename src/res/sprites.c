@@ -15,7 +15,7 @@
 const Theme themes[5] = {
     { //First theme
         .level = 1,
-        .fluid_color = 0xFC,
+        .fluid_color = 0xEC,
         .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xE0, 0x80, 0xEC},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
@@ -143,7 +143,7 @@ const Theme themes[5] = {
 
     { //Fourth theme
         .level = 4,
-        .fluid_color = 0x5C,
+        .fluid_color = 0x7D,
         .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xD8, 0x90, 0xFC},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
