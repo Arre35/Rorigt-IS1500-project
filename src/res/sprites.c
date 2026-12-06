@@ -62,8 +62,8 @@ const Theme themes[5] = {
     { //Second theme
         .level = 2,
         .fluid_color = 0x17,
-        .sprite_empty_square = &t2_sprite_empty_square,
-        .sprite_broken_square = &t2_sprite_broken_square,
+        .sprite_empty_square = &t1_sprite_empty_square,
+        .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t2_sprite_pipe_corner_ul,
         .sprite_pipe_corner_ur = &t2_sprite_pipe_corner_ur,
         .sprite_pipe_corner_dl = &t2_sprite_pipe_corner_dl,
@@ -101,8 +101,8 @@ const Theme themes[5] = {
     { //Third theme
         .level = 3,
         .fluid_color = 0x1B,
-        .sprite_empty_square = &t3_sprite_empty_square,
-        .sprite_broken_square = &t3_sprite_broken_square,
+        .sprite_empty_square = &t1_sprite_empty_square,
+        .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t3_sprite_pipe_corner_ul,
         .sprite_pipe_corner_ur = &t3_sprite_pipe_corner_ur,
         .sprite_pipe_corner_dl = &t3_sprite_pipe_corner_dl,
@@ -140,8 +140,8 @@ const Theme themes[5] = {
     { //Fourth theme
         .level = 4,
         .fluid_color = 0x1C,
-        .sprite_empty_square = &t4_sprite_empty_square,
-        .sprite_broken_square = &t4_sprite_broken_square,
+        .sprite_empty_square = &t1_sprite_empty_square,
+        .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t4_sprite_pipe_corner_ul,
         .sprite_pipe_corner_ur = &t4_sprite_pipe_corner_ur,
         .sprite_pipe_corner_dl = &t4_sprite_pipe_corner_dl,
@@ -179,8 +179,8 @@ const Theme themes[5] = {
     { //Fifth theme
         .level = 5,
         .fluid_color = 0xE4,
-        .sprite_empty_square = &t5_sprite_empty_square,
-        .sprite_broken_square = &t5_sprite_broken_square,
+        .sprite_empty_square = &t1_sprite_empty_square,
+        .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t5_sprite_pipe_corner_ul,
         .sprite_pipe_corner_ur = &t5_sprite_pipe_corner_ur,
         .sprite_pipe_corner_dl = &t5_sprite_pipe_corner_dl,
