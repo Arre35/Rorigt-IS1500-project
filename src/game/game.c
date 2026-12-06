@@ -8,6 +8,7 @@
 #include "../hardware/timer.h"
 #include "../hardware/vga.h"
 #include "../hardware/joystick.h"
+#include "../hardware/displays.h"
 
 #define COLS 10
 #define ROWS 7
@@ -105,6 +106,16 @@ void handle_SET() {
     }
 }
 
+void update_points(int offset) {
+    if(point_counter + offset < 0) {
+        point_counter = 0;
+    } else {
+        point_counter += offset;
+    }
+    vga_draw_point_bar_inner();
+    display_number(point_counter);
+}
+
 void place_pipe() {
     Pipe *cell = &grid[current_square.row][current_square.col];
 
@@ -118,11 +129,7 @@ void place_pipe() {
         *cell = next_pipe;
         vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
     } else { //If replacing another pipe on that square
-        if(point_counter - 5 < 0) {
-            point_counter = 0;
-        } else {
-            point_counter -= 5; //Deduct points for replacing a pipe
-        }
+        update_points(-5);
         cell->new_pipe = next_pipe.type;
         cell->type = PIPE_NONE;
         cell->replace_ticks = REPLACE_PIPE_DELAY;
@@ -130,6 +137,7 @@ void place_pipe() {
 
     vga_refresh_pipeline();
 }
+
 
 void check_replace_pipe() {
     //Check each square for a current replacement animation and tick down or place pipe
@@ -212,7 +220,7 @@ void flow_to_next_square() {
         grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
         fluid.outflow_direction = outflow_dir;
         print("Fluid flows to the next square!\n");
-        point_counter += 10; //Add points for successfully flowing to the next square
+        update_points(10); //Add points for successfully flowing to the next square
     } else {
         fluid_spill();
         print("Fluid cannot flow to the next square!\n");
@@ -268,11 +276,7 @@ void cleanup() {
             Pipe current = grid[i][j];
             if(!current.has_fluid && current.type != PIPE_NONE) {
                 grid[i][j].type = PIPE_NONE; //Sets to none so that next check doesnt find this square again
-                    if(point_counter - 5 < 0) {
-                        point_counter = 0;
-                    } else {
-                        point_counter -= 5; //Deduct points for replacing a pipe
-                    }
+                    update_points(-5);
                 //Deduct points
 
                 current_square.row = i; //vga_draw_explosion will read from these
@@ -499,9 +503,9 @@ void start_level() {
     vga_draw_grid(COLS, ROWS);
     vga_draw_standard_grid_frame();
     point_counter = 0; // Reset the point counter for the new level
+    update_points(0); //Trigger graphical and hex point display
     current_square = (Position){0, 0}; // Start at the top-left corner of the grid
     fluid.flow_phase = 0;
-    point_counter = 0; // Reset the point counter
     flow_counter_phase = 0;
 
     grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds

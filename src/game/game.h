@@ -70,6 +70,7 @@ void wait();
 void cleanup();
 void fluid_spill();
 void place_pipe();
+void update_points(int offset);
 
 void handle_mid();
 void handle_RST();

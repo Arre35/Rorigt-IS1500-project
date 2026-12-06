@@ -2,7 +2,6 @@
 
 */
 
-
 void set_displays(int display_number, int value) {
 
   if(display_number < 0 || display_number > 5) {
@@ -49,4 +48,23 @@ void set_displays(int display_number, int value) {
       break;
   }
 
+}
+
+void display_number(int number) {
+    if(number < 0) { number = 0;}
+    int digits[4];
+    int digit_count = 0;
+
+    do {
+        digits[digit_count++] = number % 10;
+        number /= 10;
+    } while (number > 0 && digit_count < 4);
+
+    for (int i = digit_count - 1; i >= 0; i--) {
+        set_displays(i, digits[i]);
+    }
+
+    for(int i = digit_count; i <= 5; i++) {
+        set_displays(i, 0xFF);
+    }
 }
