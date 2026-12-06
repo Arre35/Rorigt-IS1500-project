@@ -225,13 +225,30 @@ void vga_draw_standard_grid_frame() {
     vga_draw_sprite(VGA_GRID_POS.x + 200, VGA_GRID_POS.y - 4, *current_theme->sprite_grid_frame_right);
 }
 
-void vga_draw_point_bar() {
-    vga_draw_sprite(VGA_GRID_POS.x - 4, VGA_GRID_POS.y - 25, *current_theme->sprite_point_bar);
-
+/* The fill colour inside the bar, taken from the middle of the sprite,
+   so it is right for every theme. */
+static unsigned char point_bar_inner_color(void) {
+    const Sprite *bar = current_theme->sprite_point_bar;
+    return bar->pixels_arr[(bar->height / 2) * bar->width + bar->width / 2];
 }
 
-void vga_draw_point_bar_inner() {
-    return;
+/* Draw the whole bar: frame, label and current points. Call when a level starts. */
+void vga_draw_point_bar() {
+    vga_draw_sprite(POINT_BAR_X, POINT_BAR_Y, *current_theme->sprite_point_bar);
+    vga_draw_sprite(POINT_TEXT_X, POINT_TEXT_Y, sprite_points_text);
+    vga_draw_point_bar_inner();
+}
+
+/* Redraw only the number. Call every time point_counter changes. */
+void vga_draw_point_bar_inner(int points) {
+    if (points > 999) points = 999;
+
+    /* erase the old number with the bar's own fill colour */
+    vga_draw_rect(POINT_NUMBER_X, POINT_NUMBER_Y,
+                  POINT_NUMBER_X + POINT_MAX_DIGITS * 8, POINT_NUMBER_Y + 10,
+                  point_bar_inner_color());
+
+    vga_draw_number(points, POINT_NUMBER_X, POINT_NUMBER_Y, VGA_WHITE);
 }
 
 static void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type) {
