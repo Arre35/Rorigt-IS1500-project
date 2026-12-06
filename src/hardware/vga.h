@@ -19,6 +19,14 @@
 #define VGA_RED               0xE0
 #define VGA_WHITE             0xFF
 
+#define POINT_BAR_X       (VGA_GRID_POS.x - 4)
+#define POINT_BAR_Y       (VGA_GRID_POS.y - 25)
+#define POINT_TEXT_X      (POINT_BAR_X + 6)     /* "POINTS" label (52x10) */
+#define POINT_TEXT_Y      (POINT_BAR_Y + 6)
+#define POINT_NUMBER_X    (POINT_TEXT_X + 52 + 6)
+#define POINT_NUMBER_Y    POINT_TEXT_Y
+#define POINT_MAX_DIGITS  4
+
 typedef struct {
     int x;
     int y; 

@@ -143,7 +143,7 @@ const Theme themes[5] = {
 
     { //Fourth theme
         .level = 4,
-        .fluid_color = 0x1C,
+        .fluid_color = 0x5C,
         .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xD8, 0x90, 0xFC},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
