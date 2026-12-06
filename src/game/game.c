@@ -10,6 +10,7 @@
 #include "../hardware/joystick.h"
 #include "../hardware/displays.h"
 #include "../hardware/switches.h"
+#include "../performance.h"
 
 #define COLS 10
 #define ROWS 7
@@ -502,6 +503,8 @@ static char pipe_to_char(Pipetype type) {
 
 //When the player clicks on start game in the menu
 void start_level() {
+    reset_perf_regs(); //Testing
+
     game_state = WAITING; // Set the game state to grace period
     //Gives the current timer snapshot as a random seed for pipe.c to use
     unsigned int timer_snapshot = get_timer_snapshot();
@@ -529,4 +532,5 @@ void start_level() {
 
     grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
 
+    read_perf_regs(); //Testing
 }
