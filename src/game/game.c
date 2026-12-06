@@ -376,13 +376,13 @@ void read_scripted_input() {
     }
 
     // 5. 5x place (15 ticks mellan varje så replace-animationen hinner klart)
-    if (t == 48 || t == 63 || t == 78 || t == 93 || t == 108) {
+    if (t == 53 || t == 73 || t == 83 || t == 103 || t == 123) {
         handle_mid();
         return;
     }
 
     // 6. 1x höger
-    if (t == 124) {
+    if (t == 125) {
         move_right();
         return;
     }
