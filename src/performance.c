@@ -23,8 +23,8 @@ void reset_perf_regs() {//Write 0 to all the registers
 
 PerformanceData read_perf_regs() {
     PerformanceData data;
-    asm volatile ( //Reads from register %0 (placeholder) and stores it in 
-        //the corresponding struct parameter in the Performance data here in C
+    asm volatile ( //Reads from register and stores it in 
+        //the corresponding struct parameter variable %x in the Performance data here in C
 
         "csrr %0, mcycle\n"
         "csrr %1, minstret\n"
@@ -53,8 +53,33 @@ PerformanceData read_perf_regs() {
     return data;
 }
 
+static void print_float(float f, int decimals) {
+    if (f < 0.0f) {
+        print("-");
+        f = -f;
+    }
+    int whole = (int)f;
+    print_dec(whole);
+    print(".");
+
+    float rem = f - (float)whole;
+    for (int i = 0; i < decimals; i++) {
+        rem *= 10.0f;
+        int digit = (int)rem;
+        print_dec(digit);
+        rem -= (float)digit;
+    }
+}
+
+static void print_ratio(float r) {
+    print_float(r, 4);
+    print(" (");
+    print_float(r * 100.0f, 2);
+    print("%)");
+}
+
 void print_performance_data(PerformanceData *data) {
-    print("---- Performance data ----\n");
+    print("---- Performance data ----");
     print("\nClock cycles (mcycle): ");
     print_dec(data->cycles);
 
@@ -81,4 +106,56 @@ void print_performance_data(PerformanceData *data) {
 
     print("\nStalls due to ALU (mhpmcounter9): ");
     print_dec(data->alu_stalls);
+
+
+    print("\n--------- Derived metrics ---------");
+    float var1;
+    float var2;
+
+    print("\nExecution time (ms): ");
+    print_dec(data->cycles / 30000);
+
+    print("\nCycles per instruction (CPI): ");
+    var1 = (float)data->cycles;
+    var2 = (float)data->instret;
+    print_float(var1/var2, 4);
+
+    print("\nInstruction per cycle (IPC): ");
+    print_float(var2/var1, 4);
+
+    print("\nD-cache miss ratio: ");
+    var1 = (float)data->dcache_miss;
+    var2 = (float)data->mem_instret;
+    print_ratio(var1/var2);
+
+    print("\nD-cache hit ratio: ");
+    print_ratio(1 - (var1/var2));
+
+    print("\nI-cache miss ratio: ");
+    var1 = (float)data->icache_miss;
+    var2 = (float)data->instret;
+    print_ratio(var1/var2);
+
+    print("\nI-cache hit ratio: ");
+    print_ratio(1 - (var1/var2));
+
+    print("\nALU stall ratio: ");
+    var1 = (float)data->alu_stalls;
+    var2 = (float)data->cycles;
+    print_ratio(var1/var2);
+
+    print("\nMemory intensity: ");
+    var1 = (float)data->mem_instret;
+    var2 = (float)data->instret;
+    print_ratio(var1/var2);
+
+    print("\nHazard stall ratio: ");
+    var1 = (float)data->datahaz_stalls;
+    var2 = (float)data->cycles;
+    print_ratio(var1/var2);
+
+    print("\nCache misses (total): ");
+    print_dec(data->icache_miss + data->dcache_miss);
+
+    print("\n---------------------------------------\n");
 }

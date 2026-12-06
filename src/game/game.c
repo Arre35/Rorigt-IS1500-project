@@ -532,5 +532,6 @@ void start_level() {
 
     grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
 
-    read_perf_regs(); //Testing
+    PerformanceData data = read_perf_regs(); //Testing
+    print_performance_data(&data);
 }

@@ -15,6 +15,8 @@ typedef struct {
 
 void reset_perf_regs();
 PerformanceData read_perf_regs();
+static void print_float(float f, int decimals);
+static void print_ratio(float r);
 void print_performance_data(PerformanceData *data);
 
 #endif
