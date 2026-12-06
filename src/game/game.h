@@ -71,6 +71,7 @@ void cleanup();
 void fluid_spill();
 void place_pipe();
 void update_points(int offset);
+void read_scripted_input();
 
 void handle_mid();
 void handle_RST();

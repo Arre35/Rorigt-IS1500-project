@@ -42,6 +42,9 @@ int flicker_state = 0;
 
 int point_counter;
 
+static PerformanceData accumulator = {0};
+int ticks_measured = 0;
+
 
 void move_up() {
     vga_clear_selector();
@@ -165,57 +168,44 @@ void check_replace_pipe() {
 void flow_to_next_square() {
     int flow_x = fluid.pos.row; //Where the fluid will eventualy flow starting with current location
     int flow_y = fluid.pos.col;
-    print("Fluid is at: ");
-    print_dec(flow_x);
-    print(", ");
-    print_dec(flow_y);
-    print("\n");
+    //print("Fluid is at: ");
+    //print_dec(flow_x);
+    //print(", ");
+    //print_dec(flow_y);
+    //print("\n");
 
-    print("Fluid inside the pipe is flowing in direction: ");
-    switch (fluid.outflow_direction) {
-        case 1:
-            print("UP\n");
-            break;
-        case 2:
-            print("RIGHT\n");
-            break;
-        case 4:
-            print("DOWN\n");
-            break;
-        case 8:
-            print("LEFT\n");
-            break;
-    }
+    //print("Fluid inside the pipe is flowing in direction: ");
+
     int outflow_dir = get_outflow_side(grid[flow_x][flow_y], get_opposite_dir(fluid.outflow_direction)); //get the direction the fluid is flowing to
-    print("The fluid will leave the pipe in direction: ");
+    //print("The fluid will leave the pipe in direction: ");
 
     switch(outflow_dir) {
         case OPENING_UP:
-            print("UP\n");
+            //print("UP\n");
             flow_y--;
             break;
         case OPENING_RIGHT:
-            print("RIGHT\n");
+            //print("RIGHT\n");
             flow_x++;
             break;
         case OPENING_DOWN:
-            print("DOWN\n");
+            //print("DOWN\n");
             flow_y++;
             break;
         case OPENING_LEFT:
-            print("LEFT\n");
+            //print("LEFT\n");
             flow_x--;
             break;
     }
-    print("Fluid will flow to: ");
-    print_dec(flow_x);
-    print(", ");
-    print_dec(flow_y);
-    print("\n");
+    //print("Fluid will flow to: ");
+    //print_dec(flow_x);
+    //print(", ");
+    //print_dec(flow_y);
+    //print("\n");
 
     if (flow_x < 0 || flow_x >= COLS || flow_y < 0 || flow_y >= ROWS) {
         fluid_spill(); // The fluid has spilled out of the grid
-        print("Fluid spilled out of the grid!\n");
+        //print("Fluid spilled out of the grid!\n");
         return;
     }
 
@@ -223,36 +213,36 @@ void flow_to_next_square() {
         fluid.pos = (Position){flow_x, flow_y};
         grid[flow_x][flow_y].has_fluid = 1; //Mark the current square as having fluid
         fluid.outflow_direction = outflow_dir;
-        print("Fluid flows to the next square!\n");
+        //print("Fluid flows to the next square!\n");
         update_points(10); //Add points for successfully flowing to the next square
     } else {
         fluid_spill();
-        print("Fluid cannot flow to the next square!\n");
-        print("The next pipe is:");
+        //print("Fluid cannot flow to the next square!\n");
+        //print("The next pipe is:");
         switch(grid[flow_x][flow_y].type) {
             case PIPE_NONE:
-                print("PIPE_NONE\n");
+                //print("PIPE_NONE\n");
                 break;
             case PIPE_HORIZONTAL:
-                print("PIPE_HORIZONTAL\n");
+                //print("PIPE_HORIZONTAL\n");
                 break;
             case PIPE_VERTICAL:
-                print("PIPE_VERTICAL\n");
+                //print("PIPE_VERTICAL\n");
                 break;
             case PIPE_CORNER_UL:
-                print("PIPE_CORNER_UL\n");
+                //print("PIPE_CORNER_UL\n");
                 break;
             case PIPE_CORNER_UR:
-                print("PIPE_CORNER_UR\n");
+                //print("PIPE_CORNER_UR\n");
                 break;
             case PIPE_CORNER_DL:
-                print("PIPE_CORNER_DL\n");
+                //print("PIPE_CORNER_DL\n");
                 break;
             case PIPE_CORNER_DR:
-                print("PIPE_CORNER_DR\n");
+                //print("PIPE_CORNER_DR\n");
                 break;
             case PIPE_CROSSING:
-                print("PIPE_CROSSING\n");
+                //print("PIPE_CROSSING\n");
                 break;
         }
     }
@@ -315,26 +305,26 @@ void fluid_spill(){
 void game_over(){
     game_state = GAME_OVER; // Set the game state to game over
     if (point_counter >= POINTS_TO_WIN) { //Temp value for testing
-        print("You scored ");
-        print_dec(point_counter);
-        print(" points\n");
+        //print("You scored ");
+        //print_dec(point_counter);
+        //print(" points\n");
         if (current_level <= 5) {
-            print("Level completed! Moving to the next level.\n");
+            //print("Level completed! Moving to the next level.\n");
             vga_draw_completed_level_screen();
             current_level++; // Move to the next level, check if we need to keep this
             if(current_level <= 5) {
-                print("Moving to level ");
-                print_dec(current_level);
-                print("\n");
+                //print("Moving to level ");
+                //print_dec(current_level);
+                //print("\n");
                 vga_set_theme(levels[current_level - 1].theme); // Set the theme for the next level
             }
         }
         
     } else {
         vga_draw_game_over_screen(); // Draw the game over screen
-        print("Game Over! You scored ");
-        print_dec(point_counter);
-        print(" points\n");
+        //print("Game Over! You scored ");
+        //print_dec(point_counter);
+        //print(" points\n");
     }
 
 }
@@ -354,6 +344,98 @@ void flickering_start_text() {
 
     flicker_counter++;
 }
+
+void read_scripted_input() {
+    static int tick_counter = 0;
+
+    int t = tick_counter++;
+
+    // 1. 8x höger (tick 2, 5, 8, 11, 14, 17, 20, 23)
+    if (t == 2 || t == 5 || t == 8 || t == 11 ||
+        t == 14 || t == 17 || t == 20 || t == 23) {
+        move_right();
+        return;
+    }
+
+    // 2. 1x ner
+    if (t == 26) {
+        move_down();
+        return;
+    }
+
+    // 3. 1x place
+    if (t == 29) {
+        handle_mid();
+        return;
+    }
+
+    // 4. 1x ner
+    if (t == 45) {
+        move_down();
+        return;
+    }
+
+    // 5. 5x place (15 ticks mellan varje så replace-animationen hinner klart)
+    if (t == 48 || t == 63 || t == 78 || t == 93 || t == 108) {
+        handle_mid();
+        return;
+    }
+
+    // 6. 1x höger
+    if (t == 124) {
+        move_right();
+        return;
+    }
+
+    // 7. 1x upp
+    if (t == 127) {
+        move_up();
+        return;
+    }
+
+    // 8. 1x place
+    if (t == 130) {
+        handle_mid();
+        return;
+    }
+
+    // 9. 1x ner
+    if (t == 146) {
+        move_down();
+        return;
+    }
+
+    // 10. 1x place
+    if (t == 149) {
+        handle_mid();
+        return;
+    }
+
+    // 11. 1x ner
+    if (t == 165) {
+        move_down();
+        return;
+    }
+
+    // 12. 1x place
+    if (t == 168) {
+        handle_mid();
+        return;
+    }
+
+    // 13. 1x vänster
+    if (t == 184) {
+        move_left();
+        return;
+    }
+
+    // 14. 1x place
+    if (t == 187) {
+        handle_mid();
+        return;
+    }
+}
+
 
 //Updates each tick
 void game_tick() {
@@ -404,8 +486,11 @@ void game_tick() {
         }
 
     if(game_state == IN_GAME) {
+        if (ticks_measured < 200) {
+            reset_perf_regs();
+        }
 
-        read_gpio();
+        read_scripted_input();
 
         //Per animation phase of fluid flow.
         if(flow_counter_phase >= levels[current_level-1].ticks_per_flow_phase) { //20 phases of the animation
@@ -429,8 +514,27 @@ void game_tick() {
 
         vga_draw_selector();
 
-    }
+        if (ticks_measured < 200) {
+            PerformanceData data = read_perf_regs();
+
+            accumulator.cycles         += data.cycles;
+            accumulator.instret        += data.instret;
+            accumulator.mem_instret    += data.mem_instret;
+            accumulator.icache_miss    += data.icache_miss;
+            accumulator.dcache_miss    += data.dcache_miss;
+            accumulator.icache_stalls  += data.icache_stalls;
+            accumulator.dcache_stalls  += data.dcache_stalls;
+            accumulator.datahaz_stalls += data.datahaz_stalls;
+            accumulator.alu_stalls     += data.alu_stalls;
+
+            ticks_measured++;
+            if (ticks_measured == 200) {
+                print_performance_data(&accumulator);
+
+            }
+        }
     
+    }
 }
 
 void initialize_grid(){
@@ -503,13 +607,12 @@ static char pipe_to_char(Pipetype type) {
 
 //When the player clicks on start game in the menu
 void start_level() {
-    reset_perf_regs(); //Testing
 
     game_state = WAITING; // Set the game state to grace period
     //Gives the current timer snapshot as a random seed for pipe.c to use
     unsigned int timer_snapshot = get_timer_snapshot();
-    set_random_seed(timer_snapshot);
-    print_dec(timer_snapshot);
+    
+    set_random_seed(12345678); //Same seed each time for testing
 
     vga_draw_background();
     //Fill the pipeline with 5 random pipes
@@ -532,6 +635,4 @@ void start_level() {
 
     grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
 
-    PerformanceData data = read_perf_regs(); //Testing
-    print_performance_data(&data);
 }
