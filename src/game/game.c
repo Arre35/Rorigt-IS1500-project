@@ -42,9 +42,6 @@ int flicker_state = 0;
 
 int point_counter;
 
-static PerformanceData accumulator = {0};
-int ticks_measured = 0;
-
 
 void move_up() {
     vga_clear_selector();
@@ -457,32 +454,11 @@ void game_tick() {
 
     if(game_state == GAME_OVER) {
 
-        if (ticks_measured < 200) {
-            reset_perf_regs();
-        }
         //Check input for SET RST to go main menu or move level
         read_gpio();
         vga_flash_points(point_counter, ((point_counter >= POINTS_TO_WIN) ? VGA_GREEN : VGA_RED));
 
-        if (ticks_measured < 200) {
-            PerformanceData data = read_perf_regs();
 
-            accumulator.cycles         += data.cycles;
-            accumulator.instret        += data.instret;
-            accumulator.mem_instret    += data.mem_instret;
-            accumulator.icache_miss    += data.icache_miss;
-            accumulator.dcache_miss    += data.dcache_miss;
-            accumulator.icache_stalls  += data.icache_stalls;
-            accumulator.dcache_stalls  += data.dcache_stalls;
-            accumulator.datahaz_stalls += data.datahaz_stalls;
-            accumulator.alu_stalls     += data.alu_stalls;
-
-            ticks_measured++;
-            if (ticks_measured == 200) {
-                print_performance_data(&accumulator);
-
-            }
-        }
         return;
     }
 
