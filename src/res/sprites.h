@@ -16,6 +16,7 @@ typedef struct {
 typedef struct {
    int level;
    unsigned char fluid_color;
+   unsigned char anim_colors[5];
    Sprite *sprite_empty_square;
    Sprite *sprite_broken_square;
    Sprite *sprite_pipe_corner_ul;

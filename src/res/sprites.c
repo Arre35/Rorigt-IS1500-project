@@ -10,11 +10,13 @@
 #include "theme_three.h"
 #include "theme_four.h"
 #include "theme_five.h"
+#include "vga.h"
 
 const Theme themes[5] = {
     { //First theme
         .level = 1,
         .fluid_color = 0xFC,
+        .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xE0, 0x80, 0xEC},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
 
@@ -62,6 +64,7 @@ const Theme themes[5] = {
     { //Second theme
         .level = 2,
         .fluid_color = 0x17,
+        .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xE0, 0x80, 0xEC},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t2_sprite_pipe_corner_ul,
@@ -101,6 +104,7 @@ const Theme themes[5] = {
     { //Third theme
         .level = 3,
         .fluid_color = 0x1B,
+        .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0x75, 0x68, 0xBA},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t3_sprite_pipe_corner_ul,
@@ -140,6 +144,7 @@ const Theme themes[5] = {
     { //Fourth theme
         .level = 4,
         .fluid_color = 0x1C,
+        .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xD8, 0x90, 0xFC},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t4_sprite_pipe_corner_ul,
@@ -179,6 +184,7 @@ const Theme themes[5] = {
     { //Fifth theme
         .level = 5,
         .fluid_color = 0xE4,
+        .anim_colors = {VGA_TRANSPARENT, VGA_BLACK, 0xAC, 0x64, 0xF8},
         .sprite_empty_square = &t1_sprite_empty_square,
         .sprite_broken_square = &t1_sprite_broken_square,
         .sprite_pipe_corner_ul = &t5_sprite_pipe_corner_ul,

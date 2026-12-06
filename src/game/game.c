@@ -90,7 +90,7 @@ void handle_RST() {
 void handle_SET() {
     print("SET pressed\n");
     if (game_state == GAME_OVER) {
-        if(point_counter >= 350){
+        if(point_counter >= POINTS_TO_WIN){
             if(current_level > 5) {
                 game_state = MAIN_MENU; // If already at the last level, go back to main menu
                 print("You have completed all levels! Returning to main menu.\n");
@@ -118,7 +118,11 @@ void place_pipe() {
         *cell = next_pipe;
         vga_draw_pipe(current_square.row, current_square.col, next_pipe.type);
     } else { //If replacing another pipe on that square
-        point_counter -= 5; //Deduct points for replacing a pipe
+        if(point_counter - 5 < 0) {
+            point_counter = 0;
+        } else {
+            point_counter -= 5; //Deduct points for replacing a pipe
+        }
         cell->new_pipe = next_pipe.type;
         cell->type = PIPE_NONE;
         cell->replace_ticks = REPLACE_PIPE_DELAY;
@@ -264,7 +268,11 @@ void cleanup() {
             Pipe current = grid[i][j];
             if(!current.has_fluid && current.type != PIPE_NONE) {
                 grid[i][j].type = PIPE_NONE; //Sets to none so that next check doesnt find this square again
-                point_counter -= 5; //Deduct points for replacing a pipe
+                    if(point_counter - 5 < 0) {
+                        point_counter = 0;
+                    } else {
+                        point_counter -= 5; //Deduct points for replacing a pipe
+                    }
                 //Deduct points
 
                 current_square.row = i; //vga_draw_explosion will read from these
@@ -285,7 +293,7 @@ void fluid_spill(){
 
 void game_over(){
     game_state = GAME_OVER; // Set the game state to game over
-    if (point_counter >= 0) { //Temp value for testing
+    if (point_counter >= POINTS_TO_WIN) { //Temp value for testing
         print("You scored ");
         print_dec(point_counter);
         print(" points\n");
@@ -344,7 +352,7 @@ void game_tick() {
     if(game_state == GAME_OVER) {
         //Check input for SET RST to go main menu or move level
         read_gpio();
-        vga_flash_points(point_counter, ((point_counter >= 350) ? VGA_GREEN : VGA_RED));
+        vga_flash_points(point_counter, ((point_counter >= POINTS_TO_WIN) ? VGA_GREEN : VGA_RED));
         return;
     }
 

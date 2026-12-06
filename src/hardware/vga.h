@@ -45,6 +45,7 @@ void vga_draw_grid_square(int m, int n);
 void vga_draw_grid(int m, int n);
 void vga_draw_standard_grid_frame();
 void vga_draw_point_bar();
+void vga_draw_point_bar_inner();
 void vga_draw_pipe(int m, int n, Pipetype pipe_type);
 void vga_draw_pipeline_frame();
 void vga_draw_pipeline_inner(PipeLine *pl);

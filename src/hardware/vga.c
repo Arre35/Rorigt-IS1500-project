@@ -230,6 +230,10 @@ void vga_draw_point_bar() {
 
 }
 
+void vga_draw_point_bar_inner() {
+    return;
+}
+
 static void vga_draw_pipe_at_pixel(int x, int y, Pipetype pipe_type) {
     switch(pipe_type) {
         case PIPE_CORNER_UL:
@@ -551,13 +555,12 @@ void vga_draw_fluid(Pipe current_pipe) {
 void vga_draw_replace_animation(int m, int n) {
     int x = VGA_GRID_POS.x + m * 20;
     int y = VGA_GRID_POS.y + n * 20;
-    static const unsigned char anim_colors[5] = {VGA_TRANSPARENT, VGA_BLACK, 0xE0, 0x80, 0xEC};
 
     vga_draw_grid_square(m, n);
 
     for(int i = 0; i < 20; i++) {
         for(int j = 0; j < 20; j++) {
-            vga_set_pixel(x + i, y + j, anim_colors[get_random_int() % 5]);
+            vga_set_pixel(x + i, y + j, current_theme->anim_colors[get_random_int() % 5]);
         }
     }
 }
