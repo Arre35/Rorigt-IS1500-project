@@ -376,61 +376,61 @@ void read_scripted_input() {
     }
 
     // 5. 5x place (15 ticks mellan varje så replace-animationen hinner klart)
-    if (t == 53 || t == 73 || t == 83 || t == 103 || t == 123) {
+    if (t == 50 || t == 75 || t == 100 || t == 125 || t == 150) {
         handle_mid();
         return;
     }
 
     // 6. 1x höger
-    if (t == 125) {
+    if (t == 155) {
         move_right();
         return;
     }
 
     // 7. 1x upp
-    if (t == 127) {
+    if (t == 160) {
         move_up();
         return;
     }
 
     // 8. 1x place
-    if (t == 130) {
+    if (t == 165) {
         handle_mid();
         return;
     }
 
     // 9. 1x ner
-    if (t == 146) {
+    if (t == 170) {
         move_down();
         return;
     }
 
     // 10. 1x place
-    if (t == 149) {
+    if (t == 175) {
         handle_mid();
         return;
     }
 
     // 11. 1x ner
-    if (t == 165) {
+    if (t == 180) {
         move_down();
         return;
     }
 
     // 12. 1x place
-    if (t == 168) {
+    if (t == 185) {
         handle_mid();
         return;
     }
 
     // 13. 1x vänster
-    if (t == 184) {
+    if (t == 190) {
         move_left();
         return;
     }
 
     // 14. 1x place
-    if (t == 187) {
+    if (t == 195) {
         handle_mid();
         return;
     }
@@ -633,6 +633,6 @@ void start_level() {
     fluid.flow_phase = 0;
     flow_counter_phase = 0;
 
-    grace_period_ticks = levels[current_level - 1].grace_period_time; // Reset the grace period counter to 3 seconds
+    grace_period_ticks = 50; // Reset the grace period counter to 3 seconds
 
 }
