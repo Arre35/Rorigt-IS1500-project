@@ -35174,7 +35174,8 @@ Disassembly of section .rodata:
    22334:	305c                	.insn	2, 0x305c
    22336:	000a                	.insn	2, 0x000a
    22338:	00000003          	lb	zero,0(zero) # 0 <_isr_handler>
-   2233c:	7500e31b          	.insn	4, 0x7500e31b
+   2233c:	e336                	.insn	2, 0xe336
+   2233e:	7500                	.insn	2, 0x7500
    22340:	ba68                	.insn	2, 0xba68
    22342:	0000                	.insn	2, 0x0000
    22344:	e054                	.insn	2, 0xe054
@@ -35215,7 +35216,7 @@ Disassembly of section .rodata:
    223c6:	81e40007          	.insn	4, 0x81e40007
    223ca:	00040007          	.insn	4, 0x00040007
    223ce:	0000                	.insn	2, 0x0000
-   223d0:	e37d                	.insn	2, 0xe37d
+   223d0:	e31c                	.insn	2, 0xe31c
    223d2:	d800                	.insn	2, 0xd800
    223d4:	fc90                	.insn	2, 0xfc90
    223d6:	0000                	.insn	2, 0x0000
