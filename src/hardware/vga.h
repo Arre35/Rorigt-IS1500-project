@@ -21,7 +21,7 @@
 
 #define POINT_BAR_X       (VGA_GRID_POS.x - 4)
 #define POINT_BAR_Y       (VGA_GRID_POS.y - 25)
-#define POINT_TEXT_X      (POINT_BAR_X + 6)     /* "POINTS" label (52x10) */
+#define POINT_TEXT_X      (POINT_BAR_X + 6)  
 #define POINT_TEXT_Y      (POINT_BAR_Y + 6)
 #define POINT_NUMBER_X    (POINT_TEXT_X + 52 + 6)
 #define POINT_NUMBER_Y    POINT_TEXT_Y
@@ -53,7 +53,7 @@ void vga_draw_grid_square(int m, int n);
 void vga_draw_grid(int m, int n);
 void vga_draw_standard_grid_frame();
 void vga_draw_point_bar();
-void vga_draw_point_bar_inner();
+void vga_draw_point_bar_inner(int points);
 void vga_draw_pipe(int m, int n, Pipetype pipe_type);
 void vga_draw_pipeline_frame();
 void vga_draw_pipeline_inner(PipeLine *pl);

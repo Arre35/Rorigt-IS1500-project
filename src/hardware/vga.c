@@ -14,8 +14,6 @@ int selector_animation_phase = 0; //Always spinning, animation has stages 0-3
 int explosion_animation_phase = 0; //0 means no current animation, anim Has stages 1-4
 int point_text_animation_phase = 0; //Alternates between 0 and 1
 
-unsigned char fluid_color = 0xFC; //Example
-
 static const unsigned char menu_bg_colors[5] = { 0x04, 0x25, 0x25, 0x04, 0x24 };
 
 void vga_fill_screen(unsigned char color) {
@@ -236,7 +234,7 @@ static unsigned char point_bar_inner_color(void) {
 void vga_draw_point_bar() {
     vga_draw_sprite(POINT_BAR_X, POINT_BAR_Y, *current_theme->sprite_point_bar);
     vga_draw_sprite(POINT_TEXT_X, POINT_TEXT_Y, sprite_points_text);
-    vga_draw_point_bar_inner();
+    vga_draw_point_bar_inner(point_counter);
 }
 
 /* Redraw only the number. Call every time point_counter changes. */
@@ -430,139 +428,139 @@ void vga_draw_fluid(Pipe current_pipe) {
         case PIPE_CORNER_UL: //Corner animations generated with AI-assistance due to it being boiler-plate level
             int p = (inflow_side == OPENING_UP) ? fluid.flow_phase : (13 - fluid.flow_phase);
             if (p < 3) {
-                vga_draw_rect(x + 8, y + p, x + 12, y + p + 1, fluid_color);
+                vga_draw_rect(x + 8, y + p, x + 12, y + p + 1, current_theme->fluid_color);
             } else if (p < 5) {
-                vga_draw_rect(x + 7, y + p, x + 11, y + p + 1, fluid_color);
+                vga_draw_rect(x + 7, y + p, x + 11, y + p + 1, current_theme->fluid_color);
             } else if (p == 5) {
-                vga_draw_rect(x + 6, y + 5, x + 11, y + 6, fluid_color);
+                vga_draw_rect(x + 6, y + 5, x + 11, y + 6, current_theme->fluid_color);
             } else if (p == 6) {
-                vga_draw_rect(x + 5, y + 6, x + 10, y + 7, fluid_color);
+                vga_draw_rect(x + 5, y + 6, x + 10, y + 7, current_theme->fluid_color);
             } else if (p == 7) {
-                vga_draw_rect(x + 5, y + 7, x + 9, y + 8, fluid_color);
-                vga_draw_rect(x + 6, y + 8, x + 8, y + 9, fluid_color);
+                vga_draw_rect(x + 5, y + 7, x + 9, y + 8, current_theme->fluid_color);
+                vga_draw_rect(x + 6, y + 8, x + 8, y + 9, current_theme->fluid_color);
             } else if (p == 8) {
-                vga_draw_rect(x + 3, y + 7, x + 5, y + 8, fluid_color);
-                vga_draw_rect(x + 4, y + 8, x + 6, y + 9, fluid_color);
-                vga_draw_rect(x + 4, y + 9, x + 7, y + 10, fluid_color);
+                vga_draw_rect(x + 3, y + 7, x + 5, y + 8, current_theme->fluid_color);
+                vga_draw_rect(x + 4, y + 8, x + 6, y + 9, current_theme->fluid_color);
+                vga_draw_rect(x + 4, y + 9, x + 7, y + 10, current_theme->fluid_color);
             } else if (p == 9) {
-                vga_draw_rect(x + 4, y + 10, x + 6, y + 11, fluid_color);
+                vga_draw_rect(x + 4, y + 10, x + 6, y + 11, current_theme->fluid_color);
             } else if (p == 10) {
-                vga_draw_rect(x + 3, y + 8, x + 4, y + 11, fluid_color);
+                vga_draw_rect(x + 3, y + 8, x + 4, y + 11, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 13 - p, y + 8, x + 14 - p, y + 12, fluid_color);
+                vga_draw_rect(x + 13 - p, y + 8, x + 14 - p, y + 12, current_theme->fluid_color);
             }
             break;
         case PIPE_CORNER_UR: 
             p = (inflow_side == OPENING_UP) ? fluid.flow_phase : (13 - fluid.flow_phase);
             if (p < 3) {
-                vga_draw_rect(x + 8, y + p, x + 12, y + p + 1, fluid_color);
+                vga_draw_rect(x + 8, y + p, x + 12, y + p + 1, current_theme->fluid_color);
             } else if (p < 5) {
-                vga_draw_rect(x + 9, y + p, x + 13, y + p + 1, fluid_color);
+                vga_draw_rect(x + 9, y + p, x + 13, y + p + 1, current_theme->fluid_color);
             } else if (p == 5) {
-                vga_draw_rect(x + 9, y + 5, x + 14, y + 6, fluid_color);
+                vga_draw_rect(x + 9, y + 5, x + 14, y + 6, current_theme->fluid_color);
             } else if (p == 6) {
-                vga_draw_rect(x + 10, y + 6, x + 15, y + 7, fluid_color);
+                vga_draw_rect(x + 10, y + 6, x + 15, y + 7, current_theme->fluid_color);
             } else if (p == 7) {
-                vga_draw_rect(x + 11, y + 7, x + 15, y + 8, fluid_color);
-                vga_draw_rect(x + 12, y + 8, x + 14, y + 9, fluid_color);
+                vga_draw_rect(x + 11, y + 7, x + 15, y + 8, current_theme->fluid_color);
+                vga_draw_rect(x + 12, y + 8, x + 14, y + 9, current_theme->fluid_color);
             } else if (p == 8) {
-                vga_draw_rect(x + 15, y + 7, x + 17, y + 8, fluid_color);
-                vga_draw_rect(x + 14, y + 8, x + 16, y + 9, fluid_color);
-                vga_draw_rect(x + 13, y + 9, x + 16, y + 10, fluid_color);
+                vga_draw_rect(x + 15, y + 7, x + 17, y + 8, current_theme->fluid_color);
+                vga_draw_rect(x + 14, y + 8, x + 16, y + 9, current_theme->fluid_color);
+                vga_draw_rect(x + 13, y + 9, x + 16, y + 10, current_theme->fluid_color);
             } else if (p == 9) {
-                vga_draw_rect(x + 14, y + 10, x + 16, y + 11, fluid_color);
+                vga_draw_rect(x + 14, y + 10, x + 16, y + 11, current_theme->fluid_color);
             } else if (p == 10) {
-                vga_draw_rect(x + 16, y + 8, x + 17, y + 11, fluid_color);
+                vga_draw_rect(x + 16, y + 8, x + 17, y + 11, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 6 + p, y + 8, x + 7 + p, y + 12, fluid_color);
+                vga_draw_rect(x + 6 + p, y + 8, x + 7 + p, y + 12, current_theme->fluid_color);
             }
             break;
         case PIPE_CORNER_DL: 
             p = (inflow_side == OPENING_DOWN) ? fluid.flow_phase : (13 - fluid.flow_phase);
             if (p < 3) {
-                vga_draw_rect(x + 8, y + 19 - p, x + 12, y + 20 - p, fluid_color);
+                vga_draw_rect(x + 8, y + 19 - p, x + 12, y + 20 - p, current_theme->fluid_color);
             } else if (p < 5) {
-                vga_draw_rect(x + 7, y + 19 - p, x + 11, y + 20 - p, fluid_color);
+                vga_draw_rect(x + 7, y + 19 - p, x + 11, y + 20 - p, current_theme->fluid_color);
             } else if (p == 5) {
-                vga_draw_rect(x + 6, y + 14, x + 11, y + 15, fluid_color);
+                vga_draw_rect(x + 6, y + 14, x + 11, y + 15, current_theme->fluid_color);
             } else if (p == 6) {
-                vga_draw_rect(x + 5, y + 13, x + 10, y + 14, fluid_color);
+                vga_draw_rect(x + 5, y + 13, x + 10, y + 14, current_theme->fluid_color);
             } else if (p == 7) {
-                vga_draw_rect(x + 5, y + 12, x + 9, y + 13, fluid_color);
-                vga_draw_rect(x + 6, y + 11, x + 8, y + 12, fluid_color);
+                vga_draw_rect(x + 5, y + 12, x + 9, y + 13, current_theme->fluid_color);
+                vga_draw_rect(x + 6, y + 11, x + 8, y + 12, current_theme->fluid_color);
             } else if (p == 8) {
-                vga_draw_rect(x + 3, y + 12, x + 5, y + 13, fluid_color);
-                vga_draw_rect(x + 4, y + 11, x + 6, y + 12, fluid_color);
-                vga_draw_rect(x + 4, y + 10, x + 7, y + 11, fluid_color);
+                vga_draw_rect(x + 3, y + 12, x + 5, y + 13, current_theme->fluid_color);
+                vga_draw_rect(x + 4, y + 11, x + 6, y + 12, current_theme->fluid_color);
+                vga_draw_rect(x + 4, y + 10, x + 7, y + 11, current_theme->fluid_color);
             } else if (p == 9) {
-                vga_draw_rect(x + 4, y + 9, x + 6, y + 10, fluid_color);
+                vga_draw_rect(x + 4, y + 9, x + 6, y + 10, current_theme->fluid_color);
             } else if (p == 10) {
-                vga_draw_rect(x + 3, y + 9, x + 4, y + 12, fluid_color);
+                vga_draw_rect(x + 3, y + 9, x + 4, y + 12, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 13 - p, y + 8, x + 14 - p, y + 12, fluid_color);
+                vga_draw_rect(x + 13 - p, y + 8, x + 14 - p, y + 12, current_theme->fluid_color);
             }    
             break;
         case PIPE_CORNER_DR:
             p = (inflow_side == OPENING_DOWN) ? fluid.flow_phase : (13 - fluid.flow_phase);
             if (p < 3) {
-                vga_draw_rect(x + 8, y + 19 - p, x + 12, y + 20 - p, fluid_color);
+                vga_draw_rect(x + 8, y + 19 - p, x + 12, y + 20 - p, current_theme->fluid_color);
             } else if (p < 5) {
-                vga_draw_rect(x + 9, y + 19 - p, x + 13, y + 20 - p, fluid_color);
+                vga_draw_rect(x + 9, y + 19 - p, x + 13, y + 20 - p, current_theme->fluid_color);
             } else if (p == 5) {
-                vga_draw_rect(x + 9, y + 14, x + 14, y + 15, fluid_color);
+                vga_draw_rect(x + 9, y + 14, x + 14, y + 15, current_theme->fluid_color);
             } else if (p == 6) {
-                vga_draw_rect(x + 10, y + 13, x + 15, y + 14, fluid_color);
+                vga_draw_rect(x + 10, y + 13, x + 15, y + 14, current_theme->fluid_color);
             } else if (p == 7) {
-                vga_draw_rect(x + 11, y + 12, x + 15, y + 13, fluid_color);
-                vga_draw_rect(x + 12, y + 11, x + 14, y + 12, fluid_color);
+                vga_draw_rect(x + 11, y + 12, x + 15, y + 13, current_theme->fluid_color);
+                vga_draw_rect(x + 12, y + 11, x + 14, y + 12, current_theme->fluid_color);
             } else if (p == 8) {
-                vga_draw_rect(x + 15, y + 12, x + 17, y + 13, fluid_color);
-                vga_draw_rect(x + 14, y + 11, x + 16, y + 12, fluid_color);
-                vga_draw_rect(x + 13, y + 10, x + 16, y + 11, fluid_color);
+                vga_draw_rect(x + 15, y + 12, x + 17, y + 13, current_theme->fluid_color);
+                vga_draw_rect(x + 14, y + 11, x + 16, y + 12, current_theme->fluid_color);
+                vga_draw_rect(x + 13, y + 10, x + 16, y + 11, current_theme->fluid_color);
             } else if (p == 9) {
-                vga_draw_rect(x + 14, y + 9, x + 16, y + 10, fluid_color);
+                vga_draw_rect(x + 14, y + 9, x + 16, y + 10, current_theme->fluid_color);
             } else if (p == 10) {
-                vga_draw_rect(x + 16, y + 9, x + 17, y + 12, fluid_color);
+                vga_draw_rect(x + 16, y + 9, x + 17, y + 12, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 6 + p, y + 8, x + 7 + p, y + 12, fluid_color);
+                vga_draw_rect(x + 6 + p, y + 8, x + 7 + p, y + 12, current_theme->fluid_color);
             }
             break;
         case PIPE_VERTICAL: 
             if (inflow_side == OPENING_UP) {
-                vga_draw_rect(x + 8, y + fluid.flow_phase, x + 12, y + fluid.flow_phase + 1, fluid_color);
+                vga_draw_rect(x + 8, y + fluid.flow_phase, x + 12, y + fluid.flow_phase + 1, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 8, y + 19 - fluid.flow_phase, x + 12, y + 19 - fluid.flow_phase + 1, fluid_color);
+                vga_draw_rect(x + 8, y + 19 - fluid.flow_phase, x + 12, y + 19 - fluid.flow_phase + 1, current_theme->fluid_color);
             }
             break;
         case PIPE_HORIZONTAL: 
             if (inflow_side == OPENING_LEFT) {
-                vga_draw_rect(x + fluid.flow_phase, y + 8, x + fluid.flow_phase + 1, y + 12, fluid_color);
+                vga_draw_rect(x + fluid.flow_phase, y + 8, x + fluid.flow_phase + 1, y + 12, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
+                vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, current_theme->fluid_color);
             }
             break;
         case PIPE_CROSSING: 
             if (inflow_side == OPENING_UP) {
-                vga_draw_rect(x + 8, y + fluid.flow_phase, x + 12, y + fluid.flow_phase + 1, fluid_color);
+                vga_draw_rect(x + 8, y + fluid.flow_phase, x + 12, y + fluid.flow_phase + 1, current_theme->fluid_color);
             } else if (inflow_side == OPENING_DOWN) {
-                vga_draw_rect(x + 8, y + 19 - fluid.flow_phase, x + 12, y + 19 - fluid.flow_phase + 1, fluid_color);
+                vga_draw_rect(x + 8, y + 19 - fluid.flow_phase, x + 12, y + 19 - fluid.flow_phase + 1, current_theme->fluid_color);
             } else if (inflow_side == OPENING_LEFT) {
-                vga_draw_rect(x + fluid.flow_phase, y + 8, x + fluid.flow_phase + 1, y + 12, fluid_color);
+                vga_draw_rect(x + fluid.flow_phase, y + 8, x + fluid.flow_phase + 1, y + 12, current_theme->fluid_color);
             } else {
-                vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, fluid_color);
+                vga_draw_rect(x + 19 - fluid.flow_phase, y + 8, x + 19 - fluid.flow_phase + 1, y + 12, current_theme->fluid_color);
             }
             break;  
         case OPENING_UP: //Starting point UP
-            vga_draw_rect(x + 8, y + 5 - fluid.flow_phase, x + 12, y + 6 - fluid.flow_phase, fluid_color);
+            vga_draw_rect(x + 8, y + 5 - fluid.flow_phase, x + 12, y + 6 - fluid.flow_phase, current_theme->fluid_color);
             break;
         case OPENING_RIGHT: //Starting point RIGHT
-            vga_draw_rect(x + 14 + fluid.flow_phase, y + 8, x + 15 + fluid.flow_phase, y + 12, fluid_color);
+            vga_draw_rect(x + 14 + fluid.flow_phase, y + 8, x + 15 + fluid.flow_phase, y + 12, current_theme->fluid_color);
             break;
         case OPENING_DOWN: //Starting point DOWN
-            vga_draw_rect(x + 8, y + 14 + fluid.flow_phase, x + 12, y + 15 + fluid.flow_phase, fluid_color);
+            vga_draw_rect(x + 8, y + 14 + fluid.flow_phase, x + 12, y + 15 + fluid.flow_phase, current_theme->fluid_color);
             break; 
         case OPENING_LEFT: //Starting point LEFT
-            vga_draw_rect(x + 5 - fluid.flow_phase, y + 8, x + 6 - fluid.flow_phase, y + 12, fluid_color);
+            vga_draw_rect(x + 5 - fluid.flow_phase, y + 8, x + 6 - fluid.flow_phase, y + 12, current_theme->fluid_color);
             break;     
     }
 
