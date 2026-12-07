@@ -25,8 +25,18 @@ Allt ritas direkt till en VGA-skärm i 320×240 pixlar med 8-bitars färg.
 - Till vänster syns **pipelinen**, en kö med de rör du får lägga härnäst. Du väljer själv var varje rör hamnar.
 - Innan vattnet börjar rinna finns en **grace period**. Mätaren till höger visar hur lång tid du har kvar.
 - Du kan **byta ut ett rör** som redan ligger på planen, så länge det inte har vatten i sig. Bytet tar en kort stund.
-- Vattnet följer rören ruta för ruta. Om det når ett rör som inte passar, en tom ruta eller kanten av planen läcker det, och spelet är slut.
-- Varje rör som vattnet passerar ger poäng. Når du **200 poäng** har du klarat nivån.
+- Vattnet följer rören ruta för ruta. Om det når ett rör som inte passar, en tom ruta eller kanten av planen läcker det, och omgången är slut.
+- När vattnet har läckt ut räknas poängen ihop. Överstiger de **200 poäng** är nivån klarad (*Level Complete*), annars blir det *Game Over*.
+
+### Poäng
+
+| Händelse | Poäng |
+|---|---|
+| Vattnet når ett nytt rör | **+10** |
+| Du byter ut ett rör | **−5** |
+| Ett rör ligger kvar oanvänt när omgången är slut | **−5** per rör |
+
+Poängen visas på skärmen under spelets gång, och även på kortets 7-segmentsdisplay.
 
 ---
 
@@ -81,11 +91,11 @@ Tryck sedan in joysticken för att starta.
 | Joystick upp / ner / vänster / höger | Flytta markören på rutnätet |
 | Tryck in joysticken (mittknappen) | Lägg nästa rör från pipelinen på markerad ruta |
 
-### Efter en klarad nivå
+### När omgången är slut
 
 | Knapp | Funktion |
 |---|---|
-| **SET** | Gå vidare till nästa nivå |
+| **SET** | Gå vidare till nästa nivå (efter *Level Complete*) |
 | **RST** | Tillbaka till huvudmenyn |
 
 ---
@@ -95,21 +105,25 @@ Tryck sedan in joysticken för att starta.
 - **DTEK-V** (DE10-Lite med RISC-V-processorn som används i kursen)
 - **VGA-skärm** (320×240, 8-bitars färg i formatet `RRRGGGBB`)
 - **5-vägs navigeringsjoystick** med mittknapp samt knapparna SET och RST, kopplad till GPIO-kontakten
+- **Switchar** för att välja nivå och **7-segmentsdisplayen** som visar poängen
 
-> **Tips:** Joystickmodulen har inga egna pull-up-motstånd. Utan dem "flyter" ingångarna, och markören kan börja röra sig av sig själv. Koppla därför COM till GND och ett motstånd på cirka 10 kΩ från varje signal till **3,3 V**. Använd aldrig 5 V.
+> **Känt problem:** Joystickmodulen har inga egna pull-up-motstånd, så ingångarna kan plocka upp störningar från händerna, och markören kan då röra sig av sig själv. Vi har gått runt problemet genom att hålla kortet så att händerna inte rör vid kablarna. Den riktiga lösningen är ett motstånd på cirka 10 kΩ från varje signal till **3,3 V** (aldrig 5 V), med COM kopplad till GND.
 
 ---
 
 ## Teknisk översikt
 
 - **Ingen standardbiblioteksmiljö.** Spelet körs bare metal, så funktioner som `printf`, `rand` och `malloc` finns inte. Utskrifter, slumptal och talkonvertering är egenskrivna.
-- **Timeravbrott styr takten.** Avbrottet sätter bara flaggor. Huvudloopen läser joysticken, flyttar vattnet och ritar, så avbrottshanteraren hålls kort och spellogiken körs aldrig samtidigt från två håll.
-- **Slumptal** kommer från en xorshift-generator som blandas med timerns räknarvärde. Människors reaktionstid gör därför varje omgång olik den förra.
-- **Joysticken avstudsas i mjukvaran.** En riktning räknas först när signalen har varit stabil under några avläsningar.
+- **Speltick med timeravbrott.** Kortets inbyggda timer och avbrott driver spelets tick.
+- **Joysticken pollas** från tickfunktionen, med en fördröjning så att en snabb rörelse inte flyttar markören för långt.
+- **Slumpmässiga rör.** Timern ger ett slumpfrö, och en egen kö anpassad till vår `Pipe`-typ fylls med slumpmässiga rör.
+- **Rör som bitar.** Varje rörtyp är ett 4-bitars tal där varje bit står för en öppning: den minst signifikanta biten är uppåt och resten följer medurs. Ett vågrätt rör är alltså `1010` (höger + vänster). Med AND mellan rör och riktning avgörs om vattnet kan flöda in, och med XOR vilken öppning det lämnar röret genom.
 - **Grafiken är sprites.** De ligger som `const`-arrayer i `RRRGGGBB`-format, där `0xE3` betyder genomskinlig pixel. Varje tema samlas i en `Theme`-struct (`themes[0]`–`themes[4]`), så att byta tema är att byta pekare.
 
 ---
 
 ## Gjort av
 
-**Arvid Björne** och **Theodor Poli**: IS1500 Datorteknik och komponenter, KTH, hösten 2026.
+**Arvid Björne** (VGA-grafik och sprite-rendering) och **Theodor Poli** (spellogik), även om det mesta utvecklades tillsammans. IS1500 Datorteknik och komponenter, KTH, hösten 2026.
+
+Bakgrunder, menyer och sprites togs fram med hjälp av AI.
