@@ -1,5 +1,5 @@
 /*
-
+    Same code as the our labs
 */
 
 volatile int *switch_pointer = (volatile int*) 0x04000010;

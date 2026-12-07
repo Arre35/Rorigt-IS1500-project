@@ -1,5 +1,7 @@
 /* vga.c
-   Arvid Björne
+    Authors: Arvid Björne, Theodor Poli
+    Most graphical work in this file done by Arvid
+    Theodor made the blinking start text animation and 
 */
 
 #include "vga.h"

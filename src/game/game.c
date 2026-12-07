@@ -1,5 +1,7 @@
 /*
-    Arvid Björne & Theodor Poli
+    Authors: Arvid Björne, Theodor Poli.
+    Theodor worked primarely on the game logic, button input readings, levels, point system, pipe connections
+    Arvid worked on fluid flow/drawing, cleanup, start_level
 */
 
 #include "dtekv-lib.h"

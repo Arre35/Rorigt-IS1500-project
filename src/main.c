@@ -1,7 +1,7 @@
 /* main.c
 
    Arvid Björne & Theodor Poli
-
+    Both have wrote code here
  */
 
 #include "dtekv-lib.h"

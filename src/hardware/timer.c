@@ -1,6 +1,6 @@
 /* 
-
-
+    Mostly lab3 code
+    Authors: Arvid Björne, on the snapshot function
 */
 
 #include "timer.h"

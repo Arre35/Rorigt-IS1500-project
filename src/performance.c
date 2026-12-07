@@ -1,5 +1,5 @@
 /*
-
+    Arvid Björne
 */
 
 #include "performance.h"

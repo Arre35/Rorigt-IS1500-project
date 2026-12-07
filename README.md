@@ -6,6 +6,19 @@ Allt ritas direkt till en VGA-skärm i 320×240 pixlar med 8-bitars färg.
 
 ---
 
+## Setup
+
+1. Se till att ha DTEK-V toolchain nedladdad och konfigurerad.
+2. Navigera till projektets hem-mapp som innehåller Makefile.
+3. Kompilera projektet med 'make'-kommandot.
+4. Koppla in DTEK-V brädans USB-blaster till datorn, VGA-porten till en bildskärm och joysticken enligt kopplingsinstruktionen nedan. (Använd Player 1)
+5. Starta spelet med 'dtekv-run main.bin'.
+
+![Kopplingsinstruktion för 5D-joystick](joystick_connect.png)
+---
+
+
+
 ## Spelidé
 
 - Spelplanen är ett rutnät. På en av rutorna står **startröret**, och därifrån kommer vattnet att flöda.

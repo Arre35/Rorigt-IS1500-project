@@ -1,5 +1,7 @@
 /*
-    Arvid Björne & Theodor Poli
+    Authors: Arvid Björne, Theodor Poli
+    Arvid worked on random seeding, pipe generation
+    Theodor worked on flow logic, sides & directions
 */
 
 #include "pipe.h"

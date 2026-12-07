@@ -1,5 +1,5 @@
 /*
-
+    Code from our lab3 and same displaynumber logic as in vga.c
 */
 
 void set_displays(int display_number, int value) {

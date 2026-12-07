@@ -1,6 +1,5 @@
 /* 
-
-
+    Authors: Arvid Björne
 */
 
 #include "timer.h"
